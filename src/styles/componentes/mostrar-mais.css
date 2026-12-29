@@ -3,6 +3,10 @@
     overflow: hidden;
     max-height: calc(var(--altura)*var(--u));
   }
+  /* esmaece o fim, para a foto não parecer cortada por engano */
+  .recolhivel:not(.aberto) {
+    mask-image: linear-gradient(#000 calc(100% - 140px), transparent);
+  }
   .recolhivel.aberto {
     max-height: none;
   }

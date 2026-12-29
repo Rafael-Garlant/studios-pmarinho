@@ -1,7 +1,6 @@
 ---
-/** Todas as fotos de uma pasta em 4 colunas, com botão "ver mais". */
+/** Todas as fotos de uma pasta, encaixadas em 4 colunas (2 no celular), com botão "ver mais". */
 import '@/styles/componentes/mural.css';
-import type { ImageMetadata } from 'astro';
 import { pasta } from '@/utils/imagens';
 import FotoAmpliavel from '@/components/midia/FotoAmpliavel.astro';
 import MostrarMais from '@/components/midia/MostrarMais.astro';
@@ -17,19 +16,15 @@ interface Props {
 }
 const { id, fotos, alt, altura = 1500, alturaCelular = 860 } = Astro.props;
 
-// cada foto vai para a coluna que estiver mais curta
-const colunas = Array.from({ length: 4 }, () => ({ altura: 0, itens: [] as { src: ImageMetadata; ordem: number }[] }));
-pasta(fotos).forEach((src, i) => {
-  const menor = colunas.reduce((a, b) => (b.altura < a.altura ? b : a));
-  menor.itens.push({ src, ordem: i + 1 });
-  menor.altura += src.height / src.width + 0.05;
-});
+// Cada foto ocupa tantas linhas da grade quanto pede a sua altura; o navegador encaixa.
+// 40 linhas = a largura de uma coluna, e as 2 a mais são o respiro entre as fotos.
+const linhas = (f: { width: number; height: number }) => Math.round((f.height / f.width) * 40) + 2;
 ---
-<div class="mural fotos recolhivel" id={id} data-galeria style={`--altura:${altura};--altura-cel:${alturaCelular}`}>
-  {colunas.map((c) => (
-    <div class="coluna">
-      {c.itens.map((f) => <FotoAmpliavel {...f} alt={alt} computador="24vw" />)}
-    </div>
-  ))}
+<div class="fotos">
+  <div class="mural recolhivel" id={id} data-galeria style={`--altura:${altura};--altura-cel:${alturaCelular}`}>
+    {pasta(fotos).map((src, i) => (
+      <FotoAmpliavel src={src} ordem={i + 1} alt={alt} computador="24vw" style={`--linhas:${linhas(src)}`} />
+    ))}
+  </div>
 </div>
 <MostrarMais alvo={id} />

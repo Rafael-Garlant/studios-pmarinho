@@ -5,15 +5,20 @@ import { nome } from '@/dados/site';
 import { link } from '@/utils/link';
 import ListaMenu from '@/components/estrutura/ListaMenu.astro';
 const { pagina } = Astro.props as { pagina?: string };
+const contrate = pagina === '' ? 'CONTRATE' : 'CONTATO';
 ---
 <header class="cabecalho">
   <a class="logo" href={link()}><img src={logo} width="260" height="25" alt={nome} /></a>
   <nav aria-label="Principal"><ListaMenu pagina={pagina} /></nav>
-  <a class="botao-contato" href={link('contato')}>{pagina === '' ? 'CONTRATE' : 'CONTATO'}</a>
+  <a class="botao-contato" href={link('contato')}>{contrate}</a>
   <button class="abrir-menu" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
 </header>
 
 <div class="menu-lateral">
-  <button class="fechar-menu" type="button" aria-label="Fechar menu">×</button>
-  <nav aria-label="Menu"><ListaMenu pagina={pagina} /></nav>
+  <div class="painel">
+    <a class="logo" href={link()}><img src={logo} width="260" height="25" alt={nome} /></a>
+    <button class="fechar-menu" type="button" aria-label="Fechar menu"></button>
+    <nav aria-label="Menu"><ListaMenu pagina={pagina} /></nav>
+    <a class="botao-menu" href={link('contato')}>{contrate}</a>
+  </div>
 </div>

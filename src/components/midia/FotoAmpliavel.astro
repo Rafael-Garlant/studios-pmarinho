@@ -14,10 +14,11 @@ interface Props {
   celular?: string;
   computador?: string;
   class?: string;
+  style?: string;
 }
-const { src, alt, ordem, celular = '34vw', computador = '30vw', class: classe } = Astro.props;
+const { src, alt, ordem, celular = '34vw', computador = '30vw', class: classe, style } = Astro.props;
 const grande = await getImage({ src, width: Math.min(src.width, 1600), quality: 74 });
 ---
-<button type="button" class={classe} data-foto={grande.src} data-ordem={ordem}>
+<button type="button" class={classe} style={style} data-foto={grande.src} data-ordem={ordem}>
   <Foto src={src} alt={`${alt}, foto ${ordem}`} celular={celular} computador={computador} maximo={720} />
 </button>

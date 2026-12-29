@@ -23,7 +23,7 @@ const fotos = `eventos/${evento.id}`;
     <h2>{titulo}</h2>
     <div class="texto"><Content /></div>
   </div>
-  {vimeo && <Vimeo id={vimeo.id} codigo={vimeo.codigo} titulo={`Vídeo: ${titulo}`} />}
+  {vimeo && <Vimeo {...vimeo} titulo={`Vídeo: ${titulo}`} />}
 </section>
 {storys && <Storys videos={storys} />}
 {pasta(fotos).length > 0 && (

@@ -27,7 +27,8 @@ Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
 - **Astro fixo na 7.3.8:** a 7.5 exige Node 22.23, e o computador de desenvolvimento tem o 22.20. Atualize o Node primeiro, depois o Astro. Isso também resolve os alertas do `npm audit`, que são de ferramentas de montagem.
 - **Fontes:** TeX Gyre Heros e Inter Tight substituem a Helvetica, que é paga e estava licenciada só para o Wix. Não copie as fontes do Wix.
 - **Vídeos em `public/`:** o Astro não processa vídeo. A versão `nome-480.mp4`, para celular, é opcional e detectada sozinha.
-- **Vídeos dos eventos no Vimeo:** estão na conta da Agência HGM. Se ela apagar, somem do site.
+- **Vídeos dos eventos no Vimeo:** estão na conta da Agência HGM. Se ela apagar, somem do site. A página mostra só a capa (`src/assets/capas/vimeo/ID.webp`) e carrega o player no toque.
+- **Player do Vimeo pequeno no canto:** é defeito do simulador de celular do Chrome (F12) com iframes. Num aparelho de verdade ocupa a caixa toda.
 - **`originais/`:** mídia do Wix na qualidade máxima, só no computador de desenvolvimento. Não versionar: há arquivos acima do limite de 100 MB do GitHub.
 - **Integração `sem-fotos-sobrando`** (`astro.config.mjs`): remove da versão final as fotos-base que nenhuma página cita.
 

@@ -55,32 +55,39 @@
     background: #000;
     color: #fff;
   }
+  .abrir-menu,
+  .fechar-menu {
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
   .abrir-menu {
     display: none;
-    width: 30px;
-    height: 30px;
-    margin-left: 16px;
-    place-items: center;
+    margin-left: 12px;
+    margin-right: -10px;
   }
   .abrir-menu span,
   .abrir-menu span::before,
-  .abrir-menu span::after {
+  .abrir-menu span::after,
+  .fechar-menu::before,
+  .fechar-menu::after {
     display: block;
-    width: 27px;
+    width: 24px;
     height: 2px;
+    border-radius: 2px;
     background: #fff;
     content: "";
   }
   .abrir-menu span {
     position: relative;
   }
-  .abrir-menu span::before {
-    position: absolute;
-    top: -8px;
-  }
+  .abrir-menu span::before,
   .abrir-menu span::after {
     position: absolute;
-    top: 8px;
+    top: -7px;
+  }
+  .abrir-menu span::after {
+    top: 7px;
   }
   .menu-lateral {
     position: fixed;
@@ -97,36 +104,72 @@
     visibility: visible;
     opacity: 1;
   }
-  .menu-lateral nav {
+  .menu-lateral .painel {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 300px;
-    background: #fff;
-    color: #000;
-    padding: 100px 60px;
-    font: 600 22px/45px Poppins, sans-serif;
+    width: 360px;
+    padding: 0 var(--margem) 32px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #000;
+    border-left: 1px solid var(--linha);
     transform: translateX(100%);
     transition: transform .3s;
   }
-  .menu-lateral.aberto nav {
+  .menu-lateral.aberto .painel {
     transform: none;
   }
-  .menu-lateral a {
+  .menu-lateral .logo {
+    display: none;
+  }
+  .menu-lateral nav {
+    margin-top: calc(var(--cabecalho) + 8px);
+  }
+  .menu-lateral nav a {
     display: block;
-    white-space: nowrap;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linha);
+    font-size: 22px;
+    line-height: 28px;
   }
-  .menu-lateral a[aria-current] {
-    color: var(--cinza);
+  .menu-lateral nav a[aria-current] {
+    font-weight: 700;
   }
+  .menu-lateral nav a[aria-current]::after {
+    float: right;
+    width: 8px;
+    height: 8px;
+    margin-top: 10px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+  }
+  .botao-menu {
+    flex: none;
+    margin-top: 32px;
+    padding: 17px;
+    border-radius: 50px;
+    background: #fff;
+    color: #000;
+    font: 400 16px/20px var(--fonte-detalhe);
+    letter-spacing: .05em;
+    text-align: center;
+  }
+  /* fica exatamente sobre o botão que abre o menu */
   .fechar-menu {
     position: absolute;
-    z-index: 1;
-    right: 32px;
-    top: 32px;
-    width: 36px;
-    height: 36px;
-    color: #000;
-    font: 300 36px/1 var(--fonte-fina);
+    top: calc((var(--cabecalho) - 44px)/2);
+    right: calc(var(--margem) - 10px);
+    display: grid;
+  }
+  .fechar-menu::before,
+  .fechar-menu::after {
+    grid-area: 1/1;
+    transform: rotate(45deg);
+  }
+  .fechar-menu::after {
+    transform: rotate(-45deg);
   }
   @media (max-width: 1200px) and (min-width: 1001px) {
     .cabecalho nav ul {
@@ -150,19 +193,35 @@
       margin-left: auto;
     }
   }
+  /* No celular, a barra leva só o logo e o menu; o botão de contato fica dentro do menu */
   @media (max-width: 750px) {
-    .cabecalho .logo img {
-      width: 186px;
+    .cabecalho {
+      border-bottom: 1px solid var(--linha);
     }
-    .botao-contato {
-      width: 92px;
-      height: 32px;
-      font-size: 13px;
+    .cabecalho .logo img {
+      width: 200px;
+    }
+    .cabecalho .botao-contato {
+      display: none;
+    }
+    .abrir-menu {
+      margin-left: auto;
+    }
+    .menu-lateral .painel {
+      width: 100%;
+      border: 0;
+    }
+    .menu-lateral .logo {
+      display: flex;
+      align-items: center;
+      flex: none;
+      height: var(--cabecalho);
+    }
+    .menu-lateral .logo img {
+      width: 200px;
     }
     .menu-lateral nav {
-      width: 100%;
-      padding: 70px 27px;
-      font: 400 20px/52px var(--fonte);
+      margin-top: 8px;
     }
   }
 }

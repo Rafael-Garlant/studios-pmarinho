@@ -43,36 +43,69 @@
     background: #fff;
     color: #000;
   }
+  .rodape address {
+    font-style: normal;
+  }
+  .rodape .rotulo {
+    display: none;
+  }
+
+  /* No celular: logo, páginas em duas colunas, contato e uma barra final com políticas e crédito */
   @media (max-width: 750px) {
+    .rodape {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      min-height: 0;
+      padding: 48px 24px 32px;
+      border-top: 1px solid var(--linha);
+      font-size: 15px;
+      line-height: 32px;
+    }
     .rodape li a,
     .rodape address a {
       display: inline-block;
     }
-    .rodape {
-      font-size: 15px;
-      line-height: 26px;
-      grid-template-columns: 131px 1fr;
-      gap: 40px 14px;
-      padding-top: 24px;
-    }
     .rodape .menu-rodape {
       display: block;
     }
-    .rodape .simbolo {
-      width: 79px;
-      margin: 0 0 0 20px;
+    .rodape .menu-rodape ul {
+      display: grid;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      justify-content: start;
+      column-gap: 48px;
+    }
+    .rodape .rotulo {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      font: 400 13px/24px var(--fonte-detalhe);
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
     .rodape .politicas {
-      order: -1;
-    }
-    .rodape .menu-rodape {
-      order: -2;
+      order: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--linha);
+      font-size: 14px;
     }
     .rodape .credito {
-      margin-top: 40px;
+      order: 2;
+      justify-self: stretch;
+      justify-content: space-between;
+      margin-top: -12px;
+      font-size: 14px;
     }
-  }
-  .rodape address {
-    font-style: normal;
+    .rodape .credito span {
+      width: auto;
+      color: var(--cinza);
+    }
+    .rodape .credito a {
+      padding: 8px 18px;
+      font-size: 13px;
+    }
   }
 }

@@ -18,6 +18,7 @@
   --vinho:#560c25;
   --vinho-escuro:#4a1428;
   --ciano:#00ceff;
+  --linha:#ffffff29; /* divisórias finas sobre preto */
 
   /* Barra de rolagem */
   --rolagem-largura:14px;
@@ -29,7 +30,7 @@
   --margem:calc(86*var(--u));
 }
 @media(max-width:1000px){:root{--cabecalho:70px}}
-@media(max-width:750px){:root{--u:calc(100vw/390);--margem:calc(24*var(--u))}}
+@media(max-width:750px){:root{--cabecalho:64px;--u:calc(100vw/390);--margem:calc(24*var(--u))}}
 
 /* Páginas de fundo branco (classe "claro" no body) */
 :root:has(body.claro){--rolagem-fundo:var(--branco);--rolagem-barra-ativa:var(--preto)}

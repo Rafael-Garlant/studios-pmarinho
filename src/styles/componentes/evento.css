@@ -18,18 +18,6 @@
   .evento .texto {
     margin-top: calc(14*var(--u));
   }
-  .player {
-    position: relative;
-    width: calc(400*var(--u));
-    aspect-ratio: 9/16;
-    background: #111;
-  }
-  .player iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
   .evento.deitado {
     grid-template-columns: calc(541*var(--u)) auto;
     padding: calc(107*var(--u)) calc(39*var(--u)) calc(97*var(--u));

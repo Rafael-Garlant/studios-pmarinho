@@ -1,12 +1,21 @@
 ---
-interface Props { id: number; codigo: string; titulo: string }
-const { id, codigo, titulo } = Astro.props;
+/** Vídeo do Vimeo. Mostra a capa e só carrega o player quando a pessoa toca.
+ *  A capa fica em src/assets/capas/vimeo/ID.webp; sem ela, o player carrega direto. */
+import '@/styles/componentes/video-item.css';
+import '@/styles/componentes/vimeo.css';
+import Foto from '@/components/midia/Foto.astro';
+import { capa } from '@/utils/imagens';
+
+interface Props { id: number; codigo: string; titulo: string; deitado?: boolean }
+const { id, codigo, titulo, deitado } = Astro.props;
+const imagem = capa(`vimeo/${id}`);
+const player = `https://player.vimeo.com/video/${id}?h=${codigo}&title=0&byline=0&portrait=0`;
+const permissoes = 'autoplay; fullscreen; picture-in-picture';
 ---
-<div class="player">
-  <iframe
-    src={`https://player.vimeo.com/video/${id}?h=${codigo}&title=0&byline=0&portrait=0`}
-    title={titulo}
-    loading="lazy"
-    allow="autoplay; fullscreen; picture-in-picture"
-    allowfullscreen></iframe>
+<div class:list={['player', { deitado }]}>
+  {imagem ? (
+    <a class="video-item" href={`https://vimeo.com/${id}/${codigo}`} target="_blank" rel="noopener" data-vimeo={player} data-titulo={titulo}>
+      <Foto src={imagem} alt={`Assistir: ${titulo}`} celular={deitado ? '65vw' : '55vw'} computador={deitado ? '55vw' : '28vw'} />
+    </a>
+  ) : <iframe src={player} title={titulo} loading="lazy" allow={permissoes} allowfullscreen></iframe>}
 </div>

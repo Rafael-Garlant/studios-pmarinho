@@ -31,6 +31,8 @@ npm run check    # procura erros
 1. Copie um arquivo de `src/content/eventos/` com outro nome, por exemplo `formatura-2027.md`, e troque os dados. `ordem` define a posição na página.
 2. Ponha as fotos em `src/assets/fotos/eventos/formatura-2027/`, com o **mesmo nome do arquivo**. A galeria aparece sozinha, e os tamanhos para cada aparelho também.
 
+3. Se o vídeo estiver no Vimeo, salve a capa em `src/assets/capas/vimeo/ID.webp`, com o número do vídeo. Sem ela, o player carrega direto e a página fica mais pesada.
+
 Reduza as fotos para uns 2000 px antes de colocar: a original da câmera funciona, mas deixa o repositório pesado.
 
 ## Adicionar um vídeo à Home
