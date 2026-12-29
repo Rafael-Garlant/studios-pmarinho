@@ -1,0 +1,45 @@
+# Studios P.Marinho
+
+Site de portfólio em Astro, publicado no GitHub Pages: https://rafael-garlant.github.io/studios-pmarinho/
+Refeito a partir de um site do Wix. **Onde fica cada coisa e como adicionar eventos, vídeos e fotos: ver `README.md`.** Aqui só entra o que o código não conta.
+
+Código, nomes, comentários e commits em português.
+
+## Regras que quebram o site se ignoradas
+
+- **Ordem do CSS:** em cada página, `import Base from '../layouts/Base.astro'` vem antes de qualquer `import '../styles/...'`. Invertido, o estilo geral sobrescreve o da página, sem erro nenhum.
+- **Links internos:** sempre `link('pagina')`, de `src/utils/link.ts`. O site fica na subpasta `/studios-pmarinho/`, então `href="/pagina"` funciona no `npm run dev` e quebra no ar.
+- **Fotos:** sempre pelos componentes `Foto` ou `FotoAmpliavel`, com o arquivo em `src/assets/fotos/`. Uma `<img>` direta baixa a foto inteira no celular.
+- **Vídeos de fundo:** sempre pelo `VideoFundo`, que só carrega o vídeo quando ele aparece na tela. Vídeo é o que mais pesa no site, não foto.
+- **Enviar para a `main` publica o site na hora.** Não há etapa de revisão.
+
+## Medidas
+
+`--u` (em `src/styles/variaveis.css`) equivale a 1px do layout original: base de 1440px no computador e de 390px no celular (até 750px). Por isso os tamanhos aparecem como `calc(80*var(--u))`. Mantenha esse padrão nos elementos que acompanham a largura da tela.
+
+## Decisões e motivos
+
+- **Astro fixo na 7.3.8:** a 7.5 exige Node 22.23, e o computador de desenvolvimento tem o 22.20. Atualize o Node primeiro, depois o Astro. Isso também resolve os alertas do `npm audit`, que são de ferramentas de montagem.
+- **Fontes:** TeX Gyre Heros e Inter Tight substituem a Helvetica, que é paga e estava licenciada só para o Wix. Não copie as fontes do Wix.
+- **Vídeos em `public/`:** o Astro não processa vídeo. A versão `nome-480.mp4`, para celular, é opcional e detectada sozinha.
+- **Vídeos dos eventos no Vimeo:** estão na conta da Agência HGM. Se ela apagar, somem do site.
+- **`originais/`:** mídia do Wix na qualidade máxima, só no computador de desenvolvimento. Não versionar: há arquivos acima do limite de 100 MB do GitHub.
+- **Integração `sem-fotos-sobrando`** (`astro.config.mjs`): remove da versão final as fotos-base que nenhuma página cita.
+
+## Antes de enviar
+
+1. `npm run check` e `npm run build`, sem erros.
+2. `npm run preview` e conferir as páginas alteradas em 1440px e 390px de largura. Mudança em `componentes.css`, `base.css` ou `Base.astro` afeta todas as páginas.
+3. Depois de publicar, abrir a página no endereço real: erro de subpasta só aparece lá.
+
+## Conteúdo ainda falso
+
+Não trate como verdade nem reaproveite em textos novos. Ao substituir um item, apague a linha.
+
+- Rodapé: e-mail, telefone e endereço (`src/dados/site.ts`).
+- Formulário: sem destino, não envia (`destinoFormulario`, no mesmo arquivo).
+- Sobre nós e Tecnologia: textos e fotos da empresa fictícia "Volaso".
+- Políticas de cookies e de privacidade: texto-modelo do Wix.
+- Campanhas: fotos da Cazinha Bistrô, textos dos pratos da La Cuiabana, e os textos de ensaio repetidos da OTC na Cazinha e no COMEC.
+- Social Midia: três dos quatro cartões de Microprogramas, e o botão "Veja os resultados".
+- Projetos: três dos quatro itens.
