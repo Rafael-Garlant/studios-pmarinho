@@ -1,6 +1,11 @@
 /* Barra de rolagem. As cores e a largura são tokens, em variaveis.css.
    No iPhone a barra é do sistema e não aceita personalização. */
 @layer geral {
+  /* guarda o espaço da barra: sem isto, a página pula para o lado ao abrir uma foto ou o menu */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   /* Chrome, Edge, Opera, Safari no Mac */
   ::-webkit-scrollbar {
     width: var(--rolagem-largura);
