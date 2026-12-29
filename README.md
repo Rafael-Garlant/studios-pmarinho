@@ -38,6 +38,13 @@ Reduza as fotos para uns 2000 px antes de colocar: a original da câmera funcion
 1. `public/video/galeria/20.mp4`: o vídeo, de preferência em 720p. O GitHub recusa arquivos acima de 100 MB.
 2. `src/assets/capas/galeria/20.jpg`: a capa, com o mesmo nome.
 
+## Vídeos de fundo e storys
+
+Eles tocam sozinhos, sem som, e só baixam quando aparecem na tela. Ao lado de `public/video/eventos/nome.mp4`, dois arquivos são opcionais e o site os encontra pelo nome:
+
+- `nome-480.mp4`: versão menor, para o celular.
+- `nome-previa.mp4` (e `nome-previa-480.mp4`): só nos storys. Um trecho curto que toca sozinho; o vídeo completo baixa quando a pessoa liga o som. A capa dele fica em `src/assets/capas/eventos/nome-previa.webp`.
+
 ## Publicação
 
 Cada envio para a branch `main` publica o site sozinho (`.github/workflows/publicar.yml`). Ligue uma vez em **Settings > Pages > Source: GitHub Actions**.
