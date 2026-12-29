@@ -19,8 +19,17 @@
   --vinho-escuro:#4a1428;
   --ciano:#00ceff;
 
+  /* Barra de rolagem */
+  --rolagem-largura:14px;
+  --rolagem-fundo:var(--preto);
+  --rolagem-barra:var(--cinza);
+  --rolagem-barra-ativa:var(--branco);
+
   --cabecalho:83px;
   --margem:calc(86*var(--u));
 }
 @media(max-width:1000px){:root{--cabecalho:70px}}
 @media(max-width:750px){:root{--u:calc(100vw/390);--margem:calc(24*var(--u))}}
+
+/* Páginas de fundo branco (classe "claro" no body) */
+:root:has(body.claro){--rolagem-fundo:var(--branco);--rolagem-barra-ativa:var(--preto)}

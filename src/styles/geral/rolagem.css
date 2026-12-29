@@ -1,0 +1,31 @@
+/* Barra de rolagem. As cores e a largura são tokens, em variaveis.css.
+   No iPhone a barra é do sistema e não aceita personalização. */
+@layer geral {
+  /* Chrome, Edge, Opera, Safari no Mac */
+  ::-webkit-scrollbar {
+    width: var(--rolagem-largura);
+    height: var(--rolagem-largura);
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--rolagem-fundo);
+  }
+  /* a borda na cor do fundo cria o respiro em volta da barra */
+  ::-webkit-scrollbar-thumb {
+    background: var(--rolagem-barra);
+    border: 3px solid var(--rolagem-fundo);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--rolagem-barra-ativa);
+  }
+
+  /* Firefox: aceita só as cores e a espessura "fina".
+     Fica separado porque, no Chrome, estas propriedades anulam as de cima. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--rolagem-barra) var(--rolagem-fundo);
+      scrollbar-width: thin;
+    }
+  }
+}
