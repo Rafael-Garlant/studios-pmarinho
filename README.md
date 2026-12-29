@@ -62,6 +62,7 @@ Cada envio para a branch `main` publica o site sozinho (`.github/workflows/publi
 
 ## Antes de divulgar
 
+- **Google:** mudar `listarNoGoogle` para `true` em `src/dados/site.ts`, por último, depois dos itens abaixo.
 - **Formulário:** preencher `destinoFormulario` em `src/dados/site.ts`.
 - **Rodapé:** e-mail, telefone e endereço são de exemplo.
 - **Sobre nós e Tecnologia:** textos e fotos do modelo do Wix (empresa fictícia "Volaso").

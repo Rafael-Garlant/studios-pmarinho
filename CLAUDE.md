@@ -31,6 +31,13 @@ Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
 - **`originais/`:** mídia do Wix na qualidade máxima, só no computador de desenvolvimento. Não versionar: há arquivos acima do limite de 100 MB do GitHub.
 - **Integração `sem-fotos-sobrando`** (`astro.config.mjs`): remove da versão final as fotos-base que nenhuma página cita.
 
+## Busca e acessibilidade
+
+- **O site pede ao Google para não ser listado** (`listarNoGoogle`, em `src/dados/site.ts`). Só mude para `true` no lançamento, com o conteúdo de exemplo fora. Páginas em `paginasForaDaBusca` nunca são listadas.
+- **Contraste:** `--cinza` é o tom mais escuro que ainda passa sobre preto e sobre branco (4,5:1). Não escureça.
+- **Texto:** nada abaixo de 12px. Tamanho que acompanha a tela leva um piso: `max(13px, calc(20*var(--u)))`.
+- **Página Tecnologia:** não mexer nem remover por enquanto. Decisão do estúdio.
+
 ## Antes de enviar
 
 1. `npm run check` e `npm run build`, sem erros.

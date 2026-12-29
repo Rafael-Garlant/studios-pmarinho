@@ -31,7 +31,7 @@
     text-transform: uppercase;
   }
   .campanha .legenda {
-    font-size: calc(19.6*var(--u));
+    font-size: max(14px, calc(19.6*var(--u)));
     line-height: 1.4;
     margin-top: calc(7*var(--u));
     text-transform: lowercase;
@@ -95,7 +95,7 @@
       font-size: calc(27*var(--u));
     }
     .campanha .legenda {
-      font-size: calc(14.8*var(--u));
+      font-size: max(14px, calc(14.8*var(--u)));
     }
     .artes {
       padding: 0 calc(18*var(--u)) calc(40*var(--u));

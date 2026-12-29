@@ -24,8 +24,8 @@ const microprogramas = [
   <Capa foto="social-midia" alt="Social Midia Pro, Studios P.Marinho" titulo="Social Midia Pro Studios P.Marinho" texto={descricaoServicos} />
 
   <section class="marcas" aria-label="Marcas atendidas">
-    {marcas.map((m) => (
-      <Carrossel auto={m.auto}>
+    {marcas.map((m, i) => (
+      <Carrossel auto={m.auto} rotulo={`Marcas atendidas, grupo ${i + 1}`}>
         {[false, true].map((copia) => m.itens.map(([arquivo, nome]) => (
           <Foto src={`social/carrossel/${arquivo}`} alt={copia ? '' : nome} celular="60vw" computador="40vw" />
         )))}

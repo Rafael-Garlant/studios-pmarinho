@@ -22,7 +22,7 @@
   }
   .caso h2,
   .caso p {
-    font-size: calc(var(--t)*var(--u));
+    font-size: max(12px, calc(var(--t)*var(--u)));
   }
   .caso img {
     position: absolute;
@@ -152,7 +152,7 @@
     }
     .caso h2,
     .caso p {
-      font-size: calc(var(--tc)*var(--u));
+      font-size: max(12px, calc(var(--tc)*var(--u)));
     }
     .antes,
     .antes.claro {

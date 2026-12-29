@@ -44,9 +44,13 @@
     color: #000;
   }
   @media (max-width: 750px) {
+    .rodape li a,
+    .rodape address a {
+      display: inline-block;
+    }
     .rodape {
       font-size: 15px;
-      line-height: 21px;
+      line-height: 26px;
       grid-template-columns: 131px 1fr;
       gap: 40px 14px;
       padding-top: 24px;

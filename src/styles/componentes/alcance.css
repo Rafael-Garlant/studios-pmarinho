@@ -27,7 +27,7 @@
   }
   .alcance p {
     font-weight: 700;
-    font-size: calc(29*var(--u));
+    font-size: max(13px, calc(29*var(--u)));
     line-height: 1.6;
     margin-top: calc(9*var(--u));
   }
@@ -53,7 +53,7 @@
       font-size: calc(72.7*var(--u));
     }
     .alcance p {
-      font-size: calc(13.7*var(--u));
+      font-size: max(13px, calc(13.7*var(--u)));
       margin: 0;
     }
   }

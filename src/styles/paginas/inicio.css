@@ -33,7 +33,7 @@
   }
   .hero p {
     width: calc(898*var(--u));
-    font: 400 calc(21*var(--u))/1.5 var(--fonte-detalhe);
+    font: 400 max(13px, calc(21*var(--u)))/1.5 var(--fonte-detalhe);
     letter-spacing: .05em;
     margin-top: calc(20*var(--u));
   }
@@ -135,7 +135,7 @@
     z-index: 1;
     left: calc(30*var(--u));
     top: calc(29*var(--u));
-    font: 400 calc(27*var(--u))/1.22 Poppins, sans-serif;
+    font: 400 max(12px, calc(27*var(--u)))/1.22 Poppins, sans-serif;
   }
   .portfolio {
     padding: calc(30*var(--u)) calc(88*var(--u)) calc(108*var(--u));
@@ -202,7 +202,7 @@
     }
     .hero p {
       width: calc(343*var(--u));
-      font-size: calc(14*var(--u));
+      font-size: max(13px, calc(14*var(--u)));
     }
     .numeros {
       display: flex;
@@ -264,7 +264,7 @@
       height: calc(247*var(--u));
     }
     .cartao h3 {
-      font-size: calc(13*var(--u));
+      font-size: max(12px, calc(13*var(--u)));
       left: calc(14*var(--u));
       top: calc(13*var(--u));
     }

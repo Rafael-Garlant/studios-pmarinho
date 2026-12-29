@@ -1,0 +1,12 @@
+---
+import Base from '@/layouts/Base.astro';
+import '@/styles/paginas/404.css';
+import { link } from '@/utils/link';
+---
+<Base titulo="Página não encontrada" descricao="Esta página não existe ou mudou de endereço." pagina="404">
+  <section class="nao-encontrada">
+    <h1 class="titulo">Página não <b>encontrada</b></h1>
+    <p>O endereço pode ter mudado ou sido digitado errado.</p>
+    <a class="botao botao-borda" href={link()}>Voltar ao início</a>
+  </section>
+</Base>

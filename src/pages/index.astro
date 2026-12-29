@@ -64,7 +64,7 @@ const descricao = 'Produção audiovisual, fotovisual e gestão publicitária pa
 
   <section class="frentes">
     <h2 class="surgir">Frentes de atuação e <b>especialidades</b></h2>
-    <Carrossel>
+    <Carrossel rotulo="Frentes de atuação">
       {frentes.map((f) => (
         <a class="cartao" href={link(f.pagina)}><h3>{f.titulo}</h3><Foto src={`home/${f.foto}`} alt="" celular="40vw" computador="31vw" /></a>
       ))}

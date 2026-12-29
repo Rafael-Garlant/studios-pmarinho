@@ -20,6 +20,13 @@ export const contato = {
   endereco: ['Rua Prates, 194 - Bom Retiro', 'São Paulo - SP, 01121-000, Brasil'],
 };
 
+/** Google. Enquanto for false, o site abre normalmente, mas pede para não aparecer na busca.
+ *  Mudar para true no lançamento, quando o conteúdo de exemplo tiver saído. */
+export const listarNoGoogle = false;
+
+/** Páginas que existem, mas nunca devem aparecer na busca nem no mapa do site. */
+export const paginasForaDaBusca = ['tecnologia', 'projetos', 'portfolio-nina', '404'];
+
 /** URL do serviço que recebe o formulário (Formspree, Web3Forms...). Vazio = envio desligado. */
 export const destinoFormulario = '';
 

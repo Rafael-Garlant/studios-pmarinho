@@ -12,7 +12,7 @@
 
   --preto:#000;
   --branco:#fff;
-  --cinza:#6e6e6e;
+  --cinza:#767676; /* o mais escuro que ainda se lê sobre preto e sobre branco (contraste 4,5) */
   --cinza-claro:#c2c2c2;
   --azul:#06f;
   --vinho:#560c25;

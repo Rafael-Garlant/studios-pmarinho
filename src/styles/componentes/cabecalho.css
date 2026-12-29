@@ -10,6 +10,10 @@
     align-items: center;
     padding: 0 var(--margem);
   }
+  /* área de toque maior que o desenho do logo */
+  .cabecalho .logo {
+    padding: 10px 0;
+  }
   .cabecalho .logo img {
     width: 260px;
     height: auto;
@@ -88,6 +92,8 @@
     transition: opacity .25s, visibility .25s;
   }
   .menu-lateral.aberto {
+    /* visível na hora: só assim o botão de fechar já pode receber o foco */
+    transition: opacity .25s, visibility 0s;
     visibility: visible;
     opacity: 1;
   }
@@ -110,7 +116,7 @@
     white-space: nowrap;
   }
   .menu-lateral a[aria-current] {
-    color: var(--cinza-claro);
+    color: var(--cinza);
   }
   .fechar-menu {
     position: absolute;

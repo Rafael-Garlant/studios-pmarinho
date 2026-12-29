@@ -7,7 +7,7 @@
     font: 700 calc(90.9*var(--u))/1.4 var(--fonte-fina);
   }
   .nina > p:not(.mais) {
-    font: 300 calc(22.7*var(--u))/1.4 var(--fonte-fina);
+    font: 300 max(13px, calc(22.7*var(--u)))/1.4 var(--fonte-fina);
     color: var(--cinza);
   }
   .nina .videos {
@@ -22,7 +22,7 @@
       font-size: calc(40*var(--u));
     }
     .nina > p:not(.mais) {
-      font-size: calc(14*var(--u));
+      font-size: max(13px, calc(14*var(--u)));
     }
   }
 }

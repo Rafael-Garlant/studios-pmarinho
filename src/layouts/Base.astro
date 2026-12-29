@@ -8,7 +8,7 @@ import '@/styles/componentes/titulos.css';
 import '@/styles/componentes/botoes.css';
 import Cabecalho from '@/components/estrutura/Cabecalho.astro';
 import Rodape from '@/components/estrutura/Rodape.astro';
-import { nome } from '@/dados/site';
+import { listarNoGoogle, nome, paginasForaDaBusca } from '@/dados/site';
 import { link } from '@/utils/link';
 
 interface Props {
@@ -19,6 +19,12 @@ interface Props {
   classe?: string;
 }
 const { titulo, descricao, pagina, classe } = Astro.props;
+const tituloCompleto = `${titulo} | ${nome}`;
+// `site` só existe na publicação: no computador, os endereços completos ficam de fora
+const endereco = (caminho: string) => Astro.site && new URL(link(caminho), Astro.site).href;
+const oficial = pagina !== '404' && endereco(pagina ?? '');
+const imagem = endereco('compartilhar.jpg');
+const buscavel = listarNoGoogle && !paginasForaDaBusca.includes(pagina ?? '');
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -27,10 +33,25 @@ const { titulo, descricao, pagina, classe } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Prioridade do CSS: páginas vencem componentes, que vencem o geral, em qualquer ordem de import. */}
     <style is:inline>@layer geral, componentes, paginas;</style>
-    <title>{titulo} | {nome}</title>
+    <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
-    <meta property="og:title" content={`${titulo} | ${nome}`} />
+    {!buscavel && <meta name="robots" content="noindex" />}
+    {oficial && <link rel="canonical" href={oficial} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={nome} />
+    <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
+    {oficial && <meta property="og:url" content={oficial} />}
+    {imagem && (
+      <Fragment>
+        <meta property="og:image" content={imagem} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`Logo do ${nome}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js')</script>

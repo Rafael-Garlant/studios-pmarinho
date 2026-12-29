@@ -32,7 +32,7 @@
     text-align: center;
   }
   .micro > p {
-    font: 300 calc(22.7*var(--u))/1.2 var(--fonte-fina);
+    font: 300 max(13px, calc(22.7*var(--u)))/1.2 var(--fonte-fina);
   }
   .micro > h2 {
     font: 700 calc(68.2*var(--u))/1.4 var(--fonte-destaque);
@@ -87,7 +87,7 @@
     border: 1px solid #fff;
     border-radius: calc(6*var(--u));
     background: #ffffff1f;
-    font: 400 calc(16.4*var(--u))/1.4 var(--fonte);
+    font: 400 max(13px, calc(16.4*var(--u)))/1.4 var(--fonte);
   }
   .talento {
     background: var(--vinho);
@@ -122,7 +122,7 @@
     margin-top: calc(22*var(--u));
   }
   .talento p {
-    font: 300 calc(20*var(--u))/1.4 var(--fonte-fina);
+    font: 300 max(13px, calc(20*var(--u)))/1.4 var(--fonte-fina);
     color: #f0f0f0;
   }
   .talento p+p {
@@ -147,7 +147,7 @@
       padding: calc(30*var(--u)) 0 calc(60*var(--u));
     }
     .micro > p {
-      font-size: calc(13*var(--u));
+      font-size: max(13px, calc(13*var(--u)));
     }
     .micro > h2 {
       font-size: calc(34*var(--u));
@@ -192,7 +192,7 @@
       margin-top: calc(10*var(--u));
     }
     .talento p {
-      font-size: calc(12*var(--u));
+      font-size: max(13px, calc(12*var(--u)));
     }
   }
 }
