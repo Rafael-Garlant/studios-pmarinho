@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/social-midia.css';
+import Capa from '../components/Capa.astro';
+import Carrossel from '../components/Carrossel.astro';
+import CasoNina from '../components/CasoNina.astro';
+import Foto from '../components/Foto.astro';
+import VideoFundo from '../components/VideoFundo.astro';
+import { agencia, descricaoServicos } from '../dados/site';
+
+const marcas = [
+  { auto: 1 as const, itens: [['01', 'Nina Doces'], ['02', 'OTC Outdoor Training Company'], ['03', 'Capriata Fest']] },
+  { auto: -1 as const, itens: [['04', 'Cazinha Bistrô'], ['05', 'Star House Imóveis'], ['06', 'La Cuiabana']] },
+];
+// ATENÇÃO: a foto e os três últimos itens são exemplos do Wix. Trocar pelos reais.
+const microprogramas = [
+  { titulo: 'Nina no Bairro', destaque: '+120', texto: 'Episódios' },
+  { titulo: '213', texto: '920M' },
+  { titulo: '123', texto: '920M' },
+  { titulo: '132', texto: '920M' },
+];
+---
+<Base titulo="Social Midia" descricao={descricaoServicos} pagina="social-midia" classe="pagina-social">
+  <Capa foto="social-midia" alt="Social Midia Pro, Studios P.Marinho" titulo="Social Midia Pro Studios P.Marinho" texto={descricaoServicos} />
+
+  <section class="marcas" aria-label="Marcas atendidas">
+    {marcas.map((m) => (
+      <Carrossel auto={m.auto}>
+        {[false, true].map((copia) => m.itens.map(([arquivo, nome]) => (
+          <Foto src={`social/carrossel/${arquivo}`} alt={copia ? '' : nome} celular="60vw" computador="40vw" />
+        )))}
+      </Carrossel>
+    ))}
+  </section>
+
+  <CasoNina tema="escuro" />
+
+  <section class="micro">
+    <p>A ESTRATÉGIA QUE FAZ DIFERENÇA</p>
+    <h2>MICROPROGRAMAS</h2>
+    <ul>
+      {microprogramas.map((m) => (
+        <li>
+          <Foto src="social/microprograma" alt="" computador="25vw" />
+          <h3>{m.titulo}</h3>
+          <p>{m.destaque && <b>{m.destaque}</b>} {m.texto}</p>
+          <span class="botao">Veja os resultados</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="talento">
+    <h2>O talento por trás do <b>seu sucesso</b></h2>
+    <ul>
+      <li><VideoFundo src="home/numeros" descricao="Símbolo do Studios P.Marinho" /><h3>Studios P.marinho</h3><p>Produção Audiovisual, social midia e fotografia</p><p>Veja mais</p></li>
+      <li><VideoFundo src="social/agencia-hgm" descricao="Marca da Agência HGM" /><h3>{agencia.nome}</h3><p>Pós produção</p><p>Veja mais</p></li>
+    </ul>
+  </section>
+
+  <CasoNina tema="claro" />
+</Base>

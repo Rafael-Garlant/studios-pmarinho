@@ -1,0 +1,12 @@
+---
+/** Banner do topo das páginas de serviço, com título e texto. */
+import Foto from './Foto.astro';
+interface Props { foto: string; alt: string; titulo: string; texto?: string }
+const { foto, alt, titulo, texto } = Astro.props;
+---
+<section class="capa">
+  <Foto src={`banners/${foto}`} alt={alt} prioridade />
+  {texto
+    ? <div class="capa-texto surgir"><h1>{titulo}</h1><p>{texto}</p></div>
+    : <h1 class="so-leitor">{titulo}</h1>}
+</section>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/paginas-claras.css';
+import Foto from '../components/Foto.astro';
+import { link } from '../utils/link';
+---
+<Base titulo="Projetos" descricao="Projetos do Studios P.Marinho." pagina="projetos" classe="pagina-projetos">
+  {/* Não está no menu. Três dos quatro projetos ainda são exemplos do modelo. */}
+  <section class="projetos">
+    <header>
+      <h1>Nossas Produções</h1>
+      <p>This is the space to introduce the Project section. Give a brief overview of the types of projects featured below.</p>
+    </header>
+    <ul>
+      <li><a href={link('portfolio-nina')}><Foto src="projetos/01" alt="" celular="65vw" computador="45vw" /><h2>Coberturas de Eventos</h2></a></li>
+      <li><Foto src="projetos/02" alt="" celular="65vw" computador="45vw" /><h2>PROJECT NAME</h2></li>
+      <li><Foto src="projetos/03" alt="" celular="65vw" computador="45vw" /><h2>PROJECT NAME</h2></li>
+      <li><Foto src="projetos/04" alt="" celular="65vw" computador="45vw" /><h2>PROJECT NAME</h2></li>
+    </ul>
+  </section>
+</Base>

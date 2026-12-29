@@ -1,0 +1,64 @@
+# Studios P.Marinho
+
+Site estático feito com [Astro](https://astro.build). O resultado publicado é HTML, CSS e JavaScript comuns.
+
+## Usar no computador
+
+Precisa do Node 22.12 ou mais novo.
+
+```
+npm install      # só na primeira vez
+npm run dev      # abre em http://localhost:4321 e atualiza sozinho
+npm run build    # monta a versão final em dist/
+npm run check    # procura erros
+```
+
+## Onde mudar cada coisa
+
+| Quero mudar | Arquivo |
+|---|---|
+| Menu, telefone, e-mail, endereço, destino do formulário | `src/dados/site.ts` |
+| Logos dos clientes | `src/dados/clientes.ts` |
+| Eventos | `src/content/eventos/` |
+| Campanhas | `src/content/campanhas/` |
+| Texto de uma página | `src/pages/` |
+| Cores e fontes | `src/styles/variaveis.css` |
+
+## Adicionar um evento
+
+1. Copie um arquivo de `src/content/eventos/` com outro nome, por exemplo `formatura-2027.md`, e troque os dados. `ordem` define a posição na página.
+2. Ponha as fotos em `src/assets/fotos/eventos/formatura-2027/`, com o **mesmo nome do arquivo**. A galeria aparece sozinha, e os tamanhos para cada aparelho também.
+
+Reduza as fotos para uns 2000 px antes de colocar: a original da câmera funciona, mas deixa o repositório pesado.
+
+## Adicionar um vídeo à Home
+
+1. `public/video/galeria/20.mp4`: o vídeo, de preferência em 720p. O GitHub recusa arquivos acima de 100 MB.
+2. `src/assets/capas/galeria/20.jpg`: a capa, com o mesmo nome.
+
+## Publicação
+
+Cada envio para a branch `main` publica o site sozinho (`.github/workflows/publicar.yml`). Ligue uma vez em **Settings > Pages > Source: GitHub Actions**.
+
+## Pastas
+
+- `src/components/`: as peças (cabeçalho, rodapé, galeria, evento...).
+- `src/layouts/Base.astro`: a base comum a todas as páginas.
+- `src/scripts/`: menu, carrossel, vídeos e foto ampliada.
+- `src/assets/`: fotos, logos e fontes. `public/`: vídeos, copiados sem alteração.
+- `originais/`: arquivos do Wix na qualidade máxima. Fica fora do GitHub.
+
+## Antes de divulgar
+
+- **Formulário:** preencher `destinoFormulario` em `src/dados/site.ts`.
+- **Rodapé:** e-mail, telefone e endereço são de exemplo.
+- **Sobre nós e Tecnologia:** textos e fotos do modelo do Wix (empresa fictícia "Volaso").
+- **Políticas:** texto de exemplo, sem valor legal.
+- **Campanhas:** fotos da Cazinha Bistrô e textos dos pratos são provisórios.
+- **Social Midia:** três cartões de Microprogramas são exemplos, e "Veja os resultados" não leva a lugar nenhum.
+
+Projetos, Portfólio Nina e Tecnologia existem, mas não estão no menu. Para tirar uma do ar, apague o arquivo em `src/pages/`.
+
+## Fontes
+
+O Wix usa Helvetica, que é paga. Aqui entram TeX Gyre Heros e Inter Tight, livres e parecidas. Com uma licença, troque `--fonte` e `--fonte-fina` em `src/styles/variaveis.css`.

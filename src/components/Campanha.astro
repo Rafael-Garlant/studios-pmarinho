@@ -1,0 +1,48 @@
+---
+/** Uma campanha completa, montada a partir de um arquivo de src/content/campanhas. */
+import type { CollectionEntry } from 'astro:content';
+import Faixa from './Faixa.astro';
+import MostrarMais from './MostrarMais.astro';
+import Mosaico from './Mosaico.astro';
+
+interface Props { campanha: CollectionEntry<'campanhas'> }
+const { campanha } = Astro.props;
+const { titulo, sobretitulo, subtitulo, semTitulo, faixa, blocos } = campanha.data;
+---
+{faixa && <Faixa {...faixa} />}
+<section class:list={['campanha', campanha.id]}>
+  {!semTitulo && (
+    <header class="surgir">
+      {sobretitulo && <p>{sobretitulo}</p>}
+      <h2>{titulo}</h2>
+      {subtitulo && <p>{subtitulo}</p>}
+    </header>
+  )}
+  {blocos.map((b, i) => {
+    const fotos = `campanhas/${b.fotos}`;
+    const alt = b.titulo && b.tipo === 'prato' ? `${titulo}, ${b.titulo}` : titulo;
+    if (b.tipo === 'fotos') return <Mosaico fotos={fotos} alt={alt} modelo={b.modelo} />;
+    if (b.tipo === 'artes') return (
+      <div class="artes">
+        <h3>{b.titulo}</h3>
+        <p class="legenda">{b.texto}</p>
+        <Mosaico fotos={fotos} alt={alt} modelo={b.modelo} />
+      </div>
+    );
+    if (b.tipo === 'galeria') return (
+      <Fragment>
+        <Mosaico fotos={fotos} alt={alt} modelo="tres-colunas" id={`${campanha.id}-${i}`} class="recolhivel" style={`--altura:${b.altura};--altura-cel:${b.alturaCelular}`} />
+        <MostrarMais alvo={`${campanha.id}-${i}`} />
+      </Fragment>
+    );
+    return (
+      <div class={b.tipo}>
+        <div class="surgir">
+          <h3>{b.titulo}</h3>
+          <p class="legenda">{b.texto}</p>
+        </div>
+        <Mosaico fotos={fotos} alt={alt} modelo={b.tipo === 'ensaio' ? b.modelo : 'colagem'} />
+      </div>
+    );
+  })}
+</section>

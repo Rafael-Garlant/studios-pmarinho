@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/paginas-claras.css';
+import Abertura from '../components/Abertura.astro';
+import BlocoTitulo from '../components/BlocoTitulo.astro';
+import Foto from '../components/Foto.astro';
+---
+<Base titulo="Sobre nós" descricao="Conheça o Studios P.Marinho." pagina="sobre" classe="claro">
+  {/* ATENÇÃO: os textos e fotos desta página são do modelo do Wix (empresa fictícia "Volaso").
+       Substituir pelo conteúdo real do Studios P.Marinho. */}
+  <Abertura src="sobre/capa" titulo="Melhorando a vida cotidiana com robótica" />
+
+  <BlocoTitulo etiqueta="Missão" titulo="Impulsionar um futuro sustentável" />
+  <section class="lado">
+    <Foto src="sobre/missao" alt="Robô de entregas em uma paisagem costeira" celular="65vw" computador="45vw" />
+    <div class="surgir">
+      <p>Este é um espaço para compartilhar mais sobre o negócio; equipe, missão e pontos fortes. É uma oportunidade de contar como ele surgiu ou descrever um serviço ou produto especial. Você pode usar esta seção para compartilhar a história do negócio ou destacar uma característica específica que o diferencia da concorrência.</p>
+      <p>Escreva de maneira clara. Mantenha um tom e uma voz consistentes em todo o site para ser fiel à imagem da marca e transmitir aos visitantes os valores e a personalidade do negócio.</p>
+    </div>
+  </section>
+
+  <h2 class="grande bloco surgir" style="padding-bottom:calc(68*var(--u))">Excelência operacional</h2>
+  <section class="lado invertido">
+    <div class="surgir">
+      <p>Este é um espaço para compartilhar mais sobre o negócio; equipe, missão e pontos fortes. É uma oportunidade de contar como ele surgiu ou descrever um serviço ou produto especial. Você pode usar esta seção para compartilhar a história do negócio ou destacar uma característica específica que o diferencia da concorrência.</p>
+      <p>Escreva de maneira clara. Mantenha um tom e uma voz consistentes em todo o site para ser fiel à imagem da marca e transmitir aos visitantes os valores e a personalidade do negócio.</p>
+    </div>
+    <Foto src="sobre/excelencia" alt="Engenheira trabalhando em um protótipo" celular="65vw" computador="45vw" />
+  </section>
+
+  <BlocoTitulo etiqueta="Quem somos" titulo="Conheça os fundadores" />
+  <p class="nota">Este é o espaço para apresentar a equipe e o que a torna especial. Descreva a cultura e a filosofia de trabalho do negócio. Inclua detalhes sobre a experiência e as habilidades dos integrantes da equipe.</p>
+  <ul class="equipe">
+    <li>
+      <div>
+        <h3>Isabela Soares</h3>
+        <p class="cargo">CEO</p>
+        <p>Este é o espaço para apresentar a equipe do negócio e o que a torna especial.</p>
+      </div>
+      <Foto src="sobre/ceo" alt="Retrato de Isabela Soares" celular="60vw" computador="21vw" />
+    </li>
+    <li>
+      <div>
+        <h3>Yuri Kiyoto</h3>
+        <p class="cargo">VPE</p>
+        <p>Este é o espaço para apresentar a equipe do negócio e o que a torna especial.</p>
+      </div>
+      <Foto src="sobre/vpe" alt="Retrato de Yuri Kiyoto" celular="60vw" computador="21vw" />
+    </li>
+    <li>
+      <div>
+        <h3>Gustavo Reis</h3>
+        <p class="cargo">CTO</p>
+        <p>Este é o espaço para apresentar a equipe do negócio e o que a torna especial.</p>
+      </div>
+      <Foto src="sobre/cto" alt="Retrato de Gustavo Reis" celular="60vw" computador="21vw" />
+    </li>
+  </ul>
+
+  <BlocoTitulo etiqueta="Imprensa" titulo="Volaso na mídia" />
+  <p class="nota">Este é o espaço para apresentar o negócio ou a marca aos visitantes. Conte sobre a equipe, missão e diferenciais. Compartilhe os valores principais e o que este site tem a oferecer.</p>
+  <div class="imprensa">
+    <Foto src="campanhas/cazinha/01" alt="Palo Alto Tribunal" celular="42vw" computador="29vw" />
+    <Foto src="campanhas/cazinha/02" alt="TB Review" celular="42vw" computador="29vw" />
+    <Foto src="campanhas/cazinha/03" alt="RCR" celular="42vw" computador="29vw" />
+    <Foto src="campanhas/cazinha/04" alt="Finance" celular="42vw" computador="29vw" />
+  </div>
+</Base>

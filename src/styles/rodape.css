@@ -1,0 +1,17 @@
+/* RODAPÉ */
+.rodape{background:#000;color:var(--cinza);line-height:23.8px;min-height:326px;padding:18px var(--margem) 60px;display:grid;grid-template-columns:calc(436*var(--u)) calc(546*var(--u)) 1fr;align-content:start}
+.rodape .simbolo{width:69px}
+.rodape a:hover{color:#fff}
+.rodape .menu-rodape{display:none}
+.rodape .credito{grid-column:1/-1;justify-self:center;margin-top:78px;display:flex;align-items:center;gap:10px;color:#fff;line-height:1.2}
+.rodape .credito span{width:136px}
+.rodape .credito a{border:1px solid #fff;border-radius:21px;padding:10px 27px;font-size:13.6px;line-height:19px;transition:.2s}
+.rodape .credito a:hover{background:#fff;color:#000}
+@media(max-width:750px){
+  .rodape{font-size:15px;line-height:21px;grid-template-columns:131px 1fr;gap:40px 14px;padding-top:24px}
+  .rodape .menu-rodape{display:block}
+  .rodape .simbolo{width:79px;margin:0 0 0 20px}
+  .rodape .politicas{order:-1}.rodape .menu-rodape{order:-2}
+  .rodape .credito{margin-top:40px}
+}
+.rodape address{font-style:normal}

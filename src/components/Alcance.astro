@@ -1,0 +1,10 @@
+---
+interface Props { numeros: { valor: string; rotulo: string }[] }
+const { numeros } = Astro.props;
+---
+<section class="alcance">
+  <h2 class="titulo-mont surgir">O alcance da <b>nossa produção</b></h2>
+  <ol>
+    {numeros.map((n, i) => <li><span>{i + 1}</span><b>{n.valor}</b><p>{n.rotulo}</p></li>)}
+  </ol>
+</section>

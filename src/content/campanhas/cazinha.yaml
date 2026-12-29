@@ -1,0 +1,18 @@
+# ATENÇÃO: fotos de exemplo do Wix e textos repetidos da OTC. Trocar pelos reais.
+ordem: 2
+sobretitulo: Campanha 2025
+titulo: Cazinha Bistrô
+blocos:
+  - tipo: fotos
+    fotos: cazinha
+    modelo: vitrine
+  - tipo: ensaio
+    titulo: Posicionamento através da imagem
+    texto: Um ensaio pensado para elevar a percepção de profissionalismo e credibilidade da liderança, fortalecendo a identidade da Outdoor Training Company.
+    fotos: cazinha
+    modelo: quarteto
+  - tipo: artes
+    titulo: Artes para mídias digitais
+    texto: Um ensaio pensado para elevar a percepção de profissionalismo e credibilidade da liderança, fortalecendo a identidade da Outdoor Training Company.
+    fotos: cazinha
+    modelo: artes-duas

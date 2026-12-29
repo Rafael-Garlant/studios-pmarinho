@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/paginas-claras.css';
+import { destinoFormulario } from '../dados/site';
+---
+<Base titulo="Contato" descricao="Fale com o Studios P.Marinho." pagina="contato" classe="claro">
+  <section class="contato">
+    <h1 class="grande">Entre em contato</h1>
+    <p>Faça uma pergunta ou deixe um feedback sobre os nossos produtos. Preencha o formulário e responderemos o mais rápido possível.</p>
+    <form class="formulario" data-destino={destinoFormulario}>
+      <label>Nome *<input type="text" name="nome" required autocomplete="given-name"></label>
+      <label>Sobrenome *<input type="text" name="sobrenome" required autocomplete="family-name"></label>
+      <label class="inteiro">Email *<input type="email" name="email" required autocomplete="email"></label>
+      <label class="inteiro">Organização<input type="text" name="organizacao" autocomplete="organization"></label>
+      <label class="inteiro">Tipo de solicitação *<input type="text" name="tipo" required></label>
+      <label class="inteiro">Mensagem<textarea name="mensagem" placeholder="Insira sua mensagem"></textarea></label>
+      <button type="submit">ENVIAR MENSAGEM</button>
+      <p class="aviso" role="status"></p>
+    </form>
+  </section>
+  <script>import '../scripts/formulario';</script>
+</Base>

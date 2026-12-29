@@ -1,0 +1,9 @@
+ordem: 5
+titulo: COMEC 2026
+semTitulo: true
+blocos:
+  - tipo: ensaio
+    titulo: COMEC 2026
+    texto: Um ensaio pensado para elevar a percepção de profissionalismo e credibilidade da liderança, fortalecendo a identidade da Outdoor Training Company.
+    fotos: comec
+    modelo: duplo

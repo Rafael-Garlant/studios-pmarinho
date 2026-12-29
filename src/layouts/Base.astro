@@ -1,0 +1,50 @@
+---
+import '../styles/fontes.css';
+import '../styles/variaveis.css';
+import '../styles/base.css';
+import '../styles/cabecalho.css';
+import '../styles/rodape.css';
+import '../styles/componentes.css';
+import '../styles/animacoes.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { nome } from '../dados/site';
+import { link } from '../utils/link';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Página do menu que fica marcada. Vazio = Início. */
+  pagina?: string;
+  classe?: string;
+}
+const { titulo, descricao, pagina, classe } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} | {nome}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={`${titulo} | ${nome}`} />
+    <meta property="og:description" content={descricao} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body class={classe}>
+    <a class="pular" href="#conteudo">Ir para o conteúdo principal</a>
+    <Cabecalho pagina={pagina} />
+    <main id="conteudo"><slot /></main>
+    <Rodape pagina={pagina} />
+    <script>
+      import '../scripts/menu';
+      import '../scripts/animacoes';
+      import '../scripts/videos';
+      import '../scripts/mostrar-mais';
+      import '../scripts/carrossel';
+      import '../scripts/ampliar';
+    </script>
+  </body>
+</html>

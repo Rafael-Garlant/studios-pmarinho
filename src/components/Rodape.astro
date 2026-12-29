@@ -1,0 +1,21 @@
+---
+import simbolo from '../assets/logo/simbolo.svg?url';
+import { agencia, contato, nome } from '../dados/site';
+import { link } from '../utils/link';
+import ListaMenu from './ListaMenu.astro';
+const { pagina } = Astro.props as { pagina?: string };
+---
+<footer class="rodape">
+  <a class="simbolo" href={link()}><img src={simbolo} width="79" height="60" alt={`${nome}, página inicial`} /></a>
+  <nav class="menu-rodape" aria-label="Páginas"><ListaMenu pagina={pagina} /></nav>
+  <ul class="politicas">
+    <li><a href={link('politica-de-cookies')}>Política de Cookies</a></li>
+    <li><a href={link('politica-de-privacidade')}>Política de Privacidade</a></li>
+  </ul>
+  <address>
+    <a href={`mailto:${contato.email}`}>{contato.email}</a><br />
+    <a href={`tel:${contato.telefoneLink}`}>Tel.: {contato.telefone}</a><br />
+    {contato.endereco[0]}<br />{contato.endereco[1]}
+  </address>
+  <p class="credito"><span>Site desenvolvido por</span> <a href={agencia.site} target="_blank" rel="noopener">{agencia.nome}</a></p>
+</footer>

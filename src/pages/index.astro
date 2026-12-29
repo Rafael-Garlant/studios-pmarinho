@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/inicio.css';
+import Carrossel from '../components/Carrossel.astro';
+import Faixa from '../components/Faixa.astro';
+import Foto from '../components/Foto.astro';
+import GaleriaVideos from '../components/GaleriaVideos.astro';
+import VideoFundo from '../components/VideoFundo.astro';
+import { clientes } from '../dados/clientes';
+import { agencia } from '../dados/site';
+import { link } from '../utils/link';
+import { videosDaPasta } from '../utils/videos';
+
+const frentes = [
+  { titulo: 'TOP CREATOR', foto: 'card-topcreator', pagina: 'topcreator' },
+  { titulo: 'SOCIAL MIDIA PRO', foto: 'card-social-midia', pagina: 'social-midia' },
+  { titulo: 'COBERTURA DE EVENTOS', foto: 'card-eventos', pagina: 'cobertura-de-eventos' },
+  { titulo: 'CAMPANHAS', foto: 'card-campanhas', pagina: 'campanhas' },
+];
+const portfolio = [
+  { titulo: 'Cobertura de eventos', foto: 'portfolio-eventos', pagina: 'cobertura-de-eventos' },
+  { titulo: 'Criação de conteúdo', foto: 'portfolio-conteudo' },
+  { titulo: 'Social midia', foto: 'portfolio-social-midia', pagina: 'social-midia' },
+  { titulo: 'Campanhas', foto: 'portfolio-campanhas', pagina: 'campanhas' },
+];
+const descricao = 'Produção audiovisual, fotovisual e gestão publicitária para marcas que querem ser lembradas.';
+---
+<Base titulo="Início" descricao={descricao} pagina="" classe="pagina-inicio">
+  <section class="hero">
+    <VideoFundo src="home/hero" descricao="Bastidores de uma gravação do Studios P.Marinho" />
+    <h1 class="titulo surgir">Porque escolher o <b>Studios P.marinho?</b></h1>
+    <p class="surgir">{descricao}</p>
+  </section>
+
+  <section class="numeros">
+    <dl class="surgir">
+      <div><dt>Clientes Atendidos em 2 anos</dt><dd>08</dd></div>
+      <div><dt>Projetos concluídos</dt><dd>126</dd></div>
+    </dl>
+    <VideoFundo src="home/numeros" descricao="Animação do símbolo do Studios P.Marinho" />
+  </section>
+
+  <h2 class="titulo destaque-titulo surgir">Projetos em <b>destaque</b></h2>
+  <section aria-label="Vídeos em destaque">
+    <GaleriaVideos id="videos" videos={videosDaPasta('galeria')} altura={1746} alturaCelular={847} />
+  </section>
+
+  <section class="clientes">
+    <h2 class="titulo-medio surgir">Clientes que atendemos</h2>
+    <div class="esteira">
+      <ul>
+        {/* a lista aparece duas vezes para a esteira girar sem emenda; a cópia fica oculta para leitores de tela */}
+        {[false, true].map((copia) => clientes.map((c) => (
+          <li aria-hidden={copia ? 'true' : undefined}>
+            <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener" tabindex={copia ? -1 : undefined}>
+              <Foto src={`clientes/${c.foto}`} alt={copia ? '' : `${c.nome} no Instagram`} maximo={480} />
+            </a>
+          </li>
+        )))}
+      </ul>
+    </div>
+    <p>Clique na logo acima para acessar o <b>perfil do instagram.</b></p>
+  </section>
+
+  <section class="frentes">
+    <h2 class="surgir">Frentes de atuação e <b>especialidades</b></h2>
+    <Carrossel>
+      {frentes.map((f) => (
+        <a class="cartao" href={link(f.pagina)}><h3>{f.titulo}</h3><Foto src={`home/${f.foto}`} alt="" celular="40vw" computador="31vw" /></a>
+      ))}
+    </Carrossel>
+  </section>
+
+  <section class="portfolio">
+    <h2 class="titulo-medio surgir">Nosso Portfólio</h2>
+    <ul>
+      {portfolio.map((p) => {
+        const Item = p.pagina ? 'a' : 'span';
+        return (
+          <li>
+            <Item href={p.pagina && link(p.pagina)}><Foto src={`home/${p.foto}`} alt={p.titulo} celular="38vw" computador="22vw" /></Item>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="parceiros">
+    <h2 class="titulo-medio surgir">Parceiros na produção</h2>
+    <div class="agencia">
+      <VideoFundo src="home/agencia-hgm" descricao="Animação da marca Agência HGM" />
+      <div class="surgir">
+        <h3>{agencia.nome}</h3>
+        <p>Há mais de um ano, Studios P.Marinho e Agência HGM unem criatividade, estratégia e inovação para oferecer soluções completas em audiovisual e design. A HGM é responsável por <b>70% das assinaturas na pós-produção</b>, garantindo mais qualidade, eficiência e agilidade aos nossos clientes.</p>
+        <a class="botao botao-azul" href={agencia.instagram} target="_blank" rel="noopener">Instagram oficial</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucoes">
+    <h2 class="titulo surgir">Soluções e inovações <b>para o audiovisual.</b></h2>
+    <Faixa video="home/solucoes" descricao="Animação de encerramento" />
+  </section>
+</Base>

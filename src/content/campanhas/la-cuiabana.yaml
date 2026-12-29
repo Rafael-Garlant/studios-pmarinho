@@ -1,0 +1,29 @@
+# ATENÇÃO: o texto dos pratos é provisório. Trocar pelo real.
+ordem: 3
+sobretitulo: Campanha 2025
+titulo: La Cuiabana
+faixa:
+  foto: campanhas/la-cuiabana
+  descricao: La Cuiabana, pizzas napolitanas
+  altura: 500
+blocos:
+  - tipo: prato
+    titulo: Prato 1
+    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    fotos: prato-1
+  - tipo: prato
+    titulo: Prato 2
+    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    fotos: prato-2
+  - tipo: prato
+    titulo: Prato 3
+    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    fotos: prato-3
+  - tipo: prato
+    titulo: Prato 4
+    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    fotos: prato-4
+  - tipo: prato
+    titulo: Prato 5
+    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    fotos: prato-5

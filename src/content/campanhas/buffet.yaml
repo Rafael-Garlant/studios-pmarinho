@@ -1,0 +1,8 @@
+ordem: 4
+titulo: Fotografia Buffet
+subtitulo: COMEC 2026
+blocos:
+  - tipo: galeria
+    fotos: buffet
+    altura: 4340
+    alturaCelular: 926

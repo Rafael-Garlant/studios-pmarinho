@@ -1,0 +1,17 @@
+ordem: 1
+sobretitulo: Desenvolvimento de branding
+titulo: Outdoor Training Company
+blocos:
+  - tipo: fotos
+    fotos: otc-branding
+    modelo: branding
+  - tipo: ensaio
+    titulo: Posicionamento através da imagem
+    texto: Um ensaio pensado para elevar a percepção de profissionalismo e credibilidade da liderança, fortalecendo a identidade da Outdoor Training Company.
+    fotos: otc-ensaio
+    modelo: quarteto
+  - tipo: artes
+    titulo: Artes para mídias digitais
+    texto: Um ensaio pensado para elevar a percepção de profissionalismo e credibilidade da liderança, fortalecendo a identidade da Outdoor Training Company.
+    fotos: otc-artes
+    modelo: artes-tres

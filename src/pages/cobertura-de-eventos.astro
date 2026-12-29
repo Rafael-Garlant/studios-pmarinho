@@ -1,0 +1,15 @@
+---
+/* Os eventos vêm de src/content/eventos: um arquivo por evento. */
+import Base from '../layouts/Base.astro';
+import '../styles/eventos.css';
+import { getCollection } from 'astro:content';
+import Capa from '../components/Capa.astro';
+import Evento from '../components/Evento.astro';
+
+const eventos = (await getCollection('eventos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const descricao = 'Cobertura estratégica de grandes eventos, transmissões ao vivo, shows e produções corporativas.';
+---
+<Base titulo="Cobertura de Eventos" descricao={descricao} pagina="cobertura-de-eventos" classe="pagina-eventos">
+  <Capa foto="cobertura-de-eventos" alt="Cobertura de Eventos, Studios P.Marinho" titulo="PRODUÇÃO DE EVENTOS" texto={descricao} />
+  {eventos.map((evento) => <Evento evento={evento} />)}
+</Base>

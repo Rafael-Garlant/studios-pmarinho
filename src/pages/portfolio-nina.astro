@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/paginas-claras.css';
+import '../styles/inicio.css';
+import GaleriaVideos from '../components/GaleriaVideos.astro';
+
+// os vídeos 1 e 6 já estão na galeria da Home: usa os mesmos arquivos
+const videos = [
+  { video: 'galeria/06', capa: 'nina-doces/01' },
+  'nina-doces/02', 'nina-doces/03', 'nina-doces/04', 'nina-doces/05',
+  { video: 'galeria/02', capa: 'nina-doces/06' },
+  'nina-doces/07',
+];
+---
+<Base titulo="Portfólio Nina" descricao="Nina Doces: captação em tempo real e pós produção." pagina="portfolio-nina" classe="pagina-nina">
+  <section class="nina">
+    <h1>Nina Doces</h1>
+    <p>Tipo: Captação em tempo real e pós produção<br>Data: 2026</p>
+    <GaleriaVideos id="videos-nina" videos={videos} altura={1240} alturaCelular={735} colunas={2} />
+  </section>
+</Base>

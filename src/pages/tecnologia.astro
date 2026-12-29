@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/paginas-claras.css';
+import Abertura from '../components/Abertura.astro';
+import BlocoTitulo from '../components/BlocoTitulo.astro';
+import Foto from '../components/Foto.astro';
+---
+<Base titulo="Tecnologia" descricao="Página do modelo original." pagina="tecnologia" classe="claro">
+  {/* Página do modelo do Wix (empresa fictícia "Volaso"). Não está no menu; apagar se não for usar. */}
+  <Abertura src="tecnologia/capa" titulo="É hora da Volaso assumir a direção" />
+
+  <BlocoTitulo etiqueta="Robô Volaso" titulo="Tecnologia de percepção" />
+  <p class="nota">Projetado para dirigir de forma autônoma, o robô de entregas da Volaso usa tecnologia de ponta com sensores de percepção para tomar decisões com consciência ambiental.</p>
+  <ul class="produtos">
+    <li><div><h3 class="etiqueta">Segurança viária</h3><p>Este é o espaço para descrever o produto. Adicione uma breve visão geral com recursos importantes, preços e demais informações para um cliente potencial. Considere incluir uma imagem ou vídeo do produto para aumentar as vendas.</p></div><Foto src="tecnologia/seguranca" alt="Robô de entregas na calçada" celular="65vw" computador="45vw" /></li>
+    <li><div><h3 class="etiqueta">Baixas emissões e eficiência</h3><p>Este é o espaço para descrever o produto. Adicione uma breve visão geral com recursos importantes, preços e demais informações para um cliente potencial. Considere incluir uma imagem ou vídeo do produto para aumentar as vendas.</p></div><Foto src="tecnologia/eficiencia" alt="Detalhe do motor do robô" celular="65vw" computador="45vw" /></li>
+  </ul>
+
+  <BlocoTitulo etiqueta="Produtos digitais da Volaso" titulo="Experiência intuitiva" />
+  <p class="nota">Desenvolvemos um aplicativo para que cada robô possa entregar mercadorias em áreas residenciais com segurança e tomar decisões em tempo real.</p>
+  <section class="lado">
+    <Foto src="tecnologia/protecao-de-dados" alt="Mulher sorrindo com uma encomenda" celular="65vw" computador="45vw" />
+    <div class="surgir"><h3 class="etiqueta">Proteção de dados</h3><p>Este é o espaço para descrever o produto. Adicione uma breve visão geral com recursos importantes, preços e demais informações para um cliente potencial. Considere incluir uma imagem ou vídeo do produto para aumentar as vendas.</p></div>
+  </section>
+  <section class="lado invertido">
+    <div class="surgir"><h3 class="etiqueta">Informações em tempo real</h3><p>Este é o espaço para descrever o produto. Adicione uma breve visão geral com recursos importantes, preços e demais informações para um cliente potencial. Considere incluir uma imagem ou vídeo do produto para aumentar as vendas.</p></div>
+    <Foto src="tecnologia/tempo-real" alt="Aplicativo aberto em um celular" celular="65vw" computador="45vw" />
+  </section>
+</Base>

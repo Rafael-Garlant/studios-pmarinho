@@ -1,0 +1,50 @@
+# A cada envio para a branch main, monta o site e publica no GitHub Pages.
+# Só precisa ligar uma vez: Settings > Pages > Source: "GitHub Actions".
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      # guarda as fotos já redimensionadas, para as próximas publicações serem rápidas
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: fotos-${{ hashFiles('src/assets/**', 'src/components/Foto*.astro') }}
+          restore-keys: fotos-
+      - run: npm ci
+      - run: npm run build -- --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@v5

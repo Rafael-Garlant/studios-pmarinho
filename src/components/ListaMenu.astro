@@ -1,0 +1,8 @@
+---
+import { menu } from '../dados/site';
+import { link } from '../utils/link';
+const { pagina } = Astro.props as { pagina?: string };
+---
+<ul>
+  {menu.map((m) => <li><a href={link(m.pagina)} aria-current={m.pagina === pagina ? 'page' : undefined}>{m.texto}</a></li>)}
+</ul>

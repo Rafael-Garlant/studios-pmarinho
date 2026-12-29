@@ -1,0 +1,14 @@
+---
+/* As campanhas vêm de src/content/campanhas: um arquivo por campanha. */
+import Base from '../layouts/Base.astro';
+import '../styles/campanhas.css';
+import { getCollection } from 'astro:content';
+import Campanha from '../components/Campanha.astro';
+import Capa from '../components/Capa.astro';
+
+const campanhas = (await getCollection('campanhas')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo="Campanhas" descricao="Campanhas, branding, ensaios e artes para mídias digitais produzidos pelo Studios P.Marinho." pagina="campanhas" classe="pagina-campanhas">
+  <Capa foto="campanhas" alt="Campanhas, Studios P.Marinho" titulo="Campanhas" />
+  {campanhas.map((campanha) => <Campanha campanha={campanha} />)}
+</Base>
