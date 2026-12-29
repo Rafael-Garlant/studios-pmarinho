@@ -1,0 +1,22 @@
+@layer geral {
+  /* O JS põe .js no <html>; sem JavaScript tudo aparece normalmente. */
+  .js .surgir {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s, transform .9s cubic-bezier(.2, .7, .2, 1);
+  }
+  .js .surgir.visivel {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .js .surgir {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

@@ -1,15 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
-import '../styles/inicio.css';
-import Carrossel from '../components/Carrossel.astro';
-import Faixa from '../components/Faixa.astro';
-import Foto from '../components/Foto.astro';
-import GaleriaVideos from '../components/GaleriaVideos.astro';
-import VideoFundo from '../components/VideoFundo.astro';
-import { clientes } from '../dados/clientes';
-import { agencia } from '../dados/site';
-import { link } from '../utils/link';
-import { videosDaPasta } from '../utils/videos';
+import Base from '@/layouts/Base.astro';
+import '@/styles/paginas/inicio.css';
+import Carrossel from '@/components/midia/Carrossel.astro';
+import Faixa from '@/components/secoes/Faixa.astro';
+import Foto from '@/components/midia/Foto.astro';
+import GaleriaVideos from '@/components/midia/GaleriaVideos.astro';
+import VideoFundo from '@/components/midia/VideoFundo.astro';
+import { clientes } from '@/dados/clientes';
+import { agencia } from '@/dados/site';
+import { link } from '@/utils/link';
+import { videosDaPasta } from '@/utils/videos';
 
 const frentes = [
   { titulo: 'TOP CREATOR', foto: 'card-topcreator', pagina: 'topcreator' },

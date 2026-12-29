@@ -1,0 +1,13 @@
+---
+/** Foto de um lado e texto do outro. `invertido` põe o texto à esquerda. */
+import '@/styles/componentes/lado-a-lado.css';
+import Foto from '@/components/midia/Foto.astro';
+
+interface Props { foto: string; alt: string; invertido?: boolean }
+const { foto, alt, invertido } = Astro.props;
+---
+<section class:list={['lado', { invertido }]}>
+  {!invertido && <Foto src={foto} alt={alt} computador="45vw" />}
+  <div class="surgir"><slot /></div>
+  {invertido && <Foto src={foto} alt={alt} computador="45vw" />}
+</section>

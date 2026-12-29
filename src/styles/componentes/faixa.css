@@ -1,0 +1,29 @@
+@layer componentes {
+  /* Faixa larga com vídeo ou imagem */
+  .faixa {
+    position: relative;
+    overflow: hidden;
+    height: calc(var(--altura, 480)*var(--u));
+    background: #000;
+  }
+  .faixa > video,
+  .faixa > img.fundo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .faixa .selo {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: calc(875*var(--u));
+  }
+  @media (max-width: 750px) {
+    .faixa {
+      height: calc(235*var(--u));
+    }
+    .faixa .selo {
+      width: calc(270*var(--u));
+    }
+  }
+}

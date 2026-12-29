@@ -1,12 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import '../styles/social-midia.css';
-import Capa from '../components/Capa.astro';
-import Carrossel from '../components/Carrossel.astro';
-import CasoNina from '../components/CasoNina.astro';
-import Foto from '../components/Foto.astro';
-import VideoFundo from '../components/VideoFundo.astro';
-import { agencia, descricaoServicos } from '../dados/site';
+import Base from '@/layouts/Base.astro';
+import '@/styles/paginas/social-midia.css';
+import Capa from '@/components/secoes/Capa.astro';
+import Carrossel from '@/components/midia/Carrossel.astro';
+import CasoNina from '@/components/secoes/CasoNina.astro';
+import Foto from '@/components/midia/Foto.astro';
+import VideoFundo from '@/components/midia/VideoFundo.astro';
+import { agencia, descricaoServicos } from '@/dados/site';
 
 const marcas = [
   { auto: 1 as const, itens: [['01', 'Nina Doces'], ['02', 'OTC Outdoor Training Company'], ['03', 'Capriata Fest']] },

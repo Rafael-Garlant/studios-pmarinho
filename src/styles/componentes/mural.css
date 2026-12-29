@@ -1,0 +1,35 @@
+@layer componentes {
+  /* Mural em colunas (fotos ou vídeos) com "mostrar mais" */
+  .mural {
+    display: flex;
+    gap: var(--vao, calc(18*var(--u)));
+    align-items: flex-start;
+  }
+  .mural .coluna {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: var(--vao, calc(18*var(--u)));
+  }
+  .mural button {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  .mural button:not(.video-item) img {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 750px) {
+    .mural {
+      --vao: calc(10*var(--u));
+      flex-wrap: wrap;
+    }
+    .mural .coluna {
+      flex: 1 1 45%;
+    }
+  }
+  .fotos {
+    padding: 0 calc(6*var(--u));
+  }
+}

@@ -1,0 +1,13 @@
+@layer paginas {
+  .pagina-campanhas main {
+    font-family: var(--fonte-destaque);
+  }
+  .pagina-campanhas .capa > img {
+    height: calc(540*var(--u));
+  }
+  @media (max-width: 750px) {
+    .pagina-campanhas .capa > img {
+      height: calc(170*var(--u));
+    }
+  }
+}

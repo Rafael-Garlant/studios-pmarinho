@@ -1,0 +1,39 @@
+---
+/** Grade de fotos recortadas. Cada `modelo` tem um desenho, definido em styles/componentes/mosaico.css. */
+import '@/styles/componentes/mosaico.css';
+import { pasta } from '@/utils/imagens';
+import FotoAmpliavel from '@/components/midia/FotoAmpliavel.astro';
+
+interface Props {
+  /** Pasta dentro de src/assets/fotos */
+  fotos: string;
+  alt: string;
+  modelo: 'branding' | 'vitrine' | 'quarteto' | 'duplo' | 'artes-tres' | 'artes-duas' | 'colagem' | 'tres-colunas';
+  id?: string;
+  style?: string;
+  class?: string;
+}
+const { fotos, alt, modelo, id, style, class: classe } = Astro.props;
+let itens = pasta(fotos).map((src, i) => ({ src, ordem: i + 1, larga: false }));
+
+if (modelo === 'vitrine') itens = itens.map((f, i) => ({ ...f, larga: i % 3 === 0 }));
+if (modelo === 'colagem') {
+  // fotos deitadas ocupam a linha toda; se as em pé forem ímpares, a última também
+  const deitadas = itens.filter((f) => f.src.width > f.src.height).map((f) => ({ ...f, larga: true }));
+  const emPe = itens.filter((f) => f.src.width <= f.src.height);
+  if (emPe.length % 2) emPe[emPe.length - 1].larga = true;
+  itens = [...deitadas, ...emPe];
+}
+const umaPorLinha = ['branding', 'vitrine', 'artes-tres', 'artes-duas'].includes(modelo);
+const tamanhos = umaPorLinha ? { celular: '60vw', computador: '34vw' } : {};
+
+// "branding": três blocos lado a lado, com as fotos grandes e pequenas alternadas
+const blocos = modelo === 'branding'
+  ? [[0, 1, 2], [3, 4, 5], [6, 7]].map((b) => b.filter((i) => itens[i]).map((i) => ({ ...itens[i], larga: [0, 5, 6, 7].includes(i) })))
+  : [];
+---
+<div class:list={['mosaico', modelo, classe]} id={id} style={style} data-galeria>
+  {modelo === 'branding'
+    ? blocos.map((b) => <div>{b.map(({ larga, ...f }) => <FotoAmpliavel {...f} {...tamanhos} alt={alt} class={larga ? 'larga' : undefined} />)}</div>)
+    : itens.map(({ larga, ...f }) => <FotoAmpliavel {...f} {...tamanhos} alt={alt} class={larga ? 'larga' : undefined} />)}
+</div>

@@ -1,0 +1,25 @@
+@layer componentes {
+  .abertura {
+    height: 100vh;
+    min-height: 600px;
+    background: var(--fundo) center/cover no-repeat;
+    padding: calc(var(--cabecalho) + 26px) var(--margem) 0;
+  }
+  .abertura h1 {
+    font: 300 calc(83.25*var(--u))/1.1 var(--fonte-fina);
+    letter-spacing: -.02em;
+  }
+  .abertura h1 {
+    max-width: calc(840*var(--u));
+  }
+  @media (max-width: 750px) {
+    .abertura {
+      background-image: var(--fundo-celular);
+      height: calc(680*var(--u));
+      min-height: 0;
+    }
+    .abertura h1 {
+      font-size: calc(50*var(--u));
+    }
+  }
+}

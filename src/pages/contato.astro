@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import '../styles/paginas-claras.css';
-import { destinoFormulario } from '../dados/site';
+import Base from '@/layouts/Base.astro';
+import '@/styles/paginas/contato.css';
+import { destinoFormulario } from '@/dados/site';
 ---
 <Base titulo="Contato" descricao="Fale com o Studios P.Marinho." pagina="contato" classe="claro">
   <section class="contato">
@@ -18,5 +18,5 @@ import { destinoFormulario } from '../dados/site';
       <p class="aviso" role="status"></p>
     </form>
   </section>
-  <script>import '../scripts/formulario';</script>
+  <script>import '@/scripts/formulario';</script>
 </Base>

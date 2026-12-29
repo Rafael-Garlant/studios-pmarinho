@@ -1,0 +1,28 @@
+@layer paginas {
+  .nina {
+    padding-top: calc(var(--cabecalho) + calc(37*var(--u)));
+    text-align: center;
+  }
+  .nina h1 {
+    font: 700 calc(90.9*var(--u))/1.4 var(--fonte-fina);
+  }
+  .nina > p:not(.mais) {
+    font: 300 calc(22.7*var(--u))/1.4 var(--fonte-fina);
+    color: var(--cinza);
+  }
+  .nina .videos {
+    margin-top: calc(38*var(--u));
+    margin-bottom: 0;
+  }
+  .nina .video-item {
+    aspect-ratio: 552/981;
+  }
+  @media (max-width: 750px) {
+    .nina h1 {
+      font-size: calc(40*var(--u));
+    }
+    .nina > p:not(.mais) {
+      font-size: calc(14*var(--u));
+    }
+  }
+}

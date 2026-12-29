@@ -1,0 +1,18 @@
+@layer componentes {
+  .recolhivel {
+    overflow: hidden;
+    max-height: calc(var(--altura)*var(--u));
+  }
+  .recolhivel.aberto {
+    max-height: none;
+  }
+  .mais {
+    text-align: center;
+    padding: calc(22*var(--u)) 0;
+  }
+  @media (max-width: 750px) {
+    .recolhivel {
+      max-height: calc(var(--altura-cel)*var(--u));
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@layer componentes {
+  .botao {
+    display: inline-grid;
+    place-items: center;
+    transition: background-color .2s, color .2s;
+  }
+  .botao-borda {
+    min-width: 158px;
+    height: 48px;
+    border: 1px solid #fff;
+    border-radius: 10px;
+    background: #000;
+  }
+  .botao-borda:hover {
+    background: #fff;
+    color: #000;
+  }
+  .botao-branco {
+    min-width: 142px;
+    height: 45px;
+    border: 1px solid #fff;
+    border-radius: 9px;
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+  }
+  .botao-branco:hover {
+    background: #000;
+    color: #fff;
+  }
+  .botao-azul {
+    background: var(--azul);
+    border-radius: 22px;
+    font-weight: 700;
+    padding: 0 22px;
+    height: 47px;
+  }
+  .botao-azul:hover {
+    background: #0050c8;
+  }
+  @media (max-width: 750px) {
+    .botao-azul {
+      border-radius: 6px;
+      height: 41px;
+    }
+  }
+}

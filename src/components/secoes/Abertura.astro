@@ -1,0 +1,12 @@
+---
+/** Foto de tela cheia com um título, usada nas páginas claras. */
+import '@/styles/componentes/abertura.css';
+import { getImage } from 'astro:assets';
+import { foto } from '@/utils/imagens';
+const { src, titulo } = Astro.props as { src: string; titulo: string };
+const imagem = foto(src);
+const [grande, pequena] = await Promise.all([1920, 900].map((width) => getImage({ src: imagem, width: Math.min(imagem.width, width), quality: 74 })));
+---
+<section class="abertura" style={`--fundo:url(${grande.src});--fundo-celular:url(${pequena.src})`}>
+  <h1 class="surgir">{titulo}</h1>
+</section>

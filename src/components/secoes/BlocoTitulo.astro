@@ -1,0 +1,12 @@
+---
+/** Linha, etiqueta pequena e título grande. O texto de dentro, se houver, vira a nota à direita. */
+import '@/styles/componentes/bloco-titulo.css';
+
+interface Props { etiqueta: string; titulo: string }
+const { etiqueta, titulo } = Astro.props;
+---
+<div class="bloco-titulo surgir">
+  <h2 class="etiqueta">{etiqueta}</h2>
+  <p class="grande">{titulo}</p>
+</div>
+{Astro.slots.has('default') && <p class="nota"><slot /></p>}

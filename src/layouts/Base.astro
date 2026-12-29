@@ -1,15 +1,14 @@
 ---
-import '../styles/fontes.css';
-import '../styles/variaveis.css';
-import '../styles/base.css';
-import '../styles/cabecalho.css';
-import '../styles/rodape.css';
-import '../styles/componentes.css';
-import '../styles/animacoes.css';
-import Cabecalho from '../components/Cabecalho.astro';
-import Rodape from '../components/Rodape.astro';
-import { nome } from '../dados/site';
-import { link } from '../utils/link';
+import '@/styles/geral/fontes.css';
+import '@/styles/geral/variaveis.css';
+import '@/styles/geral/base.css';
+import '@/styles/geral/animacoes.css';
+import '@/styles/componentes/titulos.css';
+import '@/styles/componentes/botoes.css';
+import Cabecalho from '@/components/estrutura/Cabecalho.astro';
+import Rodape from '@/components/estrutura/Rodape.astro';
+import { nome } from '@/dados/site';
+import { link } from '@/utils/link';
 
 interface Props {
   titulo: string;
@@ -25,6 +24,8 @@ const { titulo, descricao, pagina, classe } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Prioridade do CSS: páginas vencem componentes, que vencem o geral, em qualquer ordem de import. */}
+    <style is:inline>@layer geral, componentes, paginas;</style>
     <title>{titulo} | {nome}</title>
     <meta name="description" content={descricao} />
     <meta property="og:title" content={`${titulo} | ${nome}`} />
@@ -39,12 +40,12 @@ const { titulo, descricao, pagina, classe } = Astro.props;
     <main id="conteudo"><slot /></main>
     <Rodape pagina={pagina} />
     <script>
-      import '../scripts/menu';
-      import '../scripts/animacoes';
-      import '../scripts/videos';
-      import '../scripts/mostrar-mais';
-      import '../scripts/carrossel';
-      import '../scripts/ampliar';
+      import '@/scripts/menu';
+      import '@/scripts/animacoes';
+      import '@/scripts/videos';
+      import '@/scripts/mostrar-mais';
+      import '@/scripts/carrossel';
+      import '@/scripts/ampliar';
     </script>
   </body>
 </html>

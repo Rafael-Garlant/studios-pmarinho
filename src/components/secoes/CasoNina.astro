@@ -1,0 +1,64 @@
+---
+/** Os três quadros do caso Nina Doces. Aparecem duas vezes na página: em fundo escuro e claro. */
+import '@/styles/componentes/caso-nina.css';
+import { getImage } from 'astro:assets';
+import { foto } from '@/utils/imagens';
+import Foto from '@/components/midia/Foto.astro';
+
+const { tema } = Astro.props as { tema: 'escuro' | 'claro' };
+
+/** Tamanho da letra no computador e no celular */
+const letra = (computador: number, celular: number) => `--t:${computador};--tc:${celular}`;
+
+async function fundo(nome: string) {
+  const src = foto(`social/${nome}`);
+  const [grande, pequeno] = await Promise.all([1920, 800].map((width) => getImage({ src, width: Math.min(src.width, width), quality: 74 })));
+  return `--fundo:url(${grande.src});--fundo-celular:url(${pequeno.src})`;
+}
+const escuro = tema === 'escuro';
+const fundos = {
+  antes: escuro ? await fundo('fundo-antes') : undefined,
+  numeros: escuro ? await fundo('fundo-numeros') : undefined,
+  desempenho: await fundo(escuro ? 'fundo-desempenho' : 'fundo-desempenho-claro'),
+};
+---
+<section class:list={['caso antes', tema]} style={fundos.antes}>
+  <h2 style={letra(77.4, 43.5)}>ANTES</h2>
+  <Foto src="social/celulares-antes" alt="Perfil da Nina Doces no Instagram antes do trabalho" computador="55vw" />
+  <div class="surgir">
+    <p style={letra(86.3, 32.3)}><b>BAIXA TRAÇÃO.</b></p>
+    <p style={letra(37.7, 16.1)}>POUCA EXPANSÃO. UMA PRESENÇA</p>
+    <p style={letra(49.7, 16.1)}>DIGITAL QUE <b>PRECISAVA</b></p>
+    <p class="preto" style={letra(100.5, 33.9)}>DE DIREÇÃO.</p>
+  </div>
+</section>
+
+<section class:list={['caso numeros-caso', tema]} style={fundos.numeros}>
+  <div class="surgir">
+    <p style={letra(102, 27.5)}><b>4,6 MILHÕES</b></p>
+    <p style={letra(48.4, 17)}>DE VIZUALIZAÇÕES</p>
+    <div class="par">
+      <p class="preto" style={letra(71.7, 22.6)}>APENAS</p>
+      <p class="preto menor" style={letra(31.6, 12.9)}>61 MIL PESSOAS ENGAJADAS.</p>
+    </div>
+    <p style={letra(36.1, 14.5)}>CRESCIMENTO LIMITADO A</p>
+    <p class="preto gigante" style={letra(198, 53.6)}>7 MIL</p>
+    <p style={letra(85.4, 23.1)}><b>SEGUIDORES</b></p>
+  </div>
+  <Foto src="social/celular-numeros" alt="Perfil da Nina Doces em um celular" celular="55vw" computador="29vw" />
+</section>
+
+<section class:list={['caso desempenho', tema]} style={fundos.desempenho}>
+  <div class="surgir">
+    <p style={letra(23.5, 12.1)}>DESEMPENHO</p>
+    <p class="preto" style={letra(74.2, 27.6)}>32,7 MILHÕES</p>
+    <p style={letra(30.6, 12.1)}><b>DE VISUALIZAÇÕES.</b></p>
+    <p class="preto" style={letra(71.8, 27.5)}>7,5 MILHÕES</p>
+    <p style={letra(22, 12.1)}><b>DE CONTAS ALCANÇADAS</b></p>
+  </div>
+  <a href="https://www.instagram.com/ninadocesgourmett/" target="_blank" rel="noopener">
+    <Foto src="social/celular-desempenho-2" alt="" celular="60vw" computador="40vw" />
+    <Foto src="social/celular-desempenho-1" alt="Abrir o perfil da Nina Doces no Instagram" celular="60vw" computador="40vw" />
+  </a>
+  <Foto src="social/clique-no-celular" alt="Clique no celular para acessar o perfil" celular="60vw" computador="40vw" class="dica" />
+</section>

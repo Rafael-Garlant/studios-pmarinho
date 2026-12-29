@@ -7,15 +7,20 @@ Código, nomes, comentários e commits em português.
 
 ## Regras que quebram o site se ignoradas
 
-- **Ordem do CSS:** em cada página, `import Base from '../layouts/Base.astro'` vem antes de qualquer `import '../styles/...'`. Invertido, o estilo geral sobrescreve o da página, sem erro nenhum.
+- **Camadas do CSS:** todo arquivo em `src/styles/` fica dentro de `@layer geral`, `componentes` ou `paginas`, conforme a pasta. Página vence componente, que vence o geral, em qualquer ordem de import. CSS fora de uma camada vence todas e quebra essa lógica.
+- **Cada peça importa o próprio CSS:** o componente importa `styles/componentes/x.css`, e a página, `styles/paginas/x.css`. Ajuste de um componente numa página só vai no CSS da página.
 - **Links internos:** sempre `link('pagina')`, de `src/utils/link.ts`. O site fica na subpasta `/studios-pmarinho/`, então `href="/pagina"` funciona no `npm run dev` e quebra no ar.
 - **Fotos:** sempre pelos componentes `Foto` ou `FotoAmpliavel`, com o arquivo em `src/assets/fotos/`. Uma `<img>` direta baixa a foto inteira no celular.
 - **Vídeos de fundo:** sempre pelo `VideoFundo`, que só carrega o vídeo quando ele aparece na tela. Vídeo é o que mais pesa no site, não foto.
 - **Enviar para a `main` publica o site na hora.** Não há etapa de revisão.
 
+## Imports
+
+Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
+
 ## Medidas
 
-`--u` (em `src/styles/variaveis.css`) equivale a 1px do layout original: base de 1440px no computador e de 390px no celular (até 750px). Por isso os tamanhos aparecem como `calc(80*var(--u))`. Mantenha esse padrão nos elementos que acompanham a largura da tela.
+`--u` (em `src/styles/geral/variaveis.css`) equivale a 1px do layout original: base de 1440px no computador e de 390px no celular (até 750px). Por isso os tamanhos aparecem como `calc(80*var(--u))`. Mantenha esse padrão nos elementos que acompanham a largura da tela.
 
 ## Decisões e motivos
 
@@ -29,7 +34,7 @@ Código, nomes, comentários e commits em português.
 ## Antes de enviar
 
 1. `npm run check` e `npm run build`, sem erros.
-2. `npm run preview` e conferir as páginas alteradas em 1440px e 390px de largura. Mudança em `componentes.css`, `base.css` ou `Base.astro` afeta todas as páginas.
+2. `npm run preview` e conferir as páginas alteradas em 1440px e 390px de largura. Mudança em `Base.astro`, `styles/geral/`, `titulos.css` ou `botoes.css` afeta todas as páginas.
 3. Depois de publicar, abrir a página no endereço real: erro de subpasta só aparece lá.
 
 ## Conteúdo ainda falso

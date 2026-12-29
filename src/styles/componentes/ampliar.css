@@ -1,0 +1,41 @@
+@layer componentes {
+  /* Janela para foto/vídeo ampliado */
+  .ampliar {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: #000e;
+  }
+  .ampliar[open] {
+    display: grid;
+    place-items: center;
+  }
+  .ampliar::backdrop {
+    background: #000;
+  }
+  .ampliar .conteudo {
+    display: grid;
+    place-items: center;
+  }
+  .ampliar img,
+  .ampliar video {
+    max-width: 92vw;
+    max-height: 90dvh;
+    object-fit: contain;
+  }
+  .ampliar .fechar {
+    position: absolute;
+    right: 20px;
+    top: 14px;
+    width: 44px;
+    height: 44px;
+    color: #fff;
+    font: 300 38px/1 var(--fonte-fina);
+  }
+  .ampliar .seta[hidden] {
+    display: none;
+  }
+}

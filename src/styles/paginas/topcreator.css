@@ -1,0 +1,10 @@
+@layer paginas {
+  .pagina-topcreator main {
+    min-height: calc(1418*var(--u));
+  }
+  @media (max-width: 750px) {
+    .pagina-topcreator main {
+      min-height: calc(783*var(--u));
+    }
+  }
+}

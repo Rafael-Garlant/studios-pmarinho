@@ -1,0 +1,6 @@
+---
+import '@/styles/componentes/mostrar-mais.css';
+interface Props { alvo: string; texto?: string; borda?: boolean }
+const { alvo, texto = 'VER MAIS', borda } = Astro.props;
+---
+<p class="mais"><button type="button" class:list={['botao', borda ? 'botao-borda' : 'botao-branco']} data-mais={alvo}>{texto}</button></p>

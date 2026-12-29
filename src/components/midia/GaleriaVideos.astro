@@ -1,0 +1,33 @@
+---
+/** Grade de vídeos: mostra as capas e abre o vídeo ao clicar. */
+import '@/styles/componentes/setas.css';
+import '@/styles/componentes/ampliar.css';
+import '@/styles/componentes/galeria-videos.css';
+import { capa } from '@/utils/imagens';
+import { link } from '@/utils/link';
+import Foto from '@/components/midia/Foto.astro';
+import MostrarMais from '@/components/midia/MostrarMais.astro';
+
+interface Props {
+  id: string;
+  /** Caminhos em public/video, sem extensão. A capa tem o mesmo nome em src/assets/capas;
+   *  para usar outra, passe { video, capa }. */
+  videos: (string | { video: string; capa: string })[];
+  altura: number;
+  alturaCelular: number;
+  colunas?: number;
+}
+const { id, altura, alturaCelular, colunas = 3 } = Astro.props;
+const videos = Astro.props.videos.map((v) => (typeof v === 'string' ? { video: v, capa: v } : v));
+---
+<div class="videos recolhivel" id={id} data-galeria style={`--colunas:${colunas};--altura:${altura};--altura-cel:${alturaCelular}`}>
+  {videos.map((v, i) => {
+    const imagem = capa(v.capa);
+    return (
+      <button type="button" class="video-item" data-video={link(`video/${v.video}.mp4`)} data-ordem={i + 1} aria-label={`Assistir ao vídeo ${i + 1} de ${videos.length}`}>
+        {imagem && <Foto src={imagem} alt="" celular="40vw" computador={colunas === 2 ? '39vw' : '26vw'} />}
+      </button>
+    );
+  })}
+</div>
+<MostrarMais alvo={id} texto="Mostrar mais" borda />

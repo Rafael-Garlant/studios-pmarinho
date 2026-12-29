@@ -1,0 +1,35 @@
+---
+/** Um evento completo, montado a partir de um arquivo de src/content/eventos. */
+import '@/styles/componentes/evento.css';
+import { render, type CollectionEntry } from 'astro:content';
+import { pasta } from '@/utils/imagens';
+import Alcance from '@/components/secoes/Alcance.astro';
+import Faixa from '@/components/secoes/Faixa.astro';
+import Mural from '@/components/midia/Mural.astro';
+import Storys from '@/components/secoes/Storys.astro';
+import Vimeo from '@/components/midia/Vimeo.astro';
+
+interface Props { evento: CollectionEntry<'eventos'> }
+const { evento } = Astro.props;
+const { titulo, ano, faixa, vimeo, storys, alcance, altura, alturaCelular } = evento.data;
+const { Content } = await render(evento);
+// as fotos entram sozinhas se existir a pasta com o mesmo nome do arquivo
+const fotos = `eventos/${evento.id}`;
+---
+<Faixa {...faixa} />
+<section class:list={['evento', vimeo?.deitado && 'deitado']}>
+  <div class="surgir">
+    <p class="ano">{ano}</p>
+    <h2>{titulo}</h2>
+    <div class="texto"><Content /></div>
+  </div>
+  {vimeo && <Vimeo id={vimeo.id} codigo={vimeo.codigo} titulo={`Vídeo: ${titulo}`} />}
+</section>
+{storys && <Storys videos={storys} />}
+{pasta(fotos).length > 0 && (
+  <section>
+    <h2 class="fotografia surgir">Fotografia</h2>
+    <Mural id={`fotos-${evento.id}`} fotos={fotos} alt={titulo} altura={altura} alturaCelular={alturaCelular} />
+  </section>
+)}
+{alcance && <Alcance numeros={alcance} />}

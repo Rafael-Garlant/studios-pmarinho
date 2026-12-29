@@ -1,0 +1,60 @@
+@layer componentes {
+  .alcance {
+    padding: calc(27*var(--u)) calc(125*var(--u)) calc(167*var(--u));
+  }
+  .alcance ol {
+    list-style: none;
+    margin: calc(78*var(--u)) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(41*var(--u));
+  }
+  .alcance li {
+    border: 1px solid #fff;
+    border-radius: 21px;
+    padding: calc(18*var(--u)) calc(26*var(--u)) calc(33*var(--u));
+  }
+  .alcance span {
+    display: block;
+    font-weight: 700;
+    font-size: calc(45.5*var(--u));
+    line-height: 1.4;
+  }
+  .alcance li b {
+    display: block;
+    font: 700 calc(141*var(--u))/1.4 var(--fonte-destaque);
+  }
+  .alcance p {
+    font-weight: 700;
+    font-size: calc(29*var(--u));
+    line-height: 1.6;
+    margin-top: calc(9*var(--u));
+  }
+  @media (max-width: 750px) {
+    .alcance {
+      padding: calc(30*var(--u)) calc(22*var(--u)) calc(40*var(--u));
+    }
+    .alcance ol {
+      display: block;
+      margin-top: calc(30*var(--u));
+    }
+    .alcance li {
+      border: 0;
+      border-bottom: 1px solid #fff;
+      border-radius: 0;
+      margin: 0 calc(-22*var(--u));
+      padding: calc(12*var(--u)) calc(22*var(--u));
+    }
+    .alcance span {
+      font-size: calc(24*var(--u));
+    }
+    .alcance li b {
+      font-size: calc(72.7*var(--u));
+    }
+    .alcance p {
+      font-size: calc(13.7*var(--u));
+      margin: 0;
+    }
+  }
+}

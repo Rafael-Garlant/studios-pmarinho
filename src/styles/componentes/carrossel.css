@@ -1,0 +1,20 @@
+@layer componentes {
+  /* Carrossel */
+  .carrossel {
+    position: relative;
+  }
+  .trilho {
+    display: flex;
+    gap: calc(10*var(--u));
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .trilho > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}

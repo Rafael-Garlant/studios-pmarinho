@@ -22,7 +22,9 @@ npm run check    # procura erros
 | Eventos | `src/content/eventos/` |
 | Campanhas | `src/content/campanhas/` |
 | Texto de uma página | `src/pages/` |
-| Cores e fontes | `src/styles/variaveis.css` |
+| Cores e fontes | `src/styles/geral/variaveis.css` |
+| Aparência de uma página | `src/styles/paginas/` |
+| Aparência de uma peça (carrossel, botões, rodapé...) | `src/styles/componentes/` |
 
 ## Adicionar um evento
 
@@ -42,8 +44,11 @@ Cada envio para a branch `main` publica o site sozinho (`.github/workflows/publi
 
 ## Pastas
 
-- `src/components/`: as peças (cabeçalho, rodapé, galeria, evento...).
-- `src/layouts/Base.astro`: a base comum a todas as páginas.
+- `src/components/estrutura/`: cabeçalho, rodapé e menu.
+- `src/components/midia/`: foto, vídeo, galerias e carrossel.
+- `src/components/secoes/`: blocos de página, como capa, faixa, evento e campanha.
+- `src/layouts/`: a base comum a todas as páginas e o modelo das políticas.
+- `src/styles/`: `geral/`, `componentes/` (um arquivo por peça) e `paginas/` (um por página).
 - `src/scripts/`: menu, carrossel, vídeos e foto ampliada.
 - `src/assets/`: fotos, logos e fontes. `public/`: vídeos, copiados sem alteração.
 - `originais/`: arquivos do Wix na qualidade máxima. Fica fora do GitHub.
@@ -61,4 +66,4 @@ Projetos, Portfólio Nina e Tecnologia existem, mas não estão no menu. Para ti
 
 ## Fontes
 
-O Wix usa Helvetica, que é paga. Aqui entram TeX Gyre Heros e Inter Tight, livres e parecidas. Com uma licença, troque `--fonte` e `--fonte-fina` em `src/styles/variaveis.css`.
+O Wix usa Helvetica, que é paga. Aqui entram TeX Gyre Heros e Inter Tight, livres e parecidas. Com uma licença, troque `--fonte` e `--fonte-fina` em `src/styles/geral/variaveis.css`.

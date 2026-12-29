@@ -1,0 +1,15 @@
+---
+/** Página de texto dentro de um cartão: usada nas políticas. */
+import Base from '@/layouts/Base.astro';
+import { nome } from '@/dados/site';
+import '@/styles/componentes/politica.css';
+
+interface Props { titulo: string; pagina: string }
+const { titulo, pagina } = Astro.props;
+---
+<Base titulo={titulo} descricao={`${titulo} do ${nome}.`} pagina={pagina} classe="claro">
+  <article class="politica">
+    <h1>{titulo}</h1>
+    <slot />
+  </article>
+</Base>

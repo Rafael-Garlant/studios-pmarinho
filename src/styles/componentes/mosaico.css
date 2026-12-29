@@ -1,0 +1,122 @@
+@layer componentes {
+  .mosaico button {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  /* Mosaico: grade de fotos recortadas */
+  .mosaico {
+    display: grid;
+    gap: calc(10*var(--u));
+  }
+  .mosaico button {
+    position: relative;
+  }
+  .mosaico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .branding {
+    grid-template-columns: 437fr 437fr 326fr;
+    gap: calc(10*var(--u));
+    padding: 0 calc(110*var(--u));
+  }
+  .branding > div {
+    display: grid;
+    gap: calc(10*var(--u));
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .branding > div > * {
+    aspect-ratio: 1;
+  }
+  .branding .larga {
+    grid-column: 1/-1;
+  }
+  .vitrine {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 calc(110*var(--u));
+  }
+  .vitrine > * {
+    aspect-ratio: 16/9;
+  }
+  .vitrine .larga {
+    grid-column: 1/-1;
+  }
+  .quarteto {
+    grid-template-columns: 181fr 172fr 181fr;
+  }
+  .quarteto > * {
+    height: calc(256*var(--u));
+  }
+  .quarteto > :nth-child(2),
+  .quarteto > :nth-child(3) {
+    grid-column: span 2;
+  }
+  .artes-tres {
+    grid-template-columns: 504fr 284fr 504fr;
+  }
+  .artes-tres > * {
+    height: calc(504*var(--u));
+  }
+  .artes-duas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .artes-duas > * {
+    aspect-ratio: 16/9;
+  }
+  .colagem {
+    grid-template-columns: 1fr 1fr;
+  }
+  .colagem > * {
+    aspect-ratio: 2/3;
+  }
+  .colagem > .larga {
+    grid-column: 1/-1;
+    aspect-ratio: 3/2;
+  }
+  .tres-colunas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(18*var(--u));
+  }
+  .tres-colunas > * {
+    aspect-ratio: 3/4;
+  }
+  .duplo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .duplo > * {
+    aspect-ratio: 3/4;
+  }
+  @media (max-width: 750px) {
+    .branding,
+    .vitrine {
+      grid-template-columns: 1fr;
+      padding: 0 calc(25*var(--u));
+    }
+    .vitrine .larga {
+      grid-column: auto;
+    }
+    .quarteto > * {
+      height: calc(160*var(--u));
+    }
+    .artes-tres,
+    .artes-duas {
+      grid-template-columns: 1fr;
+    }
+    .artes-tres > * {
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .artes-tres > :nth-child(2) {
+      aspect-ratio: 9/16;
+    }
+    .tres-colunas {
+      grid-template-columns: 1fr 1fr;
+      gap: calc(12*var(--u));
+    }
+  }
+}

@@ -1,0 +1,20 @@
+---
+/** Vídeo sem som, em repetição. Só carrega quando aparece na tela. */
+import { getImage } from 'astro:assets';
+import { capa } from '@/utils/imagens';
+import { link } from '@/utils/link';
+import { temVersaoCelular } from '@/utils/videos';
+
+interface Props {
+  /** Caminho em public/video, sem extensão. A capa fica em src/assets/capas com o mesmo nome. */
+  src: string;
+  descricao: string;
+}
+const { src, descricao } = Astro.props;
+const imagem = capa(src);
+const poster = imagem && (await getImage({ src: imagem, width: Math.min(imagem.width, 960), quality: 70 }));
+---
+<video class="fundo" poster={poster?.src} muted loop playsinline preload="none" aria-label={descricao}>
+  {temVersaoCelular(src) && <source src={link(`video/${src}-480.mp4`)} media="(max-width:750px)" type="video/mp4" />}
+  <source src={link(`video/${src}.mp4`)} type="video/mp4" />
+</video>

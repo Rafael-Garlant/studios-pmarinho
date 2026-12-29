@@ -1,0 +1,33 @@
+@layer paginas {
+  /* o banner é uma imagem vertical: mostra a parte de baixo, onde está o título */
+  .pagina-eventos .capa > img {
+    object-position: 50% 94%;
+  }
+  .pagina-eventos .capa > img {
+    height: calc(565*var(--u));
+  }
+  .pagina-eventos .capa-texto {
+    padding-top: calc(112*var(--u));
+    padding-bottom: calc(112*var(--u));
+  }
+  .pagina-eventos .capa-texto h1 {
+    font: 700 calc(90*var(--u))/1.6 var(--fonte-destaque);
+  }
+  .pagina-eventos .capa-texto p {
+    margin: 0;
+  }
+  @media (max-width: 750px) {
+    .pagina-eventos .capa > img {
+      height: calc(200*var(--u));
+    }
+    .pagina-eventos .capa-texto {
+      padding: calc(60*var(--u)) calc(16*var(--u));
+    }
+    .pagina-eventos .capa-texto h1 {
+      font-size: calc(33*var(--u));
+    }
+    .pagina-eventos .capa-texto p {
+      font-size: calc(18*var(--u));
+    }
+  }
+}

@@ -1,0 +1,82 @@
+@layer paginas {
+  .contato {
+    padding: calc(var(--cabecalho) + 26px) var(--margem) 182px;
+  }
+  .contato > p {
+    font: 400 16px/24px var(--fonte-detalhe);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    max-width: 598px;
+    margin-top: 44px;
+  }
+  .formulario {
+    max-width: 796px;
+    margin: 108px 0 0 auto;
+    margin-right: calc(24*var(--u));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+    color: var(--cinza);
+    font-size: 15px;
+  }
+  .formulario label {
+    display: grid;
+    gap: 8px;
+    line-height: 21px;
+  }
+  .formulario .inteiro {
+    grid-column: 1/-1;
+  }
+  .formulario input,
+  .formulario textarea {
+    width: 100%;
+    height: 39px;
+    border: 1px solid var(--cinza);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font: inherit;
+    color: #000;
+    background: #fff;
+  }
+  .formulario textarea {
+    height: 92px;
+    resize: vertical;
+  }
+  .formulario button {
+    justify-self: start;
+    width: 255px;
+    height: 43px;
+    border-radius: 50px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+    font: 400 16px/1.2 var(--fonte-detalhe);
+    transition: background-color .2s, color .2s;
+  }
+  .formulario button:hover {
+    background: #fff;
+    color: #000;
+  }
+  .formulario .aviso {
+    grid-column: 1/-1;
+    color: #000;
+    min-height: 21px;
+  }
+  @media (max-width: 750px) {
+    .contato {
+      padding-bottom: 80px;
+    }
+    .contato > p {
+      font-size: 14px;
+      line-height: 21px;
+      margin-top: 28px;
+    }
+    .formulario {
+      grid-template-columns: 1fr;
+      margin: 80px 24px 0;
+    }
+    .formulario button {
+      width: 100%;
+    }
+  }
+}

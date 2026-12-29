@@ -1,0 +1,51 @@
+@layer paginas {
+  .projetos {
+    padding: calc(var(--cabecalho) + 45px) calc(45*var(--u)) 45px;
+  }
+  .projetos > header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: calc(40*var(--u));
+    margin-bottom: 40px;
+  }
+  .projetos > header p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 488px;
+  }
+  .projetos h1 {
+    font: 700 calc(50*var(--u))/1.4 "Wix Madefor Display", sans-serif;
+  }
+  .projetos h2 {
+    font: 700 calc(30*var(--u))/1.4 "Wix Madefor Display", sans-serif;
+  }
+  .projetos ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(40*var(--u));
+  }
+  .projetos img {
+    width: 100%;
+    height: calc(377*var(--u));
+    object-fit: cover;
+  }
+  @media (max-width: 750px) {
+    .projetos {
+      padding-inline: calc(30*var(--u));
+    }
+    .projetos > header,
+    .projetos ul {
+      grid-template-columns: 1fr;
+    }
+    .projetos h1 {
+      font-size: calc(28*var(--u));
+    }
+    .projetos h2 {
+      font-size: calc(18*var(--u));
+    }
+    .projetos img {
+      height: calc(190*var(--u));
+    }
+  }
+}

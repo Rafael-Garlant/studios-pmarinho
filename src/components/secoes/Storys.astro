@@ -1,0 +1,22 @@
+---
+/** Vídeos verticais dentro da moldura de um celular, com botão de som. */
+import '@/styles/componentes/storys.css';
+import Foto from '@/components/midia/Foto.astro';
+import VideoFundo from '@/components/midia/VideoFundo.astro';
+interface Props { videos: { video: string; descricao: string }[] }
+const { videos } = Astro.props;
+---
+<section class="storys">
+  <h2 class="titulo-mont surgir">STORYS EM <b>TEMPO REAL</b></h2>
+  <div>
+    {videos.map((v) => (
+      <div class="celular">
+        <VideoFundo src={v.video} descricao={v.descricao} />
+        <Foto src="eventos/moldura-celular" alt="" celular="50vw" computador="27vw" />
+        <button type="button" class="som" aria-pressed="false" aria-label="Som do vídeo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /><path class="mudo" d="m17 9.500 5 5m0-5-5 5" /></svg>
+        </button>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,7 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import Capa from '../components/Capa.astro';
-import { descricaoServicos } from '../dados/site';
+import Base from '@/layouts/Base.astro';
+import '@/styles/paginas/topcreator.css';
+import Capa from '@/components/secoes/Capa.astro';
+import { descricaoServicos } from '@/dados/site';
 ---
 <Base titulo="TopCreator" descricao={descricaoServicos} pagina="topcreator" classe="pagina-topcreator">
   <Capa foto="topcreator" alt="Top Creator, Studios P.Marinho" titulo="TOPCREATOR" texto={descricaoServicos} />

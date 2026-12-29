@@ -1,0 +1,127 @@
+@layer componentes {
+  .campanha {
+    padding: calc(56*var(--u)) 0 0;
+  }
+  .campanha > header {
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: calc(53*var(--u));
+  }
+  .campanha > header p {
+    font-weight: 700;
+    font-size: calc(25*var(--u));
+    line-height: 1.4;
+  }
+  .campanha > header h2 {
+    font-weight: 700;
+    font-size: calc(58.2*var(--u));
+    line-height: 1.4;
+  }
+  .ensaio {
+    display: grid;
+    grid-template-columns: calc(583*var(--u)) calc(553*var(--u));
+    gap: calc(84*var(--u));
+    align-items: center;
+    padding: calc(150*var(--u)) calc(110*var(--u));
+  }
+  .campanha h3 {
+    font-weight: 700;
+    font-size: calc(50.6*var(--u));
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .campanha .legenda {
+    font-size: calc(19.6*var(--u));
+    line-height: 1.4;
+    margin-top: calc(7*var(--u));
+    text-transform: lowercase;
+  }
+  .artes {
+    text-align: center;
+    padding: 0 calc(64*var(--u)) calc(56*var(--u));
+  }
+  .artes .legenda {
+    max-width: calc(840*var(--u));
+    margin-inline: auto;
+    margin-bottom: calc(25*var(--u));
+  }
+  .prato {
+    display: grid;
+    grid-template-columns: calc(494*var(--u)) calc(494*var(--u));
+    gap: calc(140*var(--u));
+    justify-content: center;
+    align-items: center;
+    padding: calc(80*var(--u)) 0;
+  }
+  .prato > .surgir {
+    max-width: calc(388*var(--u));
+  }
+  .prato:nth-of-type(even) > .surgir {
+    order: 2;
+  }
+  .campanha.buffet {
+    padding: calc(100*var(--u)) calc(23*var(--u)) 0;
+  }
+  .buffet > header h2 {
+    font-size: calc(75.6*var(--u));
+  }
+  .buffet > header p {
+    font-weight: 400;
+    font-size: calc(45.3*var(--u));
+  }
+  @media (max-width: 750px) {
+    .campanha {
+      padding-top: calc(24*var(--u));
+    }
+    .campanha > header {
+      margin-bottom: calc(20*var(--u));
+      padding: 0 calc(24*var(--u));
+    }
+    .campanha > header p {
+      font-size: calc(14.8*var(--u));
+    }
+    .campanha > header h2 {
+      font-size: calc(29.7*var(--u));
+      line-height: 1.2;
+    }
+    .ensaio {
+      display: block;
+      padding: calc(50*var(--u)) calc(22*var(--u));
+    }
+    .ensaio .mosaico {
+      margin-top: calc(24*var(--u));
+    }
+    .campanha h3 {
+      font-size: calc(27*var(--u));
+    }
+    .campanha .legenda {
+      font-size: calc(14.8*var(--u));
+    }
+    .artes {
+      padding: 0 calc(18*var(--u)) calc(40*var(--u));
+    }
+    .prato {
+      display: block;
+      padding: calc(24*var(--u));
+    }
+    .prato > .surgir {
+      max-width: calc(284*var(--u));
+      margin-bottom: calc(14*var(--u));
+    }
+    .campanha .prato h3 {
+      font-size: calc(37.7*var(--u));
+    }
+    .campanha.buffet {
+      padding: calc(30*var(--u)) calc(6*var(--u)) 0;
+    }
+    .campanha.buffet > header {
+      padding: 0;
+    }
+    .buffet > header h2 {
+      font-size: calc(31.4*var(--u));
+    }
+    .buffet > header p {
+      font-size: calc(30*var(--u));
+    }
+  }
+}

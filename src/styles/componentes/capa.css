@@ -1,0 +1,35 @@
+@layer componentes {
+  .capa {
+    padding-top: var(--cabecalho);
+  }
+  .capa > img {
+    width: 100%;
+    height: calc(560*var(--u));
+    object-fit: cover;
+  }
+  .capa-texto {
+    padding: calc(74*var(--u)) calc(56*var(--u)) calc(76*var(--u));
+  }
+  .capa-texto h1 {
+    font: 700 calc(50*var(--u))/1.6 var(--fonte);
+  }
+  .capa-texto p {
+    font-size: calc(27*var(--u));
+    line-height: 1.6;
+    margin-top: calc(16*var(--u));
+  }
+  @media (max-width: 750px) {
+    .capa > img {
+      height: calc(200*var(--u));
+    }
+    .capa-texto {
+      padding: calc(24*var(--u)) calc(16*var(--u)) calc(60*var(--u));
+    }
+    .capa-texto h1 {
+      font-size: calc(23*var(--u));
+    }
+    .capa-texto p {
+      font-size: calc(19*var(--u));
+    }
+  }
+}
