@@ -28,12 +28,13 @@
     height: calc(328*var(--u));
   }
 
+  /* mesma margem e largura dos cartões de Microprogramas, para tudo começar na mesma linha */
   .talento {
-    padding: calc(110*var(--u)) calc(24*var(--u)) calc(130*var(--u));
+    padding: calc(110*var(--u)) calc(86*var(--u)) calc(130*var(--u));
     background: var(--vinho);
   }
   .talento .chamada {
-    max-width: max(640px, calc(940*var(--p)));
+    max-width: max(900px, calc(1500*var(--p)));
     margin: 0 auto 10px;
     color: #ffffffa6;
     font-size: max(12px, calc(14*var(--p)));
@@ -41,7 +42,7 @@
     text-transform: uppercase;
   }
   .talento h2 {
-    max-width: max(640px, calc(940*var(--p)));
+    max-width: max(900px, calc(1500*var(--p)));
     margin: 0 auto 40px;
     padding-bottom: 36px;
     border-bottom: 1px solid var(--linha);
@@ -49,10 +50,10 @@
     line-height: 1.2;
   }
   .talento ul {
-    max-width: max(640px, calc(940*var(--p)));
+    max-width: max(900px, calc(1500*var(--p)));
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, max(308px, calc(458*var(--p)))));
     gap: 24px;
   }
   .talento li {

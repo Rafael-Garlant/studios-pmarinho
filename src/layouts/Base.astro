@@ -70,6 +70,7 @@ const buscavel = listarNoGoogle && !paginasForaDaBusca.includes(pagina ?? '');
     <main id="conteudo"><slot /></main>
     <Rodape pagina={pagina} />
     <script>
+      import '@/scripts/cabecalho';
       import '@/scripts/menu';
       import '@/scripts/animacoes';
       import '@/scripts/videos';

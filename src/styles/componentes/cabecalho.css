@@ -6,9 +6,25 @@
     height: var(--cabecalho);
     background: #000;
     color: #fff;
+    transition: background-color .35s, backdrop-filter .35s;
     display: flex;
     align-items: center;
     padding: 0 var(--margem);
+  }
+  /* Preto no topo da página; transparente depois de rolar. 55% de preto é o mínimo para o
+     menu branco continuar legível sobre um fundo branco. */
+  .rolou .cabecalho {
+    background: #0000008c;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  /* sobre fundo variável, o cinza do item atual some: vira branco com um traço */
+  .rolou .cabecalho nav a:hover,
+  .rolou .cabecalho nav a[aria-current] {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
   }
   /* área de toque maior que o desenho do logo */
   .cabecalho .logo {
@@ -33,8 +49,8 @@
   .cabecalho nav a[aria-current] {
     color: var(--cinza);
   }
-  .pagina-inicio .cabecalho nav a:hover,
-  .pagina-inicio .cabecalho nav a[aria-current] {
+  html:not(.rolou) .pagina-inicio .cabecalho nav a:hover,
+  html:not(.rolou) .pagina-inicio .cabecalho nav a[aria-current] {
     color: var(--cinza-claro);
   }
   .botao-contato {
