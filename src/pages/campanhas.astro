@@ -11,4 +11,5 @@ const campanhas = (await getCollection('campanhas')).sort((a, b) => a.data.ordem
 <Base titulo="Campanhas" descricao="Campanhas, branding, ensaios e artes para mídias digitais produzidos pelo Studios P.Marinho." pagina="campanhas" classe="pagina-campanhas">
   <Capa foto="campanhas" alt="Campanhas, Studios P.Marinho" titulo="Campanhas" />
   {campanhas.map((campanha) => <Campanha campanha={campanha} />)}
+  <script>import '@/scripts/zoom-fotos';</script>
 </Base>

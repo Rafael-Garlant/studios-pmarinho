@@ -47,14 +47,17 @@
   }
   .prato {
     display: grid;
-    grid-template-columns: calc(494*var(--u)) calc(494*var(--u));
-    gap: calc(140*var(--u));
+    grid-template-columns: calc(388*var(--u)) calc(740*var(--u));
+    gap: calc(92*var(--u));
     justify-content: center;
     align-items: center;
     padding: calc(80*var(--u)) 0;
   }
   .prato > .surgir {
     max-width: calc(388*var(--u));
+  }
+  .prato:nth-of-type(even) {
+    grid-template-columns: calc(740*var(--u)) calc(388*var(--u));
   }
   .prato:nth-of-type(even) > .surgir {
     order: 2;

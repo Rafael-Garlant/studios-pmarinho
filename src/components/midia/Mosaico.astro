@@ -24,6 +24,9 @@ if (modelo === 'colagem') {
   if (emPe.length % 2) emPe[emPe.length - 1].larga = true;
   itens = [...deitadas, ...emPe];
 }
+// colagem dos pratos no computador: duas linhas, ou uma quando são poucas fotos
+const espacos = itens.reduce((n, f) => n + (f.larga ? 2 : 1), 0);
+const colunas = espacos <= 4 ? espacos : Math.ceil(espacos / 2);
 const umaPorLinha = ['branding', 'vitrine', 'artes-tres', 'artes-duas'].includes(modelo);
 const tamanhos = umaPorLinha ? { celular: '60vw', computador: '34vw' } : {};
 
@@ -32,7 +35,7 @@ const blocos = modelo === 'branding'
   ? [[0, 1, 2], [3, 4, 5], [6, 7]].map((b) => b.filter((i) => itens[i]).map((i) => ({ ...itens[i], larga: [0, 5, 6, 7].includes(i) })))
   : [];
 ---
-<div class:list={['mosaico', modelo, classe]} id={id} style={style} data-galeria>
+<div class:list={['mosaico', modelo, classe]} id={id} style={modelo === 'colagem' ? `--colunas:${colunas}` : style} data-galeria>
   {modelo === 'branding'
     ? blocos.map((b) => <div>{b.map(({ larga, ...f }) => <FotoAmpliavel {...f} {...tamanhos} alt={alt} class={larga ? 'larga' : undefined} />)}</div>)
     : itens.map(({ larga, ...f }) => <FotoAmpliavel {...f} {...tamanhos} alt={alt} class={larga ? 'larga' : undefined} />)}

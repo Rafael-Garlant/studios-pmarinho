@@ -32,7 +32,7 @@ const { titulo, sobretitulo, subtitulo, semTitulo, faixa, blocos } = campanha.da
     );
     if (b.tipo === 'galeria') return (
       <Fragment>
-        <Mosaico fotos={fotos} alt={alt} modelo="tres-colunas" id={`${campanha.id}-${i}`} class="recolhivel" style={`--altura:${b.altura};--altura-cel:${b.alturaCelular}`} />
+        <Mosaico fotos={fotos} alt={alt} modelo="tres-colunas" id={`${campanha.id}-${i}`} class="recolhivel com-zoom" style={`--altura:${b.altura};--altura-cel:${b.alturaCelular}`} />
         <MostrarMais alvo={`${campanha.id}-${i}`} />
       </Fragment>
     );
