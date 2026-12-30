@@ -19,6 +19,20 @@
     margin-bottom: var(--vao);
     overflow: hidden;
   }
+  /* a foto cresce até o tamanho normal ao subir na tela (scripts/animacoes.ts) */
+  .js .mural button {
+    scale: .95;
+    transition: scale 1s cubic-bezier(.13, .78, .53, .92) .1s;
+  }
+  .js .mural button.perto {
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .mural button {
+      scale: 1;
+      transition: none;
+    }
+  }
   .mural img {
     width: 100%;
     height: 100%;

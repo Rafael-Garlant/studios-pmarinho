@@ -1,5 +1,5 @@
 ---
-/** Todas as fotos de uma pasta, encaixadas em 4 colunas (2 no celular), com botão "ver mais". */
+/** Todas as fotos de uma pasta, encaixadas em 4 colunas (2 no celular), com botão "ver mais / ver menos". */
 import '@/styles/componentes/mural.css';
 import { pasta } from '@/utils/imagens';
 import FotoAmpliavel from '@/components/midia/FotoAmpliavel.astro';
@@ -27,4 +27,4 @@ const linhas = (f: { width: number; height: number }) => Math.round((f.height / 
     ))}
   </div>
 </div>
-<MostrarMais alvo={id} />
+<MostrarMais alvo={id} textoMenos="VER MENOS" />

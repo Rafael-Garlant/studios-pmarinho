@@ -1,30 +1,33 @@
 @layer componentes {
   .storys {
-    padding: 0 0 calc(35*var(--u));
+    padding: calc(50*var(--u)) 0 calc(35*var(--u));
   }
   .storys .titulo-mont {
     font-size: calc(100*var(--u));
     line-height: 1;
-    margin-bottom: calc(92*var(--u));
+    margin-bottom: calc(42*var(--u));
   }
   .storys > div {
     display: flex;
     justify-content: center;
     gap: calc(62*var(--u));
   }
+  /* O celular ocupa a altura da tela, descontado o cabeçalho fixo.
+     Em tela estreita, a largura limita, para os dois caberem lado a lado. */
   .celular {
+    --alto: min(100dvh - var(--cabecalho), 84vw);
     position: relative;
-    width: calc(378*var(--u));
-    height: calc(706*var(--u));
+    height: var(--alto);
+    aspect-ratio: 378/706;
   }
   .celular video {
     position: absolute;
-    left: calc(20*var(--u));
-    top: calc(22*var(--u));
-    width: calc(336*var(--u));
-    height: calc(662*var(--u));
+    left: 5.3%;
+    top: 3.1%;
+    width: 88.9%;
+    height: 93.8%;
     object-fit: cover;
-    border-radius: calc(44*var(--u));
+    border-radius: calc(var(--alto)*.062);
   }
   .celular > img {
     position: absolute;
@@ -36,8 +39,8 @@
   }
   .som {
     position: absolute;
-    right: calc(34*var(--u));
-    bottom: calc(36*var(--u));
+    right: 9%;
+    bottom: 5.1%;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -56,9 +59,12 @@
     display: none;
   }
   @media (max-width: 750px) {
+    .storys {
+      padding-top: calc(16*var(--u));
+    }
     .storys .titulo-mont {
       font-size: calc(36.3*var(--u));
-      margin-bottom: calc(40*var(--u));
+      margin-bottom: calc(24*var(--u));
     }
     .storys > div {
       flex-direction: column;
@@ -66,16 +72,7 @@
       gap: calc(30*var(--u));
     }
     .celular {
-      --k: .684;
-      width: calc(378*var(--k)*var(--u));
-      height: calc(706*var(--k)*var(--u));
-    }
-    .celular video {
-      left: calc(20*var(--k)*var(--u));
-      top: calc(22*var(--k)*var(--u));
-      width: calc(336*var(--k)*var(--u));
-      height: calc(662*var(--k)*var(--u));
-      border-radius: calc(44*var(--k)*var(--u));
+      --alto: calc(483*var(--u));
     }
   }
 }

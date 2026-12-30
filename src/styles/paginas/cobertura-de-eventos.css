@@ -10,10 +10,12 @@
     padding-top: calc(112*var(--u));
     padding-bottom: calc(112*var(--u));
   }
+  /* título e frase terminam juntos, na linha do fim da logo do banner */
   .pagina-eventos .capa-texto h1 {
-    font: 700 calc(90*var(--u))/1.6 var(--fonte-destaque);
+    font: 700 calc(68.5*var(--u))/1.6 var(--fonte-destaque);
   }
   .pagina-eventos .capa-texto p {
+    font-size: max(13px, calc(20.78*var(--u)));
     margin: 0;
   }
   @media (max-width: 750px) {
