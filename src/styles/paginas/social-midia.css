@@ -8,6 +8,7 @@
   }
   .marcas {
     background: #000;
+    padding-inline: 10px;
     padding-bottom: calc(141*var(--u));
   }
   @media (max-width: 750px) {

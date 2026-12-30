@@ -126,6 +126,21 @@
     height: calc(710*var(--u));
     text-align: center;
   }
+  .desempenho h2 {
+    position: absolute;
+    z-index: 1;
+    right: calc(40*var(--u));
+    top: calc(48*var(--u));
+    font-weight: 700;
+    font-style: italic;
+  }
+  /* no fundo claro, a direita da foto é escura demais para a letra preta */
+  @media (min-width: 751px) {
+    .desempenho.claro h2 {
+      right: auto;
+      left: calc(62*var(--u));
+    }
+  }
   .desempenho > div {
     position: absolute;
     left: calc(21*var(--u));
@@ -269,6 +284,10 @@
     }
     .desempenho {
       height: calc(430*var(--u));
+    }
+    .desempenho h2 {
+      right: calc(30*var(--u));
+      top: calc(20*var(--u));
     }
     .desempenho > div {
       left: calc(8*var(--u));

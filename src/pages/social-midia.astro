@@ -9,7 +9,10 @@ import '@/styles/paginas/social-midia.css';
 import Capa from '@/components/secoes/Capa.astro';
 import CasoNina from '@/components/secoes/CasoNina.astro';
 import Foto from '@/components/midia/Foto.astro';
-import { agencia, descricaoServicos } from '@/dados/site';
+import { agencia } from '@/dados/site';
+
+const descricao =
+  'Uma visão sobre a trajetória das marcas que passaram pela nossa gestão. Apresentamos os desafios encontrados, a evolução dos perfis, os resultados alcançados e as estratégias que conduziram cada projeto.';
 
 const marca = (arquivo: string, nome: string) => ({ src: `social/carrossel/${arquivo}`, nome });
 const marcas = [marca('01', 'Nina Doces'), marca('02', 'OTC Outdoor Training Company'), marca('03', 'Capriata Fest')];
@@ -21,8 +24,8 @@ const talentos = [
   { nome: agencia.nome, funcao: 'Pós-produção', foto: 'agencia-hgm', href: agencia.instagram, texto: 'Conheça a agência' },
 ];
 ---
-<Base titulo="Social Midia" descricao={descricaoServicos} pagina="social-midia" classe="pagina-social">
-  <Capa foto="social-midia" alt="Social Midia Pro, Studios P.Marinho" titulo="Social Midia Pro Studios P.Marinho" texto={descricaoServicos} />
+<Base titulo="Social Midia" descricao={descricao} pagina="social-midia" classe="pagina-social">
+  <Capa foto="social-midia" alt="Social Midia Pro, Studios P.Marinho" titulo="Da origem aos resultados" texto={descricao} />
 
   <section class="marcas" aria-label="Marcas atendidas">
     <EsteiraMarcas fotos={marcas} sentido="esquerda" />
