@@ -1,0 +1,16 @@
+---
+/** Fileira de imagens que anda sozinha, sem setas nem arrasto. */
+import '@/styles/componentes/esteira-marcas.css';
+import Foto from '@/components/midia/Foto.astro';
+
+interface Props { fotos: { src: string; nome: string }[]; sentido: 'esquerda' | 'direita' }
+const { fotos, sentido } = Astro.props;
+---
+<div class:list={['esteira-marcas', sentido]}>
+  {/* duas metades iguais: quando a primeira sai, a segunda está no lugar dela */}
+  {[0, 1].map((metade) => (
+    <div aria-hidden={metade ? 'true' : undefined}>
+      {[0, 1].map((volta) => fotos.map((f) => <Foto src={f.src} alt={metade || volta ? '' : f.nome} celular="60vw" computador="40vw" />))}
+    </div>
+  ))}
+</div>

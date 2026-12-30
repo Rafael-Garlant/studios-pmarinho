@@ -1,11 +1,11 @@
 ---
-/** Fila que rola para o lado. `auto`: 1 avança sozinho, -1 anda para trás. */
+/** Fila que rola para o lado, com setas. */
 import '@/styles/componentes/carrossel.css';
 import '@/styles/componentes/setas.css';
-interface Props { auto?: 1 | -1; /** Nome lido por leitores de tela */ rotulo: string }
-const { auto, rotulo } = Astro.props;
+interface Props { /** Nome lido por leitores de tela */ rotulo: string }
+const { rotulo } = Astro.props;
 ---
-<div class="carrossel" data-auto={auto}>
+<div class="carrossel">
   <div class="trilho" tabindex="0" role="group" aria-label={rotulo}><slot /></div>
   <button type="button" class="seta anterior" aria-label="Anterior"></button>
   <button type="button" class="seta proxima" aria-label="Próxima"></button>

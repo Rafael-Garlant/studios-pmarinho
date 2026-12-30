@@ -1,0 +1,32 @@
+@layer componentes {
+  .esteira-marcas {
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .esteira-marcas > div {
+    flex: none;
+    display: flex;
+    animation: andar 45s linear infinite;
+  }
+  .esteira-marcas.direita > div {
+    animation-direction: reverse;
+  }
+  .esteira-marcas img {
+    flex: none;
+    max-width: none;
+    margin-right: calc(10*var(--u));
+    object-fit: cover;
+  }
+  @keyframes andar {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .esteira-marcas > div {
+      animation: none;
+    }
+  }
+}

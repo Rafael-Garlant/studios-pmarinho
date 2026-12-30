@@ -70,7 +70,7 @@ Cada envio para a branch `main` publica o site sozinho (`.github/workflows/publi
 - **Sobre nós e Tecnologia:** textos e fotos do modelo do Wix (empresa fictícia "Volaso").
 - **Políticas:** texto de exemplo, sem valor legal.
 - **Campanhas:** fotos da Cazinha Bistrô e textos dos pratos são provisórios.
-- **Social Midia:** três cartões de Microprogramas são exemplos, e "Veja os resultados" não leva a lugar nenhum.
+- **Social Midia:** os Microprogramas têm foto, vídeo, números e textos de exemplo. Tudo fica em `src/dados/microprogramas.ts`.
 
 Projetos, Portfólio Nina e Tecnologia existem, mas não estão no menu. Para tirar uma do ar, apague o arquivo em `src/pages/`.
 

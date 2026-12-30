@@ -56,5 +56,5 @@ Não trate como verdade nem reaproveite em textos novos. Ao substituir um item, 
 - Sobre nós e Tecnologia: textos e fotos da empresa fictícia "Volaso".
 - Políticas de cookies e de privacidade: texto-modelo do Wix.
 - Campanhas: fotos da Cazinha Bistrô, textos dos pratos da La Cuiabana, e os textos de ensaio repetidos da OTC na Cazinha e no COMEC.
-- Social Midia: três dos quatro cartões de Microprogramas, e o botão "Veja os resultados".
+- Social Midia: em Microprogramas (`src/dados/microprogramas.ts`), só "Nina no Bairro" e "+120 episódios" são reais; números, textos, foto e vídeo são exemplos.
 - Projetos: três dos quatro itens.

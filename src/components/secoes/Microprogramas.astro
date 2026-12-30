@@ -1,0 +1,60 @@
+---
+/** Cartões com foto e número. O botão abre uma janela com vídeo, resultados, problema e solução. */
+import '@/styles/componentes/microprogramas.css';
+import { getImage } from 'astro:assets';
+import Foto from '@/components/midia/Foto.astro';
+import { microprogramas } from '@/dados/microprogramas';
+import { capa } from '@/utils/imagens';
+import { link } from '@/utils/link';
+import { temVersaoCelular } from '@/utils/videos';
+
+const casos = await Promise.all(microprogramas.map(async (m) => {
+  const imagem = capa(m.video);
+  return { ...m, poster: imagem && (await getImage({ src: imagem, width: 720, quality: 74 })).src };
+}));
+---
+<section class="micro">
+  <p>A ESTRATÉGIA QUE FAZ DIFERENÇA</p>
+  <h2>MICROPROGRAMAS</h2>
+  <ul>
+    {casos.map((m) => (
+      <li>
+        <Foto src={m.foto} alt="" computador="25vw" />
+        <p class="numero">{m.numero}</p>
+        <p class="rotulo">{m.rotulo}</p>
+        <h3>{m.nome}</h3>
+        <button type="button" class="botao" data-caso={`caso-${m.id}`} aria-haspopup="dialog">Veja os resultados<span class="so-leitor"> de {m.nome}</span></button>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{casos.map((m) => (
+  <dialog class="caso-janela" id={`caso-${m.id}`} aria-labelledby={`titulo-${m.id}`}>
+    <div class="quadro">
+      <button type="button" class="fechar" aria-label="Fechar">×</button>
+      <div class="lado-video">
+        {/* sem controles: roda em repetição e sem som enquanto a janela está aberta */}
+        <video poster={m.poster} muted loop playsinline preload="none" disablepictureinpicture aria-label={`Vídeo de ${m.nome}`}>
+          {temVersaoCelular(m.video) && <source src={link(`video/${m.video}-480.mp4`)} media="(max-width:750px)" type="video/mp4" />}
+          <source src={link(`video/${m.video}.mp4`)} type="video/mp4" />
+        </video>
+        <a href={link('contato')}>TENHA RESULTADOS COMO ESTE</a>
+      </div>
+      <div class="textos">
+        <p class="etiqueta-caso">{m.categoria}</p>
+        <h2 id={`titulo-${m.id}`}>{m.nome}</h2>
+        <p class="subtitulo">{m.subtitulo}</p>
+        <p class="destaque"><b>{m.numero}</b>{m.rotulo}</p>
+        <div class="resultados">
+          <h3 class="etiqueta-caso">Os resultados</h3>
+          <ul>{m.resultados.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <p><b>PROBLEMA:</b> {m.problema}</p>
+        <p><b>SOLUÇÃO:</b> {m.solucao}</p>
+      </div>
+    </div>
+  </dialog>
+))}
+
+<script>import '@/scripts/caso-janela';</script>

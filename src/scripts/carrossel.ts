@@ -19,15 +19,5 @@ todos('.carrossel').forEach((carrossel) => {
   anterior.addEventListener('click', () => andar(-1));
   proxima.addEventListener('click', () => andar(1));
   trilho.addEventListener('scroll', atualizarSetas, { passive: true });
-
-  let sentido = Number(carrossel.dataset.auto ?? 0);
-  if (sentido < 0) trilho.scrollLeft = trilho.scrollWidth;
   atualizarSetas();
-
-  if (sentido && !calmo) setInterval(() => {
-    if (carrossel.matches(':hover, :focus-within') || document.hidden) return;
-    if (sentido > 0 && trilho.scrollLeft >= fim()) sentido = -1;
-    else if (sentido < 0 && trilho.scrollLeft < 2) sentido = 1;
-    andar(sentido);
-  }, 3500);
 });
