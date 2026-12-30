@@ -20,9 +20,8 @@ const casos = await Promise.all(microprogramas.map(async (m) => {
     {casos.map((m) => (
       <li>
         <Foto src={m.foto} alt="" computador="25vw" />
-        <p class="numero">{m.numero}</p>
-        <p class="rotulo">{m.rotulo}</p>
         <h3>{m.nome}</h3>
+        <p class="resumo"><span>{m.rotulo}</span> <b>{m.numero}</b></p>
         <button type="button" class="botao" data-caso={`caso-${m.id}`} aria-haspopup="dialog">Veja os resultados<span class="so-leitor"> de {m.nome}</span></button>
       </li>
     ))}

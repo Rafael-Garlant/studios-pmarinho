@@ -55,24 +55,30 @@
     position: relative;
     z-index: 2;
   }
-  .micro .numero {
+  .micro h3 {
     font-weight: 700;
-    font-size: clamp(38px, 4.1vw, 66px);
-    line-height: 1.05;
-    letter-spacing: -.02em;
+    font-size: clamp(26px, 2.5vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -.01em;
   }
-  .micro .rotulo {
-    margin-top: 6px;
+  .micro .resumo {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
     color: #ffb8cb;
     font-weight: 700;
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.3;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .micro h3 {
-    margin-top: 4px;
-    font: italic 400 clamp(19px, 1.5vw, 24px)/1.3 Georgia, "Times New Roman", serif;
+  .micro .resumo b {
+    color: #fff;
+    font-family: inherit;
+    font-size: 24px;
+    letter-spacing: 0;
   }
   .micro .botao {
     margin-top: 16px;
@@ -255,11 +261,14 @@
       aspect-ratio: 3/5;
       padding: 14px;
     }
-    .micro .numero {
-      font-size: calc(36*var(--u));
+    .micro h3 {
+      font-size: calc(22*var(--u));
     }
-    .micro .rotulo {
+    .micro .resumo {
       font-size: 12px;
+    }
+    .micro .resumo b {
+      font-size: 20px;
     }
     .micro .botao {
       width: 100%;
