@@ -1,7 +1,7 @@
 @layer componentes {
   .micro {
     background: var(--vinho);
-    padding: calc(98*var(--u)) calc(86*var(--u)) calc(140*var(--u));
+    padding: calc(98*var(--u)) calc(60*var(--u)) calc(140*var(--u));
     text-align: center;
   }
   .micro > p {
@@ -12,7 +12,7 @@
     font: 700 calc(68.2*var(--u))/1.4 var(--fonte-destaque);
   }
   .micro > ul {
-    max-width: max(900px, calc(1500*var(--p)));
+    max-width: max(900px, calc(1760*var(--p)));
     margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -21,8 +21,8 @@
   }
   .micro > ul > li {
     position: relative;
-    aspect-ratio: 4/5;
-    padding: 24px;
+    aspect-ratio: 2/3;
+    padding: max(16px, calc(26*var(--p)));
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -37,18 +37,20 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 20% 50%;
     filter: grayscale(1);
     transition: transform .5s;
   }
   .micro > ul > li:hover img {
     transform: scale(1.05);
   }
-  /* degradê vinho: dá leitura ao texto sobre qualquer foto */
+  /* degradê vinho só atrás do texto, em passos curtos para não marcar a foto.
+     Mais claro que isto, o rótulo rosa perde leitura sobre fotos claras */
   .micro > ul > li::before {
     position: absolute;
     z-index: 1;
     inset: 0;
-    background: linear-gradient(#2a061200 25%, #2a0612b3 58%, #2a0612 92%);
+    background: linear-gradient(#2a061200 46%, #2a06121f 56%, #2a061266 66%, #2a0612a6 75%, #2a0612c9 84%, #2a0612db);
     content: "";
   }
   .micro > ul > li > :not(img) {
@@ -57,12 +59,12 @@
   }
   .micro h3 {
     font-weight: 700;
-    font-size: clamp(22px, calc(40*var(--p)), 40px);
+    font-size: clamp(22px, calc(36*var(--p)), 36px);
     line-height: 1.1;
     letter-spacing: -.01em;
   }
   .micro .resumo {
-    margin-top: 10px;
+    margin-top: max(4px, calc(8*var(--p)));
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -77,12 +79,13 @@
   .micro .resumo b {
     color: #fff;
     font-family: inherit;
-    font-size: 24px;
+    font-size: max(18px, calc(24*var(--p)));
+    line-height: 1.2;
     letter-spacing: 0;
   }
   .micro .botao {
-    margin-top: 16px;
-    padding: 11px 20px;
+    margin-top: max(10px, calc(16*var(--p)));
+    padding: max(8px, calc(11*var(--p))) 20px;
     border: 1px solid #fff;
     border-radius: 8px;
     background: #ffffff1f;
@@ -238,14 +241,15 @@
       font-size: calc(34*var(--u));
     }
     .micro > ul {
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
     .micro > ul > li {
-      aspect-ratio: 3/5;
-      padding: 14px;
+      aspect-ratio: 4/5;
+      padding: 18px;
     }
     .micro h3 {
-      font-size: calc(22*var(--u));
+      font-size: calc(26*var(--u));
     }
     .micro .resumo {
       font-size: 12px;
@@ -254,10 +258,7 @@
       font-size: 20px;
     }
     .micro .botao {
-      width: 100%;
-      margin-top: 12px;
-      padding: 11px 4px;
-      font-size: 13px;
+      padding-block: 12px;
     }
     .caso-janela {
       padding: 0;
