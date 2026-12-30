@@ -6,8 +6,9 @@
   }
   /* Mosaico: grade de fotos recortadas */
   .mosaico {
+    --vao: calc(4*var(--u));
     display: grid;
-    gap: calc(10*var(--u));
+    gap: var(--vao);
   }
   .mosaico button {
     position: relative;
@@ -21,12 +22,11 @@
   }
   .branding {
     grid-template-columns: 437fr 437fr 326fr;
-    gap: calc(10*var(--u));
     padding: 0 calc(110*var(--u));
   }
   .branding > div {
     display: grid;
-    gap: calc(10*var(--u));
+    gap: var(--vao);
     grid-template-columns: 1fr 1fr;
     align-content: start;
   }
@@ -80,7 +80,6 @@
   }
   .tres-colunas {
     grid-template-columns: repeat(3, 1fr);
-    gap: calc(18*var(--u));
   }
   .tres-colunas > * {
     aspect-ratio: 3/4;
@@ -162,7 +161,6 @@
     }
     .tres-colunas {
       grid-template-columns: 1fr 1fr;
-      gap: calc(12*var(--u));
     }
   }
 

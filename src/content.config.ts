@@ -34,7 +34,10 @@ const campanhas = defineCollection({
     ordem: z.number(),
     titulo: z.string(),
     sobretitulo: z.string().optional(),
-    subtitulo: z.string().optional(),
+    /** Descrição abaixo do título */
+    texto: z.string().optional(),
+    /** Nome do cliente para a descrição das fotos, quando o título é uma frase */
+    nome: z.string().optional(),
     semTitulo: z.boolean().optional(),
     faixa: faixa.optional(),
     blocos: z.array(z.discriminatedUnion('tipo', [

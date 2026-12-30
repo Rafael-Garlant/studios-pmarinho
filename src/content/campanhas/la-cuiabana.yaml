@@ -1,29 +1,29 @@
-# ATENÇÃO: o texto dos pratos é provisório. Trocar pelo real.
 ordem: 3
-sobretitulo: Campanha 2025
-titulo: La Cuiabana
+nome: La Cuiabana
+titulo: Uma nova apresentação para a La Cuiabana.
+texto: Produzimos o ensaio fotográfico do cardápio 2026 enquanto contribuímos criativamente para a evolução da identidade visual da marca.
 faixa:
   foto: campanhas/la-cuiabana
   descricao: La Cuiabana, pizzas napolitanas
   altura: 500
 blocos:
   - tipo: prato
-    titulo: Prato 1
-    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    titulo: Caprese
+    texto: Composição de cena com elementos complementares, explorando o contraste das cores, a disposição dos ingredientes e a profundidade dos enquadramentos. Tratamento de imagem voltado à valorização das texturas e dos detalhes.
     fotos: prato-1
   - tipo: prato
-    titulo: Prato 2
-    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    titulo: Pepperoni
+    texto: Enquadramentos aproximados e diferentes perspectivas para destacar a distribuição dos ingredientes e a textura da massa. Color grading direcionado à intensidade dos tons e à riqueza visual da composição.
     fotos: prato-2
   - tipo: prato
-    titulo: Prato 3
-    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    titulo: Calabresa com brie
+    texto: Fotografia de detalhes com foco na textura dos ingredientes e na fusão visual dos elementos. Uma composição que alterna planos abertos e aproximados, explorando profundidade e contraste.
     fotos: prato-3
   - tipo: prato
-    titulo: Prato 4
-    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    titulo: Linguiça artesanal
+    texto: Composição fotográfica com diferentes ângulos de captura, alternando enquadramentos superiores e aproximados. O tratamento de cores reforça os tons naturais dos ingredientes e a textura da preparação.
     fotos: prato-4
   - tipo: prato
-    titulo: Prato 5
-    texto: Fala sobre o prato aí marinho, enche linguiça aê e ja era
+    titulo: Bacon com Catupiry
+    texto: Exploração de planos fechados para evidenciar texturas, contrastes e distribuição dos ingredientes. A edição de cores acentua os tons quentes da composição, criando uma apresentação visual mais expressiva.
     fotos: prato-5

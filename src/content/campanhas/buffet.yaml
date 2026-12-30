@@ -1,8 +1,8 @@
 ordem: 4
-titulo: Fotografia Buffet
-subtitulo: COMEC 2026
+titulo: Fotografia de buffet
+texto: Composições que exploram cores, texturas e perspectivas para destacar a apresentação gastronômica.
 blocos:
   - tipo: galeria
     fotos: buffet
-    altura: 1847 # três linhas de fotos
+    altura: 1856 # três linhas de fotos
     alturaCelular: 756

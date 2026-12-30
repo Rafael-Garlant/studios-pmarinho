@@ -8,7 +8,7 @@ import Mosaico from '@/components/midia/Mosaico.astro';
 
 interface Props { campanha: CollectionEntry<'campanhas'> }
 const { campanha } = Astro.props;
-const { titulo, sobretitulo, subtitulo, semTitulo, faixa, blocos } = campanha.data;
+const { titulo, sobretitulo, texto, nome = titulo, semTitulo, faixa, blocos } = campanha.data;
 ---
 {faixa && <Faixa {...faixa} />}
 <section class:list={['campanha', campanha.id]}>
@@ -16,12 +16,12 @@ const { titulo, sobretitulo, subtitulo, semTitulo, faixa, blocos } = campanha.da
     <header class="surgir">
       {sobretitulo && <p>{sobretitulo}</p>}
       <h2>{titulo}</h2>
-      {subtitulo && <p>{subtitulo}</p>}
+      {texto && <p class="legenda">{texto}</p>}
     </header>
   )}
   {blocos.map((b, i) => {
     const fotos = `campanhas/${b.fotos}`;
-    const alt = b.titulo && b.tipo === 'prato' ? `${titulo}, ${b.titulo}` : titulo;
+    const alt = b.titulo && b.tipo === 'prato' ? `${nome}, ${b.titulo}` : nome;
     if (b.tipo === 'fotos') return <Mosaico fotos={fotos} alt={alt} modelo={b.modelo} />;
     if (b.tipo === 'artes') return (
       <div class="artes">

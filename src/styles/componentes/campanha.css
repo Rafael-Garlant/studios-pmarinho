@@ -7,7 +7,7 @@
     text-transform: uppercase;
     margin-bottom: calc(53*var(--u));
   }
-  .campanha > header p {
+  .campanha > header p:not(.legenda) {
     font-weight: 700;
     font-size: calc(25*var(--u));
     line-height: 1.4;
@@ -16,6 +16,7 @@
     font-weight: 700;
     font-size: calc(58.2*var(--u));
     line-height: 1.4;
+    text-wrap: balance;
   }
   .ensaio {
     display: grid;
@@ -27,6 +28,7 @@
   .campanha h3 {
     font-weight: 700;
     font-size: calc(50.6*var(--u));
+    text-wrap: balance;
     line-height: 1.2;
     text-transform: uppercase;
   }
@@ -34,7 +36,11 @@
     font-size: max(14px, calc(19.6*var(--u)));
     line-height: 1.4;
     margin-top: calc(7*var(--u));
-    text-transform: lowercase;
+    text-transform: none;
+  }
+  .campanha > header .legenda {
+    max-width: calc(840*var(--u));
+    margin-inline: auto;
   }
   .artes {
     text-align: center;
@@ -68,10 +74,6 @@
   .buffet > header h2 {
     font-size: calc(75.6*var(--u));
   }
-  .buffet > header p {
-    font-weight: 400;
-    font-size: calc(45.3*var(--u));
-  }
   @media (max-width: 750px) {
     .campanha {
       padding-top: calc(24*var(--u));
@@ -80,7 +82,7 @@
       margin-bottom: calc(20*var(--u));
       padding: 0 calc(24*var(--u));
     }
-    .campanha > header p {
+    .campanha > header p:not(.legenda) {
       font-size: calc(14.8*var(--u));
     }
     .campanha > header h2 {
@@ -122,9 +124,6 @@
     }
     .buffet > header h2 {
       font-size: calc(31.4*var(--u));
-    }
-    .buffet > header p {
-      font-size: calc(30*var(--u));
     }
   }
 }
