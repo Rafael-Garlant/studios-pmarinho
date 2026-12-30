@@ -72,7 +72,7 @@
     text-align: center;
   }
   .destaque-titulo {
-    padding: calc(45*var(--u)) 0 calc(228*var(--u));
+    padding: calc(45*var(--u)) 0 calc(144*var(--u));
   }
   .clientes {
     padding-bottom: calc(20*var(--u));
@@ -160,7 +160,7 @@
     transform: scale(1.02);
   }
   .parceiros .titulo-medio {
-    padding: calc(24*var(--u)) 0 calc(136*var(--u));
+    padding: calc(157*var(--u)) 0 calc(3*var(--u));
   }
   .agencia {
     display: grid;
@@ -194,6 +194,34 @@
   }
   .solucoes .faixa {
     height: calc(426*var(--u));
+  }
+  /* Medidas do site original em telas grandes: estas seções param de crescer em 1600px,
+     e os cartões de "Frentes" têm tamanho fixo */
+  @media (min-width: 751px) {
+    #videos,
+    .clientes,
+    .frentes,
+    .portfolio {
+      --u: calc(min(100vw, 1600px)/1440);
+    }
+    .frentes,
+    .portfolio {
+      width: 100%;
+      max-width: calc(1440*var(--u));
+      margin-inline: auto;
+    }
+    .cartao {
+      width: 434px;
+      height: 543px;
+    }
+    .cartao h3 {
+      left: 30px;
+      top: 29px;
+      font-size: 27px;
+    }
+    .frentes .trilho {
+      gap: 18px;
+    }
   }
   @media (max-width: 750px) {
     .hero {

@@ -22,6 +22,8 @@ Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
 
 `--u` (em `src/styles/geral/variaveis.css`) equivale a 1px do layout original: base de 1440px no computador e de 390px no celular (até 750px). Por isso os tamanhos aparecem como `calc(80*var(--u))`. Mantenha esse padrão nos elementos que acompanham a largura da tela.
 
+Em telas grandes, `--u` cresce até 1920px. Na Home, vídeos, clientes, frentes e portfólio param em 1600px e os cartões de "Frentes" têm tamanho fixo, como no site original. As outras páginas ainda não foram comparadas com o original em 1920px.
+
 ## Decisões e motivos
 
 - **Astro fixo na 7.3.8:** a 7.5 exige Node 22.23, e o computador de desenvolvimento tem o 22.20. Atualize o Node primeiro, depois o Astro. Isso também resolve os alertas do `npm audit`, que são de ferramentas de montagem.
@@ -42,7 +44,7 @@ Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
 ## Antes de enviar
 
 1. `npm run check` e `npm run build`, sem erros.
-2. `npm run preview` e conferir as páginas alteradas em 1440px e 390px de largura. Mudança em `Base.astro`, `styles/geral/`, `titulos.css` ou `botoes.css` afeta todas as páginas.
+2. `npm run preview` e conferir as páginas alteradas em 1920px, 1440px e 390px de largura. Mudança em `Base.astro`, `styles/geral/`, `titulos.css` ou `botoes.css` afeta todas as páginas.
 3. Depois de publicar, abrir a página no endereço real: erro de subpasta só aparece lá.
 
 ## Conteúdo ainda falso
