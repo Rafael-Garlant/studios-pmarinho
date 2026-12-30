@@ -57,6 +57,8 @@ const buscavel = listarNoGoogle && !paginasForaDaBusca.includes(pagina ?? '');
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body class={classe}>
+    {/* o que precisa cobrir a página antes de o cabeçalho aparecer */}
+    <slot name="abertura" />
     <a class="pular" href="#conteudo">Ir para o conteúdo principal</a>
     <Cabecalho pagina={pagina} />
     <main id="conteudo"><slot /></main>

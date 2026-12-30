@@ -4,6 +4,7 @@ import '@/styles/paginas/inicio.css';
 import Carrossel from '@/components/midia/Carrossel.astro';
 import Faixa from '@/components/secoes/Faixa.astro';
 import Foto from '@/components/midia/Foto.astro';
+import Vinheta from '@/components/estrutura/Vinheta.astro';
 import GaleriaVideos from '@/components/midia/GaleriaVideos.astro';
 import VideoFundo from '@/components/midia/VideoFundo.astro';
 import { clientes } from '@/dados/clientes';
@@ -26,8 +27,9 @@ const portfolio = [
 const descricao = 'Produção audiovisual, fotovisual e gestão publicitária para marcas que querem ser lembradas.';
 ---
 <Base titulo="Início" descricao={descricao} pagina="" classe="pagina-inicio">
+  <Vinheta slot="abertura" />
   <section class="hero">
-    <VideoFundo src="home/hero" descricao="Bastidores de uma gravação do Studios P.Marinho" />
+    <VideoFundo src="home/hero" descricao="Bastidores de uma gravação do Studios P.Marinho" prioridade />
     <h1 class="titulo surgir">Porque escolher o <b>Studios P.marinho?</b></h1>
     <p class="surgir">{descricao}</p>
   </section>

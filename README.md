@@ -19,6 +19,7 @@ npm run check    # procura erros
 |---|---|
 | Menu, telefone, e-mail, endereço, destino do formulário | `src/dados/site.ts` |
 | Logos dos clientes | `src/dados/clientes.ts` |
+| Vinheta de abertura da Home | `src/components/estrutura/Vinheta.astro`; para tirar, apague `<Vinheta />` em `src/pages/index.astro` |
 | Eventos | `src/content/eventos/` |
 | Campanhas | `src/content/campanhas/` |
 | Texto de uma página | `src/pages/` |

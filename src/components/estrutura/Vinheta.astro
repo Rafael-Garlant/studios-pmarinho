@@ -1,0 +1,40 @@
+---
+/** Abertura da Home: o símbolo cresce, vira uma janela e o visitante atravessa o "S".
+ *  Aparece uma vez por sessão. Sem JavaScript, ou com menos movimento pedido no aparelho, não aparece.
+ *  O tempo é fixo e não espera o vídeo: quem termina a vinheta é o CSS. */
+import '@/styles/componentes/vinheta.css';
+import simbolo from '@/assets/logo/simbolo.svg?raw';
+const desenho = [...simbolo.matchAll(/ d="([^"]+)"/g)].map((d) => d[1]).join('');
+---
+<script is:inline>
+  try {
+    if (!sessionStorage.getItem('vinheta') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sessionStorage.setItem('vinheta', 'vista');
+      document.documentElement.classList.add('com-vinheta');
+    }
+  } catch {}
+</script>
+<div class="vinheta" aria-hidden="true">
+  {/* O zoom parte do ponto (1444, 1500) do símbolo, no meio do "S": precisa ser uma parte cheia. */}
+  <svg viewBox="0 0 2796.925 2136.51">
+    <g transform="translate(1342.466 1068.27)">
+      <g class="vinheta-zoom">
+        <g transform="translate(-1444 -1500)">
+          <path fill-rule="evenodd" d={`M-15000 -15000H18000V18000H-15000Z${desenho}`} />
+          <path class="vinheta-branco" fill="#fff" d={desenho} />
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+<script>
+  const vinheta = document.querySelector('.vinheta');
+  const encerrar = () => {
+    vinheta?.remove();
+    document.documentElement.classList.remove('com-vinheta');
+  };
+  // se o CSS já terminou antes deste script carregar, o evento não vem mais
+  const zoom = vinheta?.querySelector('.vinheta-zoom')?.getAnimations()[0];
+  if (zoom) zoom.finished.then(encerrar, encerrar);
+  else encerrar();
+</script>

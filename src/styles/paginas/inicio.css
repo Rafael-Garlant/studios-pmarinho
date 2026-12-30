@@ -21,6 +21,15 @@
     object-fit: cover;
     opacity: .58;
   }
+  /* o vídeo recua enquanto a vinheta abre */
+  .com-vinheta .hero video {
+    animation: hero-recua 1.2s .7s cubic-bezier(.3, 0, .2, 1) both;
+  }
+  @keyframes hero-recua {
+    from {
+      transform: scale(1.18);
+    }
+  }
   .hero h1,
   .hero p {
     position: relative;

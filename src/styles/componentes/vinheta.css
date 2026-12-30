@@ -1,0 +1,53 @@
+@layer componentes {
+  .vinheta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+    animation: vinheta-fim 0s 1.85s forwards;
+  }
+  .com-vinheta .vinheta {
+    display: grid;
+    place-items: center;
+  }
+  .vinheta svg {
+    width: 21vw;
+    overflow: visible;
+  }
+  .vinheta-zoom {
+    transform-origin: 0 0;
+    animation: vinheta-zoom 1.1s .75s cubic-bezier(.75, 0, .85, .45) both;
+  }
+  .vinheta-branco {
+    animation:
+      vinheta-surge .35s .1s both,
+      vinheta-some .3s .88s ease-out forwards;
+  }
+  @keyframes vinheta-zoom {
+    to {
+      transform: scale(60);
+    }
+  }
+  @keyframes vinheta-surge {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes vinheta-some {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes vinheta-fim {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 750px) {
+    .vinheta svg {
+      width: 46vw;
+    }
+  }
+}
