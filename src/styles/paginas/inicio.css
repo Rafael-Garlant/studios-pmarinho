@@ -5,7 +5,7 @@
   }
   .hero {
     position: relative;
-    height: 100vh;
+    height: var(--tela-alta);
     min-height: 560px;
     overflow: hidden;
     display: grid;
@@ -230,6 +230,27 @@
     }
     .frentes .trilho {
       gap: 18px;
+    }
+  }
+  /* em notebooks, as mesmas proporções do Full HD */
+  @media (min-width: 1001px) {
+    #videos,
+    .clientes,
+    .frentes,
+    .portfolio {
+      --u: calc(var(--p)*1920/1728);
+    }
+    .cartao {
+      width: calc(434*var(--p));
+      height: calc(543*var(--p));
+    }
+    .cartao h3 {
+      left: calc(30*var(--p));
+      top: calc(29*var(--p));
+      font-size: max(15px, calc(27*var(--p)));
+    }
+    .frentes .trilho {
+      gap: calc(18*var(--p));
     }
   }
   @media (max-width: 750px) {

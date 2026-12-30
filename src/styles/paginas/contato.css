@@ -10,7 +10,7 @@
     margin-top: 44px;
   }
   .formulario {
-    max-width: 796px;
+    max-width: max(600px, calc(796*var(--p)));
     margin: 108px 0 0 auto;
     margin-right: calc(24*var(--u));
     display: grid;

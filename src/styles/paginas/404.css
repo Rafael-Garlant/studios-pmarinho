@@ -1,6 +1,6 @@
 @layer paginas {
   .nao-encontrada {
-    min-height: 80vh;
+    min-height: calc(.8*var(--tela-alta));
     padding: calc(var(--cabecalho) + 40px) 24px 40px;
     display: grid;
     align-content: center;

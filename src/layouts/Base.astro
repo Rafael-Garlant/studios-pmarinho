@@ -54,7 +54,13 @@ const buscavel = listarNoGoogle && !paginasForaDaBusca.includes(pagina ?? '');
     )}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // monitores maiores que Full HD: amplia tudo por igual, para o desenho ser o mesmo
+      const escalar = () => document.documentElement.style.setProperty('--escala', Math.max(1, innerWidth / 1920));
+      escalar();
+      addEventListener('resize', escalar);
+    </script>
   </head>
   <body class={classe}>
     {/* o que precisa cobrir a página antes de o cabeçalho aparecer */}

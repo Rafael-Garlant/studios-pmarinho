@@ -1,8 +1,8 @@
 @layer componentes {
   /* Janela para foto/vídeo ampliado */
   .ampliar {
-    width: 100vw;
-    height: 100dvh;
+    width: var(--tela-larga);
+    height: calc(100dvh/var(--escala, 1));
     max-width: none;
     max-height: none;
     border: 0;
@@ -22,8 +22,8 @@
   }
   .ampliar img,
   .ampliar video {
-    max-width: 92vw;
-    max-height: 90dvh;
+    max-width: calc(.92*var(--tela-larga));
+    max-height: calc(90dvh/var(--escala, 1));
     object-fit: contain;
   }
   .ampliar .fechar {

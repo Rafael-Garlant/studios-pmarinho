@@ -1,6 +1,6 @@
 @layer componentes {
   .abertura {
-    height: 100vh;
+    height: var(--tela-alta);
     min-height: 600px;
     background: var(--fundo) center/cover no-repeat;
     padding: calc(var(--cabecalho) + 26px) var(--margem) 0;

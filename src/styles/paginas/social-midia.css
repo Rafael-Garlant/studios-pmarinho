@@ -33,16 +33,16 @@
     background: #000;
   }
   .talento h2 {
-    max-width: 940px;
+    max-width: max(640px, calc(940*var(--p)));
     margin: 0 auto 40px;
     padding-bottom: 36px;
     border-bottom: 1px solid var(--linha);
-    font-size: clamp(28px, 4.2vw, 62px);
+    font-size: clamp(28px, calc(56*var(--p)), 56px);
     line-height: 1.2;
     text-align: center;
   }
   .talento ul {
-    max-width: 940px;
+    max-width: max(640px, calc(940*var(--p)));
     margin-inline: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;

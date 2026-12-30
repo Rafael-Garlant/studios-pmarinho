@@ -22,7 +22,10 @@ Use `@/` para `src/`: `import Foto from '@/components/midia/Foto.astro'`.
 
 `--u` (em `src/styles/geral/variaveis.css`) equivale a 1px do layout original: base de 1440px no computador e de 390px no celular (até 750px). Por isso os tamanhos aparecem como `calc(80*var(--u))`. Mantenha esse padrão nos elementos que acompanham a largura da tela.
 
-Em telas grandes, `--u` cresce até 1920px. Na Home, vídeos, clientes, frentes e portfólio param em 1600px e os cartões de "Frentes" têm tamanho fixo, como no site original. As outras páginas ainda não foram comparadas com o original em 1920px.
+O **Full HD (1920px) é a referência no computador**. Nos outros monitores:
+
+- **Acima de 1920px**, a página inteira é ampliada por igual (`zoom` no `<html>`, com `--escala` calculada em `Base.astro`). Por isso, nunca use `100vw`, `100vh` ou `100dvh` direto: use `var(--tela-larga)`, `var(--tela-alta)` ou divida por `var(--escala, 1)`.
+- **De 1001 a 1919px**, o que deve manter a proporção do Full HD usa `--p` (1px em Full HD), com um piso legível: `max(15px, calc(17*var(--p)))`. Já é assim no cabeçalho, na Home, nos Microprogramas, na seção de talento e no formulário.
 
 ## Decisões e motivos
 
@@ -44,7 +47,7 @@ Em telas grandes, `--u` cresce até 1920px. Na Home, vídeos, clientes, frentes 
 ## Antes de enviar
 
 1. `npm run check` e `npm run build`, sem erros.
-2. `npm run preview` e conferir as páginas alteradas em 1920px, 1440px e 390px de largura. Mudança em `Base.astro`, `styles/geral/`, `titulos.css` ou `botoes.css` afeta todas as páginas.
+2. `npm run preview` e conferir as páginas alteradas em 2560px, 1920px, 1366px e 390px de largura. Mudança em `Base.astro`, `styles/geral/`, `titulos.css` ou `botoes.css` afeta todas as páginas.
 3. Depois de publicar, abrir a página no endereço real: erro de subpasta só aparece lá.
 
 ## Conteúdo ainda falso

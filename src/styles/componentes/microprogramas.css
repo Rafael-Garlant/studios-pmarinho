@@ -12,7 +12,7 @@
     font: 700 calc(68.2*var(--u))/1.4 var(--fonte-destaque);
   }
   .micro > ul {
-    max-width: 1500px;
+    max-width: max(900px, calc(1500*var(--p)));
     margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -57,7 +57,7 @@
   }
   .micro h3 {
     font-weight: 700;
-    font-size: clamp(26px, 2.5vw, 40px);
+    font-size: clamp(22px, calc(40*var(--p)), 40px);
     line-height: 1.1;
     letter-spacing: -.01em;
   }
@@ -94,9 +94,9 @@
   }
 
   .caso-janela {
-    width: 100vw;
+    width: var(--tela-larga);
     max-width: none;
-    height: 100dvh;
+    height: calc(100dvh/var(--escala, 1));
     max-height: none;
     padding: 24px;
     border: 0;
@@ -114,7 +114,7 @@
   .caso-janela .quadro {
     position: relative;
     width: min(1080px, 100%);
-    max-height: calc(100dvh - 48px);
+    max-height: calc(100dvh/var(--escala, 1) - 48px);
     display: grid;
     grid-template-columns: minmax(0, 400px) 1fr;
     overflow: hidden;

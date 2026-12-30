@@ -13,7 +13,7 @@
     place-items: center;
   }
   .vinheta svg {
-    width: 21vw;
+    width: calc(.21*var(--tela-larga));
     overflow: visible;
   }
   .vinheta-zoom {

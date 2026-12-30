@@ -15,7 +15,7 @@
   /* O celular ocupa a altura da tela, descontado o cabeçalho fixo.
      Em tela estreita, a largura limita, para os dois caberem lado a lado. */
   .celular {
-    --alto: min(100dvh - var(--cabecalho), 84vw);
+    --alto: min(100dvh/var(--escala, 1) - var(--cabecalho), 84vw);
     position: relative;
     height: var(--alto);
     aspect-ratio: 378/706;
