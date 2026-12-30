@@ -30,7 +30,15 @@
 
   .talento {
     padding: calc(110*var(--u)) calc(24*var(--u)) calc(130*var(--u));
-    background: #000;
+    background: var(--vinho);
+  }
+  .talento .chamada {
+    max-width: max(640px, calc(940*var(--p)));
+    margin: 0 auto 10px;
+    color: #ffffffa6;
+    font-size: max(12px, calc(14*var(--p)));
+    letter-spacing: .2em;
+    text-transform: uppercase;
   }
   .talento h2 {
     max-width: max(640px, calc(940*var(--p)));
@@ -39,7 +47,6 @@
     border-bottom: 1px solid var(--linha);
     font-size: clamp(28px, calc(56*var(--p)), 56px);
     line-height: 1.2;
-    text-align: center;
   }
   .talento ul {
     max-width: max(640px, calc(940*var(--p)));
