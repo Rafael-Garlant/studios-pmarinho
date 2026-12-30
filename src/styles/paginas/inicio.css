@@ -72,7 +72,7 @@
     text-align: center;
   }
   .destaque-titulo {
-    padding: calc(45*var(--u)) 0 calc(144*var(--u));
+    padding: calc(45*var(--u)) 0 calc(60*var(--u));
   }
   .clientes {
     padding-bottom: calc(20*var(--u));
