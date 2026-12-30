@@ -53,6 +53,13 @@
     background: linear-gradient(#2a061200 38%, #2a06121f 48%, #2a061266 59%, #2a0612a6 69%, #2a0612c9 84%, #2a0612db);
     content: "";
   }
+  /* com dois números o texto sobe, e o degradê sobe junto */
+  .micro > ul > li:has(.resumo + .resumo)::before {
+    background: linear-gradient(#2a061200 30%, #2a06121f 40%, #2a061266 50%, #2a0612a6 60%, #2a0612c9 78%, #2a0612db);
+  }
+  .micro .resumo + .resumo {
+    margin-top: 0;
+  }
   .micro > ul > li > :not(img) {
     position: relative;
     z-index: 2;
@@ -130,6 +137,7 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+    background: #f7edf0;
   }
   .caso-janela video {
     flex: 1;
@@ -141,12 +149,13 @@
     pointer-events: none;
   }
   .caso-janela .lado-video a {
-    padding: 17px 12px;
-    border-radius: 50px;
+    padding: 18px 12px;
+    border-radius: 8px;
     background: var(--vinho);
     color: #fff;
-    font: 400 15px/1.3 var(--fonte-detalhe);
-    letter-spacing: .05em;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
     text-align: center;
     transition: background-color .2s;
   }
@@ -154,15 +163,15 @@
     background: #000;
   }
   .caso-janela .textos {
-    padding: 40px 44px 36px 20px;
+    padding: 44px 44px 36px;
     overflow-y: auto;
     --rolagem-fundo: #fff;
     --rolagem-barra-ativa: #000;
   }
   .caso-janela .etiqueta-caso {
     color: var(--vinho);
-    font: 400 13px/1.6 var(--fonte-detalhe);
-    letter-spacing: .1em;
+    font: 700 13px/1.5 var(--fonte-destaque);
+    letter-spacing: .08em;
     text-transform: uppercase;
   }
   .caso-janela h2 {
@@ -173,46 +182,63 @@
   .caso-janela .subtitulo {
     color: #5c5c5c;
   }
-  .caso-janela .destaque {
-    margin: 22px 0 18px;
-    font: 400 20px/1 var(--fonte-detalhe);
-    text-transform: lowercase;
+  .caso-janela .destaques {
+    margin: 18px 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .caso-janela .destaque b {
-    margin-right: 6px;
-    font: 700 clamp(60px, 6vw, 84px)/1 var(--fonte-detalhe);
-    letter-spacing: -.03em;
+  .caso-janela .destaques p {
+    padding: 12px 20px;
+    border: 1px solid #e6cdd5;
+    border-radius: 10px;
+    background: #fbf4f6;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-transform: uppercase;
   }
-  /* 01, 02, 03... separados por linhas finas */
+  .caso-janela .destaques b {
+    display: block;
+    color: var(--vinho);
+    font: 700 38px/1.15 var(--fonte-destaque);
+    letter-spacing: -.01em;
+  }
   .caso-janela .resultados {
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid #0000002b;
-    list-style: none;
-    counter-reset: resultado;
+    margin-bottom: 22px;
+    padding: 20px 24px;
+    border: 1px solid #e6cdd5;
+    border-radius: 10px;
+    background: #fbf4f6;
   }
   .caso-janela .resultados li {
-    display: flex;
-    gap: 24px;
-    padding: 12px 0;
-    border-bottom: 1px solid #0000002b;
-    line-height: 28px;
-    counter-increment: resultado;
+    position: relative;
+    margin-top: 10px;
+    padding-left: 34px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
   }
   .caso-janela .resultados li::before {
-    flex: none;
+    position: absolute;
+    left: 0;
+    top: 1px;
     width: 22px;
-    color: var(--vinho);
-    font: 400 16px/28px var(--fonte-detalhe);
-    content: counter(resultado, decimal-leading-zero);
+    height: 22px;
+    border-radius: 50%;
+    background: #1a8f55;
+    color: #fff;
+    font: 700 13px/22px Arial, sans-serif;
+    text-align: center;
+    content: "✓";
   }
-  .caso-janela .historia {
-    margin-top: 26px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 32px;
-    font-size: 15px;
-    line-height: 1.6;
+  .caso-janela .textos > p > b {
+    color: var(--vinho);
+    font-family: inherit;
+  }
+  .caso-janela .textos > p + p:last-child {
+    margin-top: 14px;
   }
   .caso-janela .fechar {
     position: absolute;
@@ -224,6 +250,7 @@
     border-radius: 50%;
     background: #fff;
     color: #000;
+    box-shadow: 0 2px 12px #0003;
     font: 300 30px/1 var(--fonte-fina);
   }
 
@@ -277,11 +304,8 @@
       flex: none;
       margin-inline: auto;
     }
-    .caso-janela .historia {
-      grid-template-columns: 1fr;
-    }
     .caso-janela .textos {
-      padding: 8px 24px 40px;
+      padding: 28px 22px 40px;
       overflow: visible;
     }
     .caso-janela .fechar {

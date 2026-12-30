@@ -6,6 +6,12 @@
   .pagina-social .capa-texto h1 {
     text-transform: uppercase;
   }
+  .pagina-social .capa-texto {
+    text-align: center;
+  }
+  .pagina-social .capa-texto p {
+    text-wrap: balance;
+  }
   .marcas {
     background: #000;
     padding-inline: 30px;

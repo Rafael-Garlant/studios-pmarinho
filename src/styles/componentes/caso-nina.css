@@ -123,42 +123,25 @@
     height: calc(708*var(--u));
   }
   /* Desempenho */
+  /* a foto começa mais embaixo, e a palavra "Depois" fica no fundo liso acima dela */
   .desempenho {
-    height: calc(710*var(--u));
+    height: calc(880*var(--u));
+    background-position: 0 calc(50*var(--u));
+    background-size: 100% auto;
     text-align: center;
   }
   .desempenho h2 {
     position: absolute;
     z-index: 1;
     right: calc(40*var(--u));
-    top: calc(48*var(--u));
+    top: calc(36*var(--u));
     font-weight: 700;
     font-style: italic;
-  }
-  /* fundo claro: a foto começa mais embaixo, e a palavra fica no branco acima dela */
-  @media (min-width: 751px) {
-    .desempenho.claro {
-      height: calc(880*var(--u));
-      background-position: 0 calc(50*var(--u));
-      background-size: 100% auto;
-    }
-    .desempenho.claro h2 {
-      top: calc(36*var(--u));
-    }
-    .desempenho.claro > div {
-      top: calc(286*var(--u));
-    }
-    .desempenho.claro a {
-      top: calc(77*var(--u));
-    }
-    .desempenho.claro .dica {
-      top: calc(734*var(--u));
-    }
   }
   .desempenho > div {
     position: absolute;
     left: calc(21*var(--u));
-    top: calc(191*var(--u));
+    top: calc(286*var(--u));
     width: calc(596*var(--u));
   }
   .desempenho p+p {
@@ -167,7 +150,7 @@
   .desempenho a {
     position: absolute;
     left: calc(391*var(--u));
-    top: calc(-18*var(--u));
+    top: calc(77*var(--u));
     width: calc(827*var(--u));
     height: calc(718*var(--u));
   }
@@ -194,7 +177,7 @@
   }
   .desempenho .dica {
     left: calc(596*var(--u));
-    top: calc(639*var(--u));
+    top: calc(734*var(--u));
     width: calc(297*var(--u));
     opacity: .5;
   }
@@ -302,6 +285,8 @@
     }
     .desempenho {
       height: calc(430*var(--u));
+      background-position: center;
+      background-size: cover;
     }
     .desempenho h2 {
       right: calc(30*var(--u));

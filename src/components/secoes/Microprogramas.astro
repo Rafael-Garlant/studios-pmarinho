@@ -21,7 +21,7 @@ const casos = await Promise.all(microprogramas.map(async (m) => {
       <li>
         <Foto src={m.foto} alt="" celular="170vw" computador="(max-width:1000px) 100vw, 50vw" />
         <h3>{m.nome}</h3>
-        <p class="resumo"><span>{m.rotulo}</span> <b>{m.numero}</b></p>
+        {m.numeros.map((n) => <p class="resumo"><span>{n.rotulo}</span> <b>{n.valor}</b></p>)}
         <button type="button" class="botao" data-caso={`caso-${m.id}`} aria-haspopup="dialog">Veja os resultados<span class="so-leitor"> de {m.nome}</span></button>
       </li>
     ))}
@@ -44,13 +44,13 @@ const casos = await Promise.all(microprogramas.map(async (m) => {
         <p class="etiqueta-caso">{m.categoria}</p>
         <h2 id={`titulo-${m.id}`}>{m.nome}</h2>
         <p class="subtitulo">{m.subtitulo}</p>
-        <p class="destaque"><b>{m.numero}</b> {m.rotulo}</p>
-        <h3 class="so-leitor">Resultados</h3>
-        <ol class="resultados">{m.resultados.map((r) => <li>{r}</li>)}</ol>
-        <div class="historia">
-          <div><h3 class="etiqueta-caso">Problema</h3><p>{m.problema}</p></div>
-          <div><h3 class="etiqueta-caso">Solução</h3><p>{m.solucao}</p></div>
+        <div class="destaques">{m.numeros.map((n) => <p><b>{n.valor}</b> {n.rotulo}</p>)}</div>
+        <div class="resultados">
+          <h3 class="etiqueta-caso">Os resultados</h3>
+          <ul>{m.resultados.map((r) => <li>{r}</li>)}</ul>
         </div>
+        <p><b>PROBLEMA:</b> {m.problema}</p>
+        <p><b>SOLUÇÃO:</b> {m.solucao}</p>
       </div>
     </div>
   </dialog>
