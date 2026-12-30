@@ -61,5 +61,5 @@ Não trate como verdade nem reaproveite em textos novos. Ao substituir um item, 
 - Campanhas: fotos da Cazinha Bistrô.
 - Social Midia: em Microprogramas (`src/dados/microprogramas.ts`), só "Nina no Bairro" e "+120 episódios" são reais; números, textos, foto e vídeo são exemplos.
 - Social Midia: o quadro de fundo branco usa os fundos da Capriata (`fundo-capriata-*`) com celulares e números da Nina Doces. Faltam os da Capriata.
-- Social Midia: no gráfico de `Crescimento.astro`, "77 mil" foi calculado (7 mil + 1.002%), falta o estúdio confirmar.
+- Social Midia: no painel de `Crescimento.astro`, "77 mil" foi calculado (7 mil + 1.002%), falta o estúdio confirmar. Os outros valores são reais, dos textos e prints da página.
 - Projetos: três dos quatro itens.

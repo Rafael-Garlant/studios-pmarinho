@@ -1,34 +1,94 @@
 ---
-/** Resultado em novos seguidores, com barras que crescem e número que conta quando a seção aparece.
- *  As duas barras seguem a mesma escala: a altura vem dos valores abaixo. */
+/** Painel com os resultados da Nina Doces no Instagram. Cada gráfico se desenha quando aparece na tela.
+ *  Os valores vêm dos textos e dos prints de "Antes" e "Depois" desta mesma página.
+ *  Barras e linha começam em zero; a altura de cada uma sai dos valores abaixo. */
 import '@/styles/componentes/crescimento.css';
 
-const barras = [
-  { nome: 'Antes', mil: 7 },
-  { nome: 'Depois', mil: 77 },
-];
-const maior = Math.max(...barras.map((b) => b.mil));
+const novos = { antes: 7, depois: 77 }; // mil. "77" foi calculado: 7 mil + 1.002%
+const seguidores = { antes: 93.6, depois: 171, topo: 200 }; // mil
+const visualizacoes = { antes: 4.6, depois: 32.7 }; // milhões
+const publicacoes = { antes: 214, depois: 364 };
+
+const br = (n: number) => n.toLocaleString('pt-BR');
+const casas = (n: number) => (Number.isInteger(n) ? 0 : 1);
+/** Distância do topo do gráfico de linha, em % */
+const y = (n: number) => 100 - (n / seguidores.topo) * 100;
+const [ini, fim] = [y(seguidores.antes), y(seguidores.depois)];
 ---
-<section class="crescimento">
-  <div class="frase">
-    <h2>
-      <span class="so-leitor">+1.002% em novos seguidores.</span>
-      <span class="numero" aria-hidden="true">+<span data-contar="1002">1.002</span>%</span>
-      <span class="linha" aria-hidden="true">EM NOVOS SEGUIDORES.</span>
-    </h2>
-    <p>UMA PRESENÇA DIGITAL EM <b>OUTRO PATAMAR.</b></p>
+<section class="crescimento" aria-labelledby="titulo-crescimento">
+  <h2 id="titulo-crescimento">UMA PRESENÇA DIGITAL EM <b>OUTRO PATAMAR.</b></h2>
+  <p class="origem">Resultados da Nina Doces no Instagram</p>
+
+  <div class="paineis">
+    <article class="painel principal">
+      <div class="anel">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="87" />
+          <circle class="carga" cx="100" cy="100" r="87" pathLength="100" />
+        </svg>
+        <p><span class="so-leitor">+1.002%</span><span aria-hidden="true">+<span data-contar="1002">1.002</span>%</span></p>
+      </div>
+      <h3>EM NOVOS SEGUIDORES</h3>
+      <p class="nota">De {novos.antes} mil para {novos.depois} mil</p>
+    </article>
+
+    <article class="painel linha">
+      <h3>Seguidores</h3>
+      <div class="grafico">
+        <span class="grade" style="top:0">{seguidores.topo} mil</span>
+        <span class="grade" style="top:50%">{seguidores.topo / 2} mil</span>
+        <span class="grade" style="top:100%">0</span>
+        <div class="area">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sombra-linha" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#69cb5c" stop-opacity=".4" />
+                <stop offset="1" stop-color="#69cb5c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={`M0 ${ini}L100 ${fim}V100H0Z`} fill="url(#sombra-linha)" />
+            <path class="traco" d={`M0 ${ini}L100 ${fim}`} />
+          </svg>
+          <p class="ponto" style={`left:0;top:${ini}%`}><b>{br(seguidores.antes)} mil</b></p>
+          <p class="ponto fim" style={`left:100%;top:${fim}%`}><b>{br(seguidores.depois)} mil</b></p>
+        </div>
+      </div>
+      <p class="eixo"><span>Antes</span><span>Depois</span></p>
+    </article>
+
+    <article class="painel colunas">
+      <h3>Visualizações</h3>
+      <ul>
+        {[['Antes', visualizacoes.antes], ['Depois', visualizacoes.depois]].map(([nome, n]) => (
+          <li>
+            <div>
+              <b><span data-contar={n} data-casas={casas(n as number)}>{br(n as number)}</span> mi</b>
+              <i style={`--parte:${(n as number) / visualizacoes.depois}`}></i>
+            </div>
+            <span>{nome}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <div class="pilha">
+      <article class="painel deitadas">
+        <h3>Publicações</h3>
+        <ul>
+          {[['Antes', publicacoes.antes], ['Depois', publicacoes.depois]].map(([nome, n]) => (
+            <li>
+              <p><span>{nome}</span> <b data-contar={n}>{br(n as number)}</b></p>
+              <i style={`--parte:${(n as number) / publicacoes.depois}`}></i>
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class="painel total">
+        <h3>Contas alcançadas</h3>
+        <p><b data-contar="7.5" data-casas="1">7,5</b> milhões</p>
+      </article>
+    </div>
   </div>
-  <figure>
-    <figcaption>Novos seguidores, Nina Doces</figcaption>
-    <ul>
-      {barras.map((b) => (
-        <li>
-          <div class="coluna"><b>{b.mil} mil</b><i style={`--altura:${b.mil / maior}`}></i></div>
-          <span>{b.nome}</span>
-        </li>
-      ))}
-    </ul>
-  </figure>
 </section>
 
 <script>import '@/scripts/crescimento';</script>
