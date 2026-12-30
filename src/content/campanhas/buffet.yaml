@@ -4,5 +4,5 @@ subtitulo: COMEC 2026
 blocos:
   - tipo: galeria
     fotos: buffet
-    altura: 4340
-    alturaCelular: 926
+    altura: 1847 # três linhas de fotos
+    alturaCelular: 756
