@@ -23,7 +23,7 @@ npm run check    # procura erros
 | Eventos | `src/content/eventos/` |
 | Campanhas | `src/content/campanhas/` |
 | Texto de uma página | `src/pages/` |
-| Cores, fontes e barra de rolagem | `src/styles/geral/variaveis.css` |
+| Cores, fontes, barra de rolagem e texto selecionado | `src/styles/geral/variaveis.css` |
 | Aparência de uma página | `src/styles/paginas/` |
 | Aparência de uma peça (carrossel, botões, rodapé...) | `src/styles/componentes/` |
 

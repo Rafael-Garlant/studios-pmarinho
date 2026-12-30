@@ -26,6 +26,10 @@
   --ciano:#00ceff;
   --linha:#ffffff29; /* divisórias finas sobre preto */
 
+  /* Texto selecionado: precisa aparecer sobre preto, vinho e branco */
+  --selecao-fundo:#ffb8cb;
+  --selecao-texto:var(--vinho);
+
   /* Barra de rolagem */
   --rolagem-largura:14px;
   --rolagem-fundo:var(--preto);

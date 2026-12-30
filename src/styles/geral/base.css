@@ -20,6 +20,10 @@
     background: var(--branco);
     color: var(--preto);
   }
+  ::selection {
+    background: var(--selecao-fundo);
+    color: var(--selecao-texto);
+  }
   body.travado {
     overflow: hidden;
   }
