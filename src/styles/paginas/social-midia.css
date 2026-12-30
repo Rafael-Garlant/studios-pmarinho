@@ -7,7 +7,7 @@
     text-transform: uppercase;
   }
   .marcas {
-    background: linear-gradient(#000 60%, #3d101f);
+    background: #000;
     padding-bottom: calc(141*var(--u));
   }
   @media (max-width: 750px) {
@@ -31,7 +31,7 @@
   /* mesma margem e largura dos cartões de Microprogramas, para tudo começar na mesma linha */
   .talento {
     padding: calc(110*var(--u)) calc(86*var(--u)) calc(130*var(--u));
-    background: var(--vinho);
+    background: #560e26 var(--fundo) 0 0/cover no-repeat;
   }
   .talento .chamada {
     max-width: max(900px, calc(1500*var(--p)));
@@ -54,6 +54,7 @@
     margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max(308px, calc(458*var(--p)))));
+    justify-content: center;
     gap: 24px;
   }
   .talento li {

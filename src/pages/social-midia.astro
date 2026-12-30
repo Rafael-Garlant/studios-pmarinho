@@ -2,7 +2,9 @@
 import Base from '@/layouts/Base.astro';
 import EsteiraMarcas from '@/components/midia/EsteiraMarcas.astro';
 import Microprogramas from '@/components/secoes/Microprogramas.astro';
+import { foto } from '@/utils/imagens';
 import { link } from '@/utils/link';
+import { getImage } from 'astro:assets';
 import '@/styles/paginas/social-midia.css';
 import Capa from '@/components/secoes/Capa.astro';
 import CasoNina from '@/components/secoes/CasoNina.astro';
@@ -13,6 +15,7 @@ const marca = (arquivo: string, nome: string) => ({ src: `social/carrossel/${arq
 const marcas = [marca('01', 'Nina Doces'), marca('02', 'OTC Outdoor Training Company'), marca('03', 'Capriata Fest')];
 const marcas2 = [marca('04', 'Cazinha Bistrô'), marca('05', 'Star House Imóveis'), marca('06', 'La Cuiabana')];
 
+const fundoTalento = await getImage({ src: foto('social/fundo-talento'), width: 1920, quality: 85 });
 const talentos = [
   { nome: 'Studios P.marinho', funcao: 'Produção audiovisual, social midia e fotografia', foto: 'studios', href: link('sobre'), texto: 'Conheça o estúdio' },
   { nome: agencia.nome, funcao: 'Pós-produção', foto: 'agencia-hgm', href: agencia.instagram, texto: 'Conheça a agência' },
@@ -30,7 +33,7 @@ const talentos = [
 
   <Microprogramas />
 
-  <section class="talento">
+  <section class="talento" style={`--fundo:url(${fundoTalento.src})`}>
     <p class="chamada">Conheça nossa equipe</p>
     <h2>O talento por trás do <b>seu sucesso</b></h2>
     <ul>

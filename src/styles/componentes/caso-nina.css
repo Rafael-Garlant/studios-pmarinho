@@ -43,41 +43,37 @@
   .antes {
     height: calc(926*var(--u));
   }
+  /* palavra, celulares e texto formam um conjunto, centralizado na altura da seção */
   .antes h2 {
     position: absolute;
     z-index: 1;
-    left: calc(86*var(--u));
-    top: calc(60*var(--u));
+    left: calc(62*var(--u));
+    top: calc(165*var(--u));
     font-weight: 700;
     font-style: italic;
   }
   .antes img {
-    left: calc(-61*var(--u));
-    top: calc(41*var(--u));
-    width: calc(792*var(--u));
-    height: calc(687*var(--u));
-    object-fit: cover;
+    left: calc(7*var(--u));
+    top: calc(164*var(--u));
+    width: calc(694*var(--u));
+    height: auto;
   }
   .antes div {
     position: absolute;
-    left: calc(660*var(--u));
-    top: calc(315*var(--u));
+    left: calc(668*var(--u));
+    inset-block: 0;
+    height: fit-content;
+    margin-block: auto;
     white-space: nowrap;
   }
   .antes.claro {
-    height: calc(698*var(--u));
+    height: calc(760*var(--u));
   }
   .antes.claro h2 {
-    top: calc(76*var(--u));
+    top: calc(82*var(--u));
   }
   .antes.claro img {
-    left: calc(-32*var(--u));
-    top: calc(120*var(--u));
-    width: calc(739*var(--u));
-    height: calc(627*var(--u));
-  }
-  .antes.claro div {
-    top: calc(184*var(--u));
+    top: calc(81*var(--u));
   }
   /* Números */
   .numeros-caso {
@@ -87,14 +83,13 @@
   .numeros-caso > div {
     position: absolute;
     left: calc(87*var(--u));
-    top: calc(86*var(--u));
+    inset-block: 0;
+    height: fit-content;
+    margin-block: auto;
     width: calc(850*var(--u));
   }
   .numeros-caso.escuro {
     height: calc(926*var(--u));
-  }
-  .numeros-caso.escuro > div {
-    top: calc(150*var(--u));
   }
   .numeros-caso .par {
     display: flex;
@@ -105,7 +100,7 @@
   }
   .numeros-caso .par .menor {
     text-align: left;
-    width: calc(299*var(--u));
+    width: calc(245*var(--u));
   }
   .numeros-caso .gigante {
     line-height: .92;
@@ -113,9 +108,15 @@
   .numeros-caso img {
     left: calc(1030*var(--u));
     top: calc(33*var(--u));
-    width: calc(410*var(--u));
-    height: calc(701*var(--u));
+    width: calc(366*var(--u));
+    height: calc(675*var(--u));
     object-fit: cover;
+  }
+  .numeros-caso.escuro img {
+    top: calc(85*var(--u));
+    left: calc(975*var(--u));
+    width: calc(410*var(--u));
+    height: calc(756*var(--u));
   }
   .numeros-caso.claro {
     height: calc(708*var(--u));
@@ -145,7 +146,12 @@
     object-fit: cover;
     transform: rotate(-27deg);
   }
+  /* os celulares sobem e descem, cada um no seu ritmo */
+  .desempenho a img {
+    animation: flutuar 5s linear infinite;
+  }
   .desempenho a img:nth-child(1) {
+    animation-duration: 5.8s;
     left: calc(261*var(--u));
     top: calc(139*var(--u));
     width: calc(488*var(--u));
@@ -163,7 +169,29 @@
     width: calc(297*var(--u));
     opacity: .5;
   }
+  @keyframes flutuar {
+    0%, 100% {
+      translate: 0;
+      animation-timing-function: cubic-bezier(.39, .575, .565, 1);
+    }
+    25% {
+      translate: 0 var(--subida, 25px);
+      animation-timing-function: cubic-bezier(.445, .05, .55, .95);
+    }
+    75% {
+      translate: 0 calc(-1*var(--subida, 25px));
+      animation-timing-function: cubic-bezier(.47, 0, .745, .715);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .desempenho a img {
+      animation: none;
+    }
+  }
   @media (max-width: 750px) {
+    .desempenho {
+      --subida: 12px;
+    }
     .caso {
       background-image: var(--fundo-celular, none);
     }
@@ -185,21 +213,22 @@
     }
     .antes img,
     .antes.claro img {
-      left: calc(-13*var(--u));
-      top: calc(27*var(--u));
-      width: calc(417*var(--u));
-      height: calc(420*var(--u));
+      left: calc(-6*var(--u));
+      top: calc(61*var(--u));
+      width: calc(421*var(--u));
+      height: auto;
     }
     .antes.claro h2 {
       top: calc(20*var(--u));
     }
     .antes.claro img {
-      top: calc(10*var(--u));
+      top: calc(33*var(--u));
     }
     .antes div,
     .antes.claro div {
       left: 0;
       width: 100%;
+      margin-block: 0;
       top: calc(428*var(--u));
       text-align: center;
     }
@@ -220,6 +249,7 @@
     .numeros-caso > div,
     .numeros-caso.escuro > div {
       left: calc(7*var(--u));
+      margin-block: 0;
       top: calc(111*var(--u));
       width: calc(236*var(--u));
     }
@@ -230,10 +260,11 @@
     .numeros-caso .par .menor {
       width: calc(117*var(--u));
     }
-    .numeros-caso img {
+    .numeros-caso img,
+    .numeros-caso.escuro img {
       left: calc(253*var(--u));
       top: calc(30*var(--u));
-      width: calc(216*var(--u));
+      width: calc(200*var(--u));
       height: calc(368*var(--u));
     }
     .desempenho {
