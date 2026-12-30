@@ -3,8 +3,8 @@ ordem: 3
 titulo: CONFRA SES - MT
 ano: 2025
 faixa:
-  foto: eventos/confra-ses
-  descricao: Brasão do Governo de Mato Grosso
+  video: eventos/confra-ses
+  descricao: Fachada do Capriata Fest
 vimeo:
   id: 1256029134
   codigo: d318f570ed

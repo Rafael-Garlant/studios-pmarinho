@@ -17,8 +17,8 @@ interface Props {
 const { id, fotos, alt, altura = 1500, alturaCelular = 860 } = Astro.props;
 
 // Cada foto ocupa tantas linhas da grade quanto pede a sua altura; o navegador encaixa.
-// 40 linhas = a largura de uma coluna, e as 2 a mais são o respiro entre as fotos.
-const linhas = (f: { width: number; height: number }) => Math.round((f.height / f.width) * 40) + 2;
+// 90 linhas = a largura de uma coluna. O respiro entre as fotos é somado no CSS.
+const linhas = (f: { width: number; height: number }) => Math.round((f.height / f.width) * 90);
 ---
 <div class="fotos">
   <div class="mural recolhivel" id={id} data-galeria style={`--altura:${altura};--altura-cel:${alturaCelular}`}>

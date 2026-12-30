@@ -6,17 +6,18 @@
   }
   .mural {
     --colunas: 4;
-    --vao: calc(18*var(--u));
+    --vao: calc(4*var(--u));
+    --respiro: 1; /* em linhas da grade: dá a mesma medida do --vao */
     --coluna: calc((100cqw - (var(--colunas) - 1)*var(--vao))/var(--colunas));
     display: grid;
     grid-template-columns: repeat(var(--colunas), 1fr);
-    grid-auto-rows: calc(var(--coluna)/40);
+    grid-auto-rows: calc(var(--coluna)/90);
     grid-auto-flow: dense;
     column-gap: var(--vao);
   }
   .mural button {
-    grid-row: span var(--linhas);
-    margin-bottom: var(--vao);
+    grid-row: span calc(var(--linhas) + var(--respiro));
+    margin-bottom: calc(var(--respiro)*var(--coluna)/90);
     overflow: hidden;
   }
   /* a foto cresce até o tamanho normal ao subir na tela (scripts/animacoes.ts) */
@@ -41,7 +42,7 @@
   @media (max-width: 750px) {
     .mural {
       --colunas: 2;
-      --vao: calc(10*var(--u));
+      --respiro: 2;
     }
   }
 }

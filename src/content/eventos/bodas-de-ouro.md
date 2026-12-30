@@ -9,7 +9,7 @@ vimeo:
   id: 1205129452
   codigo: 125b1ef906
   deitado: true
-altura: 1490
+altura: 1400
 alturaCelular: 860
 ---
 Registro de uma noite especial em comemoração às cinco décadas de união do casal João e Iracy.

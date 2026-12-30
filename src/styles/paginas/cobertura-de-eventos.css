@@ -1,10 +1,14 @@
 @layer paginas {
   /* o banner é uma imagem vertical: mostra a parte de baixo, onde está o título */
   .pagina-eventos .capa > img {
-    object-position: 50% 94%;
+    object-position: 50% 92.5%;
   }
   .pagina-eventos .capa > img {
-    height: calc(565*var(--u));
+    height: calc(452*var(--u));
+  }
+  /* todos os banners da página com a mesma altura */
+  .pagina-eventos .faixa {
+    --altura: 452;
   }
   .pagina-eventos .capa-texto {
     padding-top: calc(112*var(--u));
@@ -20,7 +24,7 @@
   }
   @media (max-width: 750px) {
     .pagina-eventos .capa > img {
-      height: calc(200*var(--u));
+      height: calc(235*var(--u));
     }
     .pagina-eventos .capa-texto {
       padding: calc(60*var(--u)) calc(16*var(--u));

@@ -6,7 +6,6 @@ faixa:
   video: eventos/maria-taquara
   descricao: Troféus do Prêmio Maria Taquara
   logo: premio-maria-taquara
-  altura: 452
 vimeo:
   id: 1219132423
   codigo: 845c8a48e4
