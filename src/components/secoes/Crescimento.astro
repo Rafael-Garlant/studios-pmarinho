@@ -1,0 +1,34 @@
+---
+/** Resultado em novos seguidores, com barras que crescem e número que conta quando a seção aparece.
+ *  As duas barras seguem a mesma escala: a altura vem dos valores abaixo. */
+import '@/styles/componentes/crescimento.css';
+
+const barras = [
+  { nome: 'Antes', mil: 7 },
+  { nome: 'Depois', mil: 77 },
+];
+const maior = Math.max(...barras.map((b) => b.mil));
+---
+<section class="crescimento">
+  <div class="frase">
+    <h2>
+      <span class="so-leitor">+1.002% em novos seguidores.</span>
+      <span class="numero" aria-hidden="true">+<span data-contar="1002">1.002</span>%</span>
+      <span class="linha" aria-hidden="true">EM NOVOS SEGUIDORES.</span>
+    </h2>
+    <p>UMA PRESENÇA DIGITAL EM <b>OUTRO PATAMAR.</b></p>
+  </div>
+  <figure>
+    <figcaption>Novos seguidores, Nina Doces</figcaption>
+    <ul>
+      {barras.map((b) => (
+        <li>
+          <div class="coluna"><b>{b.mil} mil</b><i style={`--altura:${b.mil / maior}`}></i></div>
+          <span>{b.nome}</span>
+        </li>
+      ))}
+    </ul>
+  </figure>
+</section>
+
+<script>import '@/scripts/crescimento';</script>

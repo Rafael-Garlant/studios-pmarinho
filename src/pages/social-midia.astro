@@ -8,6 +8,7 @@ import { getImage } from 'astro:assets';
 import '@/styles/paginas/social-midia.css';
 import Capa from '@/components/secoes/Capa.astro';
 import CasoNina from '@/components/secoes/CasoNina.astro';
+import Crescimento from '@/components/secoes/Crescimento.astro';
 import Foto from '@/components/midia/Foto.astro';
 import { agencia } from '@/dados/site';
 
@@ -36,13 +37,15 @@ const talentos = [
 
   <Microprogramas />
 
+  <Crescimento />
+
   <section class="talento" style={`--fundo:url(${fundoTalento.src})`}>
     <p class="chamada">Conheça nossa equipe</p>
     <h2>O talento por trás do <b>seu sucesso</b></h2>
     <ul>
       {talentos.map((t) => (
         <li>
-          <Foto src={`social/talento/${t.foto}`} alt={`Logo ${t.nome}`} celular="65vw" computador="26vw" />
+          <Foto src={`social/talento/${t.foto}`} alt={`Logo ${t.nome}`} celular="85vw" computador="36vw" />
           <h3>{t.nome}</h3>
           <p>{t.funcao}</p>
           <a href={t.href} target={t.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{t.texto} <span aria-hidden="true">↗</span></a>

@@ -17,9 +17,9 @@ async function fundo(nome: string, larguraCelular = 800) {
 }
 const escuro = tema === 'escuro';
 const fundos = {
-  antes: escuro ? await fundo('fundo-antes') : undefined,
+  antes: await fundo(escuro ? 'fundo-antes' : 'fundo-capriata-antes', escuro ? 800 : 1204),
   numeros: escuro ? await fundo('fundo-numeros', 1204) : undefined,
-  desempenho: await fundo(escuro ? 'fundo-desempenho' : 'fundo-desempenho-claro'),
+  desempenho: await fundo(escuro ? 'fundo-desempenho' : 'fundo-capriata-desempenho'),
 };
 ---
 <section class:list={['caso antes', tema]} style={fundos.antes}>

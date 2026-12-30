@@ -1,0 +1,122 @@
+@layer componentes {
+  .crescimento {
+    padding: calc(70*var(--u)) calc(60*var(--u)) calc(120*var(--u));
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: calc(70*var(--u));
+    background: var(--vinho);
+    font-family: var(--fonte-destaque);
+    line-height: 1.2;
+  }
+  .crescimento b {
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .crescimento .frase > * {
+    font-family: inherit;
+  }
+  .crescimento .numero,
+  .crescimento .linha {
+    display: block;
+    white-space: nowrap;
+  }
+  .crescimento .numero {
+    font-weight: 900;
+    font-size: calc(170*var(--u));
+    line-height: 1;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .crescimento .linha {
+    margin-top: calc(14*var(--u));
+    font-weight: 700;
+    font-size: calc(56*var(--u));
+  }
+  .crescimento .frase p {
+    margin-top: calc(10*var(--u));
+    font-size: calc(29.5*var(--u));
+    white-space: nowrap;
+  }
+
+  .crescimento figcaption {
+    margin-bottom: calc(24*var(--u));
+    font-weight: 400;
+    font-size: max(13px, calc(18*var(--p)));
+    text-align: center;
+  }
+  .crescimento ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+  .crescimento .coluna {
+    height: calc(400*var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: calc(12*var(--u));
+    border-bottom: 1px solid #ffffff80;
+  }
+  .crescimento .coluna b {
+    font-size: calc(40*var(--u));
+    line-height: 1;
+  }
+  /* a altura é a proporção do valor; o que sobra em cima é o espaço do rótulo */
+  .crescimento .coluna i {
+    width: calc(130*var(--u));
+    height: calc((100% - 64*var(--u))*var(--altura));
+    border-radius: 6px 6px 0 0;
+    background: #fff;
+    transition: height 1.8s cubic-bezier(.2, .7, .2, 1);
+  }
+  .crescimento li:first-child i {
+    background: #ffffff80;
+  }
+  .js .crescimento:not(.visivel) .coluna i {
+    height: 0;
+  }
+  .crescimento li > span {
+    display: block;
+    margin-top: calc(14*var(--u));
+    font-weight: 400;
+    font-size: max(14px, calc(22*var(--p)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crescimento .coluna i {
+      transition: none;
+    }
+    .js .crescimento:not(.visivel) .coluna i {
+      height: calc((100% - 64*var(--u))*var(--altura));
+    }
+  }
+  @media (max-width: 750px) {
+    .crescimento {
+      padding: calc(30*var(--u)) calc(16*var(--u)) calc(60*var(--u));
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(44*var(--u));
+      text-align: center;
+    }
+    .crescimento .numero {
+      font-size: calc(75*var(--u));
+    }
+    .crescimento .linha {
+      margin-top: calc(8*var(--u));
+      font-size: calc(25.5*var(--u));
+    }
+    .crescimento .frase p {
+      font-size: calc(14*var(--u));
+    }
+    .crescimento .coluna {
+      height: calc(290*var(--u));
+    }
+    .crescimento .coluna b {
+      font-size: calc(26*var(--u));
+    }
+    .crescimento .coluna i {
+      width: calc(90*var(--u));
+    }
+  }
+}

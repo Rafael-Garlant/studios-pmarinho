@@ -1,7 +1,7 @@
 @layer componentes {
   .micro {
     background: var(--vinho);
-    padding: calc(98*var(--u)) calc(60*var(--u)) calc(140*var(--u));
+    padding: calc(98*var(--u)) calc(60*var(--u)) calc(70*var(--u));
     text-align: center;
   }
   .micro > p {
@@ -21,7 +21,7 @@
   }
   .micro > ul > li {
     position: relative;
-    aspect-ratio: 2/3;
+    aspect-ratio: 5/6;
     padding: max(16px, calc(26*var(--p)));
     display: flex;
     flex-direction: column;
@@ -50,7 +50,7 @@
     position: absolute;
     z-index: 1;
     inset: 0;
-    background: linear-gradient(#2a061200 46%, #2a06121f 56%, #2a061266 66%, #2a0612a6 75%, #2a0612c9 84%, #2a0612db);
+    background: linear-gradient(#2a061200 38%, #2a06121f 48%, #2a061266 59%, #2a0612a6 69%, #2a0612c9 84%, #2a0612db);
     content: "";
   }
   .micro > ul > li > :not(img) {
@@ -245,7 +245,7 @@
       gap: 14px;
     }
     .micro > ul > li {
-      aspect-ratio: 4/5;
+      aspect-ratio: 5/6;
       padding: 18px;
     }
     .micro h3 {
