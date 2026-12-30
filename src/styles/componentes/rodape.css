@@ -1,111 +1,121 @@
 @layer componentes {
+  /* Logo, páginas e contato em cima; políticas e crédito numa barra final */
   .rodape {
+    padding: 64px var(--margem) 28px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 clamp(48px, 7vw, 130px);
+    border-top: 1px solid var(--linha);
     background: #000;
     color: var(--cinza);
-    line-height: 23.8px;
-    min-height: 326px;
-    padding: 18px var(--margem) 60px;
-    display: grid;
-    grid-template-columns: calc(436*var(--u)) calc(546*var(--u)) 1fr;
-    align-content: start;
+    font-size: 16px;
+    line-height: 32px;
   }
   .rodape .simbolo {
-    width: 69px;
+    width: 84px;
+    height: fit-content;
+  }
+  .rodape a {
+    transition: color .2s;
   }
   .rodape a:hover {
     color: #fff;
   }
-  .rodape .menu-rodape {
-    display: none;
+  .rodape li a,
+  .rodape address a {
+    display: inline-block;
+  }
+  .rodape .rotulo {
+    margin-bottom: 8px;
+    color: #fff;
+    font: 400 13px/24px var(--fonte-detalhe);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .rodape .menu-rodape ul {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    column-gap: 48px;
+  }
+  .rodape address {
+    font-style: normal;
+  }
+  .rodape .politicas,
+  .rodape .credito {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--linha);
+    font-size: 14px;
+  }
+  .rodape .politicas {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    line-height: 40px;
   }
   .rodape .credito {
+    grid-row: 2;
     grid-column: 1/-1;
-    justify-self: center;
-    margin-top: 78px;
+    justify-self: end;
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: #fff;
+    gap: 14px;
+    border-color: transparent;
     line-height: 1.2;
-  }
-  .rodape .credito span {
-    width: 136px;
+    white-space: nowrap;
   }
   .rodape .credito a {
+    padding: 10px 22px;
     border: 1px solid #fff;
     border-radius: 21px;
-    padding: 10px 27px;
-    font-size: 13.6px;
-    line-height: 19px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 18px;
     transition: background-color .2s, color .2s;
   }
   .rodape .credito a:hover {
     background: #fff;
     color: #000;
   }
-  .rodape address {
-    font-style: normal;
-  }
-  .rodape .rotulo {
-    display: none;
-  }
 
-  /* No celular: logo, páginas em duas colunas, contato e uma barra final com políticas e crédito */
   @media (max-width: 750px) {
     .rodape {
+      padding: 48px 24px 32px;
       grid-template-columns: 1fr;
       gap: 32px;
-      min-height: 0;
-      padding: 48px 24px 32px;
-      border-top: 1px solid var(--linha);
       font-size: 15px;
-      line-height: 32px;
     }
-    .rodape li a,
-    .rodape address a {
-      display: inline-block;
-    }
-    .rodape .menu-rodape {
-      display: block;
-    }
-    .rodape .menu-rodape ul {
-      display: grid;
-      grid-template-rows: repeat(3, auto);
-      grid-auto-flow: column;
-      justify-content: start;
-      column-gap: 48px;
+    .rodape .simbolo {
+      width: 69px;
     }
     .rodape .rotulo {
-      display: block;
       margin-bottom: 4px;
-      color: #fff;
-      font: 400 13px/24px var(--fonte-detalhe);
-      letter-spacing: .08em;
-      text-transform: uppercase;
+    }
+    .rodape .politicas,
+    .rodape .credito {
+      grid-row: auto;
+      margin-top: 0;
     }
     .rodape .politicas {
       order: 1;
-      display: flex;
-      flex-wrap: wrap;
       gap: 0 24px;
       padding-top: 20px;
-      border-top: 1px solid var(--linha);
-      font-size: 14px;
+      line-height: 32px;
     }
     .rodape .credito {
       order: 2;
       justify-self: stretch;
       justify-content: space-between;
       margin-top: -12px;
-      font-size: 14px;
-    }
-    .rodape .credito span {
-      width: auto;
-      color: var(--cinza);
+      padding-top: 0;
+      border: 0;
     }
     .rodape .credito a {
       padding: 8px 18px;
-      font-size: 13px;
     }
   }
 }
