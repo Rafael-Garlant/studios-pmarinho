@@ -15,7 +15,7 @@
   .marcas {
     background: #000;
     padding-inline: 30px;
-    padding-bottom: calc(141*var(--u));
+    padding-bottom: calc(70*var(--u));
   }
   @media (max-width: 750px) {
     .marcas {
@@ -37,7 +37,7 @@
 
   /* mesma margem e largura dos cartões de Microprogramas, para tudo começar na mesma linha */
   .talento {
-    padding: calc(110*var(--u)) calc(60*var(--u)) calc(130*var(--u));
+    padding: calc(80*var(--u)) calc(60*var(--u)) calc(90*var(--u));
     background: #560e26 var(--fundo) 0 0/cover no-repeat;
   }
   .talento .chamada {

@@ -2,7 +2,7 @@
   .crescimento {
     --antes: #ffffff59;
     --carga: 2.2s cubic-bezier(.215, .61, .355, 1);
-    padding: calc(98*var(--u)) calc(60*var(--u)) calc(50*var(--u));
+    padding: calc(60*var(--u)) calc(60*var(--u)) calc(50*var(--u));
     background: var(--vinho);
     font-family: var(--fonte-destaque);
     line-height: 1.2;

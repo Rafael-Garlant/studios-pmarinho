@@ -30,10 +30,12 @@
   }
   /* Tema escuro: o logo no pé do fundo de "Antes" continua no topo do de "Números".
      Os dois precisam do mesmo tamanho e da mesma posição horizontal, senão a emenda aparece. */
+  /* o degradê emenda com o preto da seção de cima */
   .antes.escuro {
     background-color: #000;
-    background-position: 0 100%;
-    background-size: 100% auto;
+    background-image: linear-gradient(#000, #0000), var(--fundo);
+    background-position: 0 0, 0 100%;
+    background-size: 100% calc(120*var(--u)), 100% auto;
   }
   .numeros-caso.escuro {
     background-position: 0 0;
@@ -41,20 +43,20 @@
   }
   /* "Antes" */
   .antes {
-    height: calc(926*var(--u));
+    height: calc(700*var(--u));
   }
   /* palavra, celulares e texto formam um conjunto, centralizado na altura da seção */
   .antes h2 {
     position: absolute;
     z-index: 1;
     left: calc(62*var(--u));
-    top: calc(165*var(--u));
+    top: calc(55*var(--u));
     font-weight: 700;
     font-style: italic;
   }
   .antes img {
     left: calc(7*var(--u));
-    top: calc(164*var(--u));
+    top: calc(54*var(--u));
     width: calc(694*var(--u));
     height: auto;
   }
@@ -67,14 +69,15 @@
     white-space: nowrap;
   }
   .antes.claro {
-    height: calc(820*var(--u));
+    height: calc(720*var(--u));
+    background-position: 0 68%; /* o logo inteiro, sem cortar em cima nem embaixo */
     background-size: 100% auto;
   }
   .antes.claro h2 {
-    top: calc(112*var(--u));
+    top: calc(62*var(--u));
   }
   .antes.claro img {
-    top: calc(111*var(--u));
+    top: calc(61*var(--u));
   }
   /* Números */
   .numeros-caso {
@@ -90,7 +93,7 @@
     width: calc(850*var(--u));
   }
   .numeros-caso.escuro {
-    height: calc(926*var(--u));
+    height: calc(700*var(--u));
   }
   .numeros-caso .par {
     display: flex;
@@ -108,40 +111,42 @@
   }
   .numeros-caso img {
     left: calc(1030*var(--u));
-    top: calc(33*var(--u));
+    top: calc(15*var(--u));
     width: calc(366*var(--u));
     height: calc(675*var(--u));
     object-fit: cover;
+    /* some antes do fim da seção, para o celular não terminar num corte reto */
+    mask-image: linear-gradient(#000 62%, #0000 90%);
   }
   .numeros-caso.escuro img {
-    top: calc(85*var(--u));
+    top: calc(15*var(--u));
     left: calc(975*var(--u));
     width: calc(410*var(--u));
     height: calc(756*var(--u));
   }
   .numeros-caso.claro {
-    height: calc(708*var(--u));
+    height: calc(640*var(--u));
   }
   /* Desempenho */
-  /* a foto começa mais embaixo, e a palavra "Depois" fica no fundo liso acima dela */
+  /* a foto é menor que a seção, para a palavra "Depois" caber no fundo liso acima do gráfico */
   .desempenho {
-    height: calc(880*var(--u));
-    background-position: 0 calc(50*var(--u));
-    background-size: 100% auto;
+    height: calc(770*var(--u));
+    background-position: 100% 0;
+    background-size: 88% auto;
     text-align: center;
   }
   .desempenho h2 {
     position: absolute;
     z-index: 1;
     right: calc(40*var(--u));
-    top: calc(36*var(--u));
+    top: calc(12*var(--u));
     font-weight: 700;
     font-style: italic;
   }
   .desempenho > div {
     position: absolute;
     left: calc(21*var(--u));
-    top: calc(286*var(--u));
+    top: calc(226*var(--u));
     width: calc(596*var(--u));
   }
   .desempenho p+p {
@@ -150,7 +155,7 @@
   .desempenho a {
     position: absolute;
     left: calc(391*var(--u));
-    top: calc(77*var(--u));
+    top: calc(17*var(--u));
     width: calc(827*var(--u));
     height: calc(718*var(--u));
   }
@@ -177,7 +182,7 @@
   }
   .desempenho .dica {
     left: calc(596*var(--u));
-    top: calc(734*var(--u));
+    top: calc(674*var(--u));
     width: calc(297*var(--u));
     opacity: .5;
   }
@@ -217,10 +222,11 @@
     }
     .antes,
     .antes.claro {
-      height: calc(699*var(--u));
+      height: calc(585*var(--u));
     }
     .antes.claro {
       height: calc(530*var(--u));
+      background-position: center;
     }
     .antes h2,
     .antes.claro h2 {
@@ -254,10 +260,14 @@
     .numeros-caso,
     .numeros-caso.escuro,
     .numeros-caso.claro {
-      height: calc(398*var(--u));
+      height: calc(355*var(--u));
     }
     /* mostra o lado direito da imagem, com o celular ao lado do texto */
-    .antes.escuro,
+    .antes.escuro {
+      background-image: var(--fundo-celular);
+      background-position: 68% 100%;
+      background-size: auto calc(398*var(--u));
+    }
     .numeros-caso.escuro {
       background-size: auto calc(398*var(--u));
       background-position-x: 68%;
@@ -266,7 +276,7 @@
     .numeros-caso.escuro > div {
       left: calc(7*var(--u));
       margin-block: 0;
-      top: calc(111*var(--u));
+      top: calc(80*var(--u));
       width: calc(236*var(--u));
     }
     .numeros-caso .par {
@@ -279,7 +289,7 @@
     .numeros-caso img,
     .numeros-caso.escuro img {
       left: calc(253*var(--u));
-      top: calc(30*var(--u));
+      top: calc(6*var(--u));
       width: calc(200*var(--u));
       height: calc(368*var(--u));
     }
