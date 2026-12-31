@@ -45,7 +45,7 @@ const talentos = [
     <ul>
       {talentos.map((t) => (
         <li>
-          <Foto src={`social/talento/${t.foto}`} alt={`Logo ${t.nome}`} celular="85vw" computador="36vw" />
+          <Foto src={`social/talento/${t.foto}`} alt={`Logo ${t.nome}`} celular="85vw" computador="(max-width:1600px) 353px, 23vw" />
           <h3>{t.nome}</h3>
           <p>{t.funcao}</p>
           <a href={t.href} target={t.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{t.texto} <span aria-hidden="true">↗</span></a>

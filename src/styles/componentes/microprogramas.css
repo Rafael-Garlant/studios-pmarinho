@@ -65,7 +65,8 @@
   }
   .micro h3 {
     font-weight: 700;
-    font-size: clamp(22px, calc(36*var(--p)), 36px);
+    font-size: clamp(20px, calc(30*var(--p)), 30px);
+    text-transform: uppercase;
     line-height: 1.1;
     letter-spacing: -.01em;
   }
@@ -178,7 +179,8 @@
   .caso-janela h2 {
     padding-right: 40px;
     color: #000;
-    font: 700 clamp(28px, 3vw, 42px)/1.2 var(--fonte-destaque);
+    font: 700 clamp(26px, 2.6vw, 36px)/1.2 var(--fonte-destaque);
+    text-transform: uppercase;
   }
   .caso-janela .subtitulo {
     color: #5c5c5c;
@@ -285,7 +287,7 @@
       padding: 18px;
     }
     .micro h3 {
-      font-size: calc(26*var(--u));
+      font-size: calc(24*var(--u));
     }
     .micro .resumo {
       font-size: 12px;
