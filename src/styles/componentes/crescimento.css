@@ -2,7 +2,7 @@
   .crescimento {
     --antes: #ffffff59;
     --carga: 2.2s cubic-bezier(.215, .61, .355, 1);
-    padding: calc(70*var(--u)) calc(60*var(--u)) calc(110*var(--u));
+    padding: calc(98*var(--u)) calc(60*var(--u)) calc(50*var(--u));
     background: var(--vinho);
     font-family: var(--fonte-destaque);
     line-height: 1.2;
@@ -286,7 +286,7 @@
   }
   @media (max-width: 750px) {
     .crescimento {
-      padding: calc(30*var(--u)) calc(16*var(--u)) calc(60*var(--u));
+      padding: calc(50*var(--u)) calc(16*var(--u)) calc(30*var(--u));
     }
     .crescimento h2 {
       font-size: calc(28*var(--u));

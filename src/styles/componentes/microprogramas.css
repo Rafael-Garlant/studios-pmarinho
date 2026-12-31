@@ -1,7 +1,7 @@
 @layer componentes {
   .micro {
     background: var(--vinho);
-    padding: calc(98*var(--u)) calc(60*var(--u)) calc(70*var(--u));
+    padding: calc(70*var(--u)) calc(60*var(--u)) calc(110*var(--u));
     text-align: center;
   }
   .micro > p {
