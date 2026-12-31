@@ -59,7 +59,7 @@ Não trate como verdade nem reaproveite em textos novos. Ao substituir um item, 
 - Sobre nós e Tecnologia: textos e fotos da empresa fictícia "Volaso".
 - Políticas de cookies e de privacidade: texto-modelo do Wix.
 - Campanhas: fotos da Cazinha Bistrô.
-- Social Midia: em Microprogramas (`src/dados/microprogramas.ts`), nomes e números são reais; textos, fotos e vídeos são exemplos.
+- Social Midia: em Microprogramas (`src/dados/microprogramas.ts`), só a foto e o vídeo são exemplos; textos e números são reais.
 - Social Midia: o quadro de fundo branco usa os fundos da Capriata (`fundo-capriata-*`) com celulares e números da Nina Doces. Faltam os da Capriata.
 - Social Midia: no painel de `Crescimento.astro`, "77 mil" foi calculado (7 mil + 1.002%), falta o estúdio confirmar. Os outros valores são reais, dos textos e prints da página.
 - Projetos: três dos quatro itens.

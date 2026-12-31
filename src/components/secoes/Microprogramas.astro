@@ -43,8 +43,8 @@ const casos = await Promise.all(microprogramas.map(async (m) => {
       <div class="textos">
         <p class="etiqueta-caso">{m.categoria}</p>
         <h2 id={`titulo-${m.id}`}>{m.nome}</h2>
-        <p class="subtitulo">{m.subtitulo}</p>
-        <div class="destaques">{(m.metricas ?? [{ rotulo: 'Episódios', valor: m.episodios }]).map((n) => <p><b>{n.valor}</b> {n.rotulo}</p>)}</div>
+        <p class="subtitulo">{m.resumo}</p>
+        <div class="destaques">{m.metricas.map((n) => <p><b>{n.valor}</b> {n.rotulo}</p>)}</div>
         <div class="resultados">
           <h3 class="etiqueta-caso">Os resultados</h3>
           <ul>{m.resultados.map((r) => <li>{r}</li>)}</ul>

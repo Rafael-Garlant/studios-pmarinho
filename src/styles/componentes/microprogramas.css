@@ -185,25 +185,26 @@
   }
   .caso-janela .destaques {
     margin: 18px 0 14px;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
     gap: 12px;
   }
   .caso-janela .destaques p {
-    padding: 12px 20px;
+    padding: 12px 16px;
     border: 1px solid #e6cdd5;
     border-radius: 10px;
     background: #fbf4f6;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.4;
-    letter-spacing: .06em;
+    letter-spacing: .04em;
+    text-wrap: balance;
     text-transform: uppercase;
   }
   .caso-janela .destaques b {
     display: block;
     color: var(--vinho);
-    font: 700 38px/1.15 var(--fonte-destaque);
+    font: 700 32px/1.2 var(--fonte-destaque);
     letter-spacing: -.01em;
   }
   .caso-janela .resultados {
@@ -258,6 +259,13 @@
   @media (max-width: 1000px) {
     .micro > ul {
       --colunas: 2;
+    }
+    .caso-janela .destaques {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .caso-janela .destaques p {
+      flex: 1 1 auto;
     }
   }
   @media (max-width: 750px) {
