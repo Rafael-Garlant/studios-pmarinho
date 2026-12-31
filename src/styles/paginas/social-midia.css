@@ -1,4 +1,10 @@
 @layer paginas {
+  /* Cada seção cobre 1px da anterior. Com o zoom do Windows em 125% ou 150% as alturas não
+     fecham em pixels inteiros, e o fundo preto da página aparecia como uma linha entre elas. */
+  .pagina-social main > :is(section, .conjunto) ~ :is(section, .conjunto),
+  .pagina-social .conjunto > section + section {
+    margin-top: -1px;
+  }
   /* o banner é uma imagem vertical: mostra a parte de baixo, onde está o título */
   .pagina-social .capa > img {
     object-position: 50% 94%;
@@ -38,7 +44,9 @@
   /* mesma margem e largura dos cartões de Microprogramas, para tudo começar na mesma linha */
   .talento {
     padding: calc(80*var(--u)) calc(60*var(--u)) calc(90*var(--u));
-    background: #560e26 var(--fundo) 0 0/cover no-repeat;
+    background:
+      linear-gradient(var(--vinho), transparent calc(120*var(--u))),
+      #560e26 var(--fundo) 0 0/cover no-repeat;
   }
   .talento .chamada {
     max-width: max(900px, calc(1760*var(--p)));

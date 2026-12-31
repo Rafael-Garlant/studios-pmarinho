@@ -6,10 +6,15 @@
     background: var(--vinho) center/cover no-repeat;
     line-height: 1.2;
   }
+  /* --foto: imagem de fundo. --base: cor lisa em que as bordas da imagem terminam, porque
+     a imagem nunca tem exatamente a cor do CSS e a diferença vira uma linha entre seções. */
   .caso {
-    background-image: var(--fundo, none);
+    --foto: var(--fundo, none);
+    --base: var(--vinho);
+    background-image: var(--foto);
   }
   .caso.claro {
+    --base: #fff;
     background-color: #fff;
     color: #000;
   }
@@ -28,18 +33,21 @@
     position: absolute;
     max-width: none;
   }
-  /* Tema escuro: o logo no pé do fundo de "Antes" continua no topo do de "Números".
-     Os dois precisam do mesmo tamanho e da mesma posição horizontal, senão a emenda aparece. */
-  /* o degradê emenda com o preto da seção de cima */
-  .antes.escuro {
+  /* Tema escuro: o logo do fundo começa em "Antes" e termina em "Números". A imagem fica no
+     conjunto, e não em cada seção, para não haver emenda. --meio é onde ela troca de seção. */
+  .conjunto.escuro {
+    --meio: calc(700*var(--u));
     background-color: #000;
-    background-image: linear-gradient(#000, #0000), var(--fundo);
-    background-position: 0 0, 0 100%;
-    background-size: 100% calc(120*var(--u)), 100% auto;
+    /* a imagem já começa no preto da seção de cima; o degradê termina no vinho da de baixo */
+    background-image:
+      linear-gradient(transparent calc(100% - 70*var(--u)), var(--vinho)),
+      var(--fundo);
+    background-position: 0 2px, 0 calc(var(--meio) - 926*var(--u));
+    background-size: auto, 100% auto;
+    background-repeat: no-repeat;
   }
-  .numeros-caso.escuro {
-    background-position: 0 0;
-    background-size: 100% auto;
+  .conjunto.escuro .caso {
+    background: none;
   }
   /* "Antes" */
   .antes {
@@ -131,8 +139,10 @@
   /* a foto é menor que a seção, para a palavra "Depois" caber no fundo liso acima do gráfico */
   .desempenho {
     height: calc(770*var(--u));
-    background-position: 100% 0;
-    background-size: 88% auto;
+    background-color: var(--base);
+    background-image: linear-gradient(var(--base), transparent calc(70*var(--u)), transparent calc(100% - 70*var(--u)), var(--base)), var(--foto);
+    background-position: 0 0, 100% 0;
+    background-size: auto, 88% auto;
     text-align: center;
   }
   .desempenho h2 {
@@ -214,7 +224,7 @@
       --subida: 12px;
     }
     .caso {
-      background-image: var(--fundo-celular, none);
+      --foto: var(--fundo-celular, none);
     }
     .caso h2,
     .caso p {
@@ -263,14 +273,11 @@
       height: calc(355*var(--u));
     }
     /* mostra o lado direito da imagem, com o celular ao lado do texto */
-    .antes.escuro {
-      background-image: var(--fundo-celular);
-      background-position: 68% 100%;
-      background-size: auto calc(398*var(--u));
-    }
-    .numeros-caso.escuro {
-      background-size: auto calc(398*var(--u));
-      background-position-x: 68%;
+    .conjunto.escuro {
+      --meio: calc(585*var(--u));
+      background-image: linear-gradient(transparent calc(100% - 30*var(--u)), var(--vinho)), var(--fundo-celular);
+      background-position: 0 2px, 68% calc(var(--meio) - 398*var(--u));
+      background-size: auto, auto calc(796*var(--u));
     }
     .numeros-caso > div,
     .numeros-caso.escuro > div {
@@ -295,8 +302,8 @@
     }
     .desempenho {
       height: calc(430*var(--u));
-      background-position: center;
-      background-size: cover;
+      background-position: 0 0, center;
+      background-size: auto, cover;
     }
     .desempenho h2 {
       right: calc(30*var(--u));

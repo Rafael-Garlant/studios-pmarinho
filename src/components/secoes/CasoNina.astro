@@ -17,11 +17,13 @@ async function fundo(nome: string, larguraCelular = 800) {
 }
 const escuro = tema === 'escuro';
 const fundos = {
-  antes: await fundo(escuro ? 'fundo-antes' : 'fundo-capriata-antes', escuro ? 800 : 1204),
-  numeros: escuro ? await fundo('fundo-numeros', 1204) : undefined,
+  // no tema escuro, uma imagem só atrás de "Antes" e "Números": o logo passa de um para o outro
+  conjunto: escuro ? await fundo('fundo-nina', 1204) : undefined,
+  antes: escuro ? undefined : await fundo('fundo-capriata-antes', 1204),
   desempenho: await fundo(escuro ? 'fundo-desempenho' : 'fundo-capriata-desempenho'),
 };
 ---
+<div class:list={['conjunto', tema]} style={fundos.conjunto}>
 <section class:list={['caso antes', tema]} style={fundos.antes}>
   <h2 style={letra(77.4, 43.5)}>ANTES</h2>
   <Foto src="social/celulares-antes" alt="Perfil da Nina Doces no Instagram antes do trabalho" computador="55vw" />
@@ -33,7 +35,7 @@ const fundos = {
   </div>
 </section>
 
-<section class:list={['caso numeros-caso', tema]} style={fundos.numeros}>
+<section class:list={['caso numeros-caso', tema]}>
   <div class="surgir">
     <p style={letra(81.6, 27.5)}><b>4,6 MILHÕES</b></p>
     <p style={letra(38.7, 17)}>DE VISUALIZAÇÕES</p>
@@ -47,6 +49,7 @@ const fundos = {
   </div>
   <Foto src="social/celular-numeros" alt="Perfil da Nina Doces em um celular" celular="55vw" computador="29vw" />
 </section>
+</div>
 
 <section class:list={['caso desempenho', tema]} style={fundos.desempenho}>
   <h2 style={letra(77.4, 43.5)}>DEPOIS</h2>
