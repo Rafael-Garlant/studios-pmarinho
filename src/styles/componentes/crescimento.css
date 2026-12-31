@@ -20,6 +20,9 @@
   .crescimento h2 {
     font-size: calc(45*var(--u));
   }
+  .crescimento h2 > * {
+    display: block;
+  }
   .crescimento .origem {
     margin-top: max(6px, calc(10*var(--p)));
     margin-bottom: max(24px, calc(40*var(--p)));

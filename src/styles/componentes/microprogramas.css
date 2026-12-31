@@ -14,13 +14,19 @@
   .micro > ul {
     max-width: max(900px, calc(1760*var(--p)));
     margin-inline: auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    /* flex, e não grid: os cartões que sobram na última linha ficam no centro */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    --colunas: 4;
+    --vao: 18px;
+    gap: var(--vao);
     text-align: left;
   }
   .micro > ul > li {
     position: relative;
+    /* o 0.1px evita que o arredondamento jogue o último cartão para a linha de baixo */
+    width: calc((100% - var(--vao)*(var(--colunas) - 1))/var(--colunas) - .1px);
     aspect-ratio: 5/6;
     padding: max(16px, calc(26*var(--p)));
     display: flex;
@@ -52,13 +58,6 @@
     inset: 0;
     background: linear-gradient(#2a061200 38%, #2a06121f 48%, #2a061266 59%, #2a0612a6 69%, #2a0612c9 84%, #2a0612db);
     content: "";
-  }
-  /* com dois números o texto sobe, e o degradê sobe junto */
-  .micro > ul > li:has(.resumo + .resumo)::before {
-    background: linear-gradient(#2a061200 30%, #2a06121f 40%, #2a061266 50%, #2a0612a6 60%, #2a0612c9 78%, #2a0612db);
-  }
-  .micro .resumo + .resumo {
-    margin-top: 0;
   }
   .micro > ul > li > :not(img) {
     position: relative;
@@ -127,6 +126,8 @@
     max-height: calc(100dvh/var(--escala, 1) - 48px);
     display: grid;
     grid-template-columns: minmax(0, 400px) 1fr;
+    /* em telas baixas o vídeo encolhe, em vez de empurrar o botão para fora */
+    grid-template-rows: minmax(0, 1fr);
     overflow: hidden;
     border-radius: 16px;
     background: #fff;
@@ -256,7 +257,7 @@
 
   @media (max-width: 1000px) {
     .micro > ul {
-      grid-template-columns: 1fr 1fr;
+      --colunas: 2;
     }
   }
   @media (max-width: 750px) {
@@ -268,8 +269,8 @@
       font-size: calc(34*var(--u));
     }
     .micro > ul {
-      grid-template-columns: 1fr;
-      gap: 14px;
+      --colunas: 1;
+      --vao: 14px;
     }
     .micro > ul > li {
       aspect-ratio: 5/6;

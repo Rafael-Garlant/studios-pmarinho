@@ -1,6 +1,5 @@
 /** Cartões de "Microprogramas" e o conteúdo da janela que abre em cada um.
- *  ATENÇÃO: são reais os nomes e números dos três primeiros. O "Programa 4" e todos os textos, fotos
- *  e vídeos são exemplos, para trocar. O primeiro número é o que ganha destaque. */
+ *  ATENÇÃO: são reais os nomes e os números. Todos os textos, fotos e vídeos são exemplos, para trocar. */
 const exemplo = {
   foto: 'social/microprograma',
   video: 'microprogramas/exemplo',
@@ -11,9 +10,21 @@ const exemplo = {
   solucao: 'Texto de exemplo. Aqui entra o que o Studios P.Marinho criou e como isso resolveu o problema.',
 };
 
-export const microprogramas = [
-  { ...exemplo, id: 'nina-no-bairro', nome: 'Nina no Bairro', numeros: [{ rotulo: 'Visualizações', valor: '656.300' }, { rotulo: 'Episódios', valor: '22' }] },
-  { ...exemplo, id: 'atendimento', nome: 'Atendimento', numeros: [{ rotulo: 'Episódios', valor: '+133' }] },
-  { ...exemplo, id: 'corta-comigo', nome: 'Corta Comigo', numeros: [{ rotulo: 'Episódios', valor: '+19' }] },
-  { ...exemplo, id: 'programa-4', nome: 'Programa 4', numeros: [{ rotulo: 'Visualizações', valor: '000' }] },
+/** `episodios` aparece no cartão; `metricas`, dentro da janela. Sem métricas, a janela repete os episódios. */
+interface Programa { id: string; nome: string; episodios: string; metricas?: { rotulo: string; valor: string }[] }
+
+const metricas = (visualizacoes: string, curtidas: string, comentarios: string) => [
+  { rotulo: 'Visualizações', valor: visualizacoes },
+  { rotulo: 'Curtidas', valor: curtidas },
+  { rotulo: 'Comentários', valor: comentarios },
 ];
+
+const programas: Programa[] = [
+  { id: 'nina-no-bairro', nome: 'Nina no Bairro', episodios: '22', metricas: metricas('656.300', '13.044', '641') },
+  { id: 'atendimento', nome: 'Atendimento', episodios: '+133' },
+  { id: 'corta-comigo', nome: 'Corta Comigo', episodios: '+19' },
+  { id: 'bastidores-de-feira', nome: 'Bastidores de Feira', episodios: '3', metricas: metricas('117.700', '2.322', '92') },
+  { id: 'bastidores-de-producao', nome: 'Bastidores de Produção', episodios: '3', metricas: metricas('85.700', '2.745', '86') },
+];
+
+export const microprogramas = programas.map((p) => ({ ...exemplo, ...p }));
